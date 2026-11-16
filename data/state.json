@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "edition": "v0.3.8",
-  "last_successful_search": "2026-11-09",
-  "last_content_update": "2026-11-09",
-  "pdf_content_date": "2026-11-09",
+  "edition": "v0.3.9",
+  "last_successful_search": "2026-11-16",
+  "last_content_update": "2026-11-16",
+  "pdf_content_date": "2026-11-16",
   "coverage": "Representative narrative review; not exhaustive; primary claims not independently reproduced",
   "automation": {
     "id": "scaling-law",
@@ -18,7 +18,7 @@
     "status": "published",
     "visibility": "public",
     "branch": "main",
-    "last_verified": "2026-11-09"
+    "last_verified": "2026-11-16"
   },
   "coverage_limits": [
     "Three X posts lack observable counters; one has a labeled search-index view count",
@@ -54,25 +54,29 @@
     "Generative reward models: new judges/human ratings, deployable checkpoint selection and compute-normalized training recipes.",
     "Harness-diverse RL: independent training seeds, full tool/token/runtime budgets and truly unseen execution systems.",
     "VLM subtask regressions: matched training recipes, multiplicity controls and paired equal-budget prompting; scaling-theory proofs and active discovery budgets remain unaudited.",
-    "Size-generalization theory assumptions/proofs; Goodfire working hypothesis and mechanistic behavioral validation beyond readability labels.",
     "Rashomon certified real-data envelopes and prospective scale tests; AIR independent seeds, matched tuning and optimizer/architecture transfer.",
     "SynthAPI forecasts with fit-only normalization and full synthesis/teacher/training/evaluation accounting; Li2SAO independent training uncertainty and matched cost-to-quality.",
     "WAM candidate/replay and render integrity across stacks and hardware; diffusion-information2610.33337 and Movens-Zero2610.41877 protocol review.",
-    "Goodfire: Gorton October20 response, exact stimuli/ablation/semantic versus arbitrary-channel controls and any released technical companion; current essay export is not a companion paper.",
     "Prospective hinted forecasts with independent reference-hint audits and complete evaluation cost; top16logit approximation and posthoc repairs.",
     "Data-constrained ensembles and rewriting: full serving/generation/teacher/tuning costs, independent scale holdouts and different corpora.",
     "Prior-based allocation on fresh inputs with paid histories and imperfect verifiers; agent teams with measured compute, retained/excluded-run sensitivity and independent seeds.",
-    "Open-HumanWAM2611.06817v2 renamed fromOpen-HumanScale; WISE2611.03585v1 budget/uncertainty audit.",
-    "METR acceleration: public counterfactual evidence, model-sampling uncertainty and link-function robustness; Goodfire companion and new responses."
+    "Goodfire companion publishedNov10: cross-model and independent behavioral tests, weak activations, fixed-routing and fine-tuning confounds; no universal interpretability scaling law.",
+    "Open-HumanWAM2611.06817v3 Nov10: budget/closed-loop audit; WISE2611.03585 still queued.",
+    "Curation endpoint versus acceleration: prospective gap calibration and end-to-end selection costs beyond1.1B.",
+    "One-sided RL feedback: independently held-out tasks, negative-precision drift, checkpoint rules, equal total costs and full pass@k curves.",
+    "Unbundled visual capacity: per-recipe mixture tuning, higher resolutions, sparse backbones and production serving measurements.",
+    "Meta-scaling2605.07546v3, human-evaluation drift2611.14333, security condensing2611.17918 and visual RL quantile2611.02366 require targeted method audits.",
+    "Size-generalization theory assumptions and proofs remain unaudited.",
+    "METR acceleration: public counterfactual evidence, model-sampling uncertainty and link-function robustness."
   ],
-  "last_validation_date": "2026-11-09",
-  "source_count": 198,
+  "last_validation_date": "2026-11-16",
+  "source_count": 202,
   "community_count": 24,
   "technical_chapters": 7,
-  "sources_cited_in_technical_chapters": 184,
-  "technical_han_characters": 46901,
+  "sources_cited_in_technical_chapters": 187,
+  "technical_han_characters": 47995,
   "reading_depth_summary": {
-    "正文定向阅读": 151,
+    "正文定向阅读": 155,
     "摘要/引言": 3,
     "摘要/元数据": 31,
     "官方报告选段": 4,
@@ -85,18 +89,18 @@
       "zh-CN"
     ],
     "translated_chapters": 12,
-    "translation_reviewed_on": "2026-11-09"
+    "translation_reviewed_on": "2026-11-16"
   },
   "last_search_run": {
-    "date": "2026-11-09",
-    "window_start": "2026-10-19",
+    "date": "2026-11-16",
+    "window_start": "2026-10-26",
     "status": "completed_with_access_limits",
-    "record": "data/maintenance-runs/2026-11-09.json",
+    "record": "data/maintenance-runs/2026-11-16.json",
     "access_limits": [
       "Representative discovery, not exhaustive.",
-      "X403 and YouTube Cache miss persist; absent metrics do not mean absent discussion.",
-      "Parallel Agent Teams author repository returned404; no execution or independent replication.",
-      "Community counters are indexed snapshots, measurement times unknown."
+      "X403 and YouTube Cache miss persist; missing metrics do not mean absent discussion.",
+      "Unbundling project site inaccessible via web tool; NOPO HTML404 but primary PDF read.",
+      "No independent experiments or complete revision diffs."
     ]
   },
   "pdf_status": "current"

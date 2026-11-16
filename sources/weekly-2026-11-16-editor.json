@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-16",
+  "window_start": "2026-10-26",
+  "queries": [
+    "site.arxiv.org/abs/2611 \"scaling\" \"multimodal\"",
+    "site.arxiv.org \"scaling laws\" \"Nov\" \"2026\" \"evaluation\"",
+    "site.arxiv.org/abs/2611 \"scaling\" \"theory\"",
+    "site.arxiv.org/abs/2611 \"scaling\" \"November 2026\" \"evaluation\" after:2026-11-09",
+    "site.arxiv.org/abs/2611 \"multimodal\" \"scaling\" after:2026-11-09",
+    "site.arxiv.org/abs/2611 \"scaling laws\" after:2026-11-09"
+  ],
+  "query_note": "First three repeated after combined output truncation; six distinct queries, not exhaustive. Secondary mirrors only discovery, never scientific evidence.",
+  "adoptions": [
+    {
+      "source_record": {
+        "id": "brown2026unbundling",
+        "title": "Unbundling Multimodal Vision Encoding",
+        "authors": [
+          "Ellis Brown",
+          "Chris Hoang",
+          "Shengyi Qian",
+          "Shang-Wen Li",
+          "Mike Lewis",
+          "Marjan Ghazvininejad",
+          "Luke Zettlemoyer",
+          "Lucas Beyer",
+          "Mengye Ren",
+          "Jakob Verbeek",
+          "Saining Xie",
+          "Hu Xu"
+        ],
+        "year": 2026,
+        "date": "2026-11-12",
+        "first_published": "2026-11-12",
+        "first_published_date": "2026-11-12",
+        "first_published_utc": "2026-11-12T18:59:54Z",
+        "last_revised_date": null,
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "url": "https://arxiv.org/abs/2611.17334",
+        "full_text_url": "https://arxiv.org/html/2611.17334v1",
+        "type": "paper",
+        "branch": [
+          "T7",
+          "T3"
+        ],
+        "problem": "Published encoder and encoder-free comparisons confound pretrained visual priors, dedicated capacity, placement, data and budgets.",
+        "insight": "Unbundle prior, vision-only capacity and pre-fusion placement with common-data, matched training-compute comparisons.",
+        "method": "Dense Qwen3-style backbones, common Nemotron text/MetaCLIP images; scratch/pretrained encoder, encoder-free and additive in-fusion vision modules; 0.6B–6.4B scaling ladder.",
+        "result": "Scratch encoders match pretrained ones under the tested budget; equal shared-parameter additions do not close encoder-free VQA deficit; early vision-only modules track scratch encoders.",
+        "limitation": "Lifetime budget excludes SFT/evaluation, recaptioning and systems overhead; fixed data and mixture selected on scratch encoder; dense backbones, 224px training/448px SFT; each recipe/size one ladder run; no independent reproduction.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-11-16",
+        "sections_read": "Primary abstract/history; HTML §§1–6 and8, Table2; Appendices A.5,G,H.3 including Table36. Selected methods, budget, results and limitations; not every appendix/plot or code.",
+        "synthesis_status": "incorporated",
+        "changes_existing_conclusion": "Adds controlled allocation of vision-only capacity and separates upstream priors from architecture; does not show all released pretrained encoders unnecessary.",
+        "independent_replication": false,
+        "evidence_notes": [
+          "Training FLOPs include encoder/language pretraining and multimodal stages, exclude downstream instruction tuning, activation recomputation, optimizer, communication, elementwise/input processing. Recaptioning and model-selection costs outside reported equation.",
+          "VQA averages four category means over16benchmarks after three epochs Cambrian-7M SFT at448px; training224px. Text averages categories over12benchmarks.",
+          "Five-size ladder has17decayed endpoints per recipe from one constant-LR run per size; D is token-equivalents, not actual identical data exposure.",
+          "Table2 at1.7B/2.6e21trainingFLOPs: scratchencoder44.4AvgVQA vs encoderfree39.0;0.4Bshared additions38.6–38.8. No significance claim.",
+          "AppendixH.3 custom eager implementation oneH200/16concurrent image requests; at1.7B/401Mvision parameters TTFT210ms encoder,182ms in-fusion,171ms FFN-only; fourtimingruns fullranges, not training-seed uncertainty.",
+          "Higherresolution640px hierarchicalMLP control can match encoder, so224px limitation matters.",
+          "Project website inaccessible via web tool; paper read directly, no code executed."
+        ]
+      },
+      "proposal_en": "### Vision capacity: separating a pretrained prior from where parameters are used\n\nMixture laws leave another allocation question open: does an encoder help because it imports knowledge, or because it reserves computation for vision? [Brown et al., 2026, §§2–6, Appendix G](https://arxiv.org/html/2611.17334v1) separate the pretrained prior, dedicated capacity and placement. On common data and matched training FLOPs, scratch encoders match pretrained ones; adding the encoder’s parameter count to a shared backbone does not close the encoder-free VQA deficit. Instead, vision-only attention projections and feed-forward branches in early shared layers track a separate scratch encoder across a 0.6B–6.4B dense-backbone ladder. The implication is to allocate capacity by function, rather than infer its value from total parameter count.\n\nThe paper’s “lifetime compute” excludes downstream instruction tuning, recaptioning and systems overhead. VQA follows three epochs of Cambrian-7M tuning at 448 pixels, while pretraining uses 224 pixels; each recipe and size has one ladder run. A shared data mixture selected with the scratch encoder also leaves recipe-specific tuning open. The results do not rule out benefits from external encoders trained on additional data. Lower first-token latency is measured in a custom eager implementation on one H200 with 16 concurrent image requests, not a universal serving-speed gain.\n",
+      "proposal_zh": "### 视觉容量：预训练先验与参数用途需要分开比较\n\n混合规律还留下另一项分配问题：编码器的优势来自引入知识，还是给视觉保留计算？[Brown 等，2026，§§2–6、附录 G](https://arxiv.org/html/2611.17334v1)把预训练先验、专用容量和放置位置分开控制。在共同数据和相同训练 FLOPs 下，从头训练的编码器与预训练编码器相当；把编码器的参数量加进共享骨干，却不能弥补无编码器模型的 VQA 差距。相反，在共享骨干早期层加入仅供视觉使用的注意力投影与前馈分支，在 0.6B–6.4B 稠密骨干阶梯上与独立的从头训练编码器表现相当。这提示应按功能分配容量，而不能仅从总参数量推断其价值。\n\n论文的“全生命周期计算”不包含下游指令微调、图像重描述和系统开销。VQA 测量前在 448 像素下进行三轮 Cambrian-7M 微调，预训练则用 224 像素；每种配方与规模只有一个阶梯训练 run。共享数据配比用从头训练编码器选定，各配方单独调优仍未解决。结果不排除使用额外数据预训练的外部编码器有优势。更低的首 token 延迟来自单张 H200、16 个并发图像请求下的自建 eager 实现，不是通用服务提速结论。\n",
+      "placement": "T7 after mixture subsection and before pairing subsection"
+    }
+  ],
+  "version_checks": [
+    {
+      "id": "khandelwal2026multimodalmixtures",
+      "url": "https://arxiv.org/abs/2610.14423",
+      "latest": "v3",
+      "revised_utc": "2026-11-08T00:42:27Z",
+      "reading": "v3 §§3/6/9,Appendices G/H/I selected,Table10",
+      "conclusion": "268runs,8/9within2.51%,6.73%textCPTfailure unchanged. Directional capacity extra coefficients do not improve all regimes. Nov9 latestv2 observation incomplete; retain historical log. No full semantic diff."
+    },
+    {
+      "id": "liu2026worldactionaudit",
+      "url": "https://arxiv.org/abs/2610.41970",
+      "latest": "v2",
+      "decision": "unchanged metadata history; no new full-text audit"
+    },
+    {
+      "id": "vanadrichem2026hinted",
+      "url": "https://arxiv.org/abs/2611.02270",
+      "latest": "v1",
+      "decision": "unchanged metadata history"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "2611.06817",
+      "title": "Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models",
+      "url": "https://arxiv.org/abs/2611.06817",
+      "first_published_utc": "2026-11-04T17:31:35Z",
+      "latest": "v3",
+      "revised_utc": "2026-11-10T09:14:44Z",
+      "reading_depth": "abstract_and_metadata",
+      "decision": "queue",
+      "reason": "Latest35authors and renamed title verified; model/data/cost/closed-loop scaling methods not yet audited."
+    },
+    {
+      "id": "2605.07546",
+      "title": "Meta-Scaling Laws: On the Invariance and Generality of Neural Scaling",
+      "authors": [
+        "Xing Han",
+        "Liu Ziyin",
+        "Suchi Saria",
+        "Paul Pu Liang"
+      ],
+      "url": "https://arxiv.org/abs/2605.07546",
+      "first_published_utc": "2026-05-08T10:21:09Z",
+      "latest": "v3",
+      "revised_utc": "2026-11-11T18:51:44Z",
+      "reading_depth": "abstract_and_metadata",
+      "decision": "queue",
+      "reason": "Primary history and abstract checked; HTML downloaded but not read as full text; transformation assumptions, measurements and version diff pending."
+    },
+    {
+      "id": "2611.17918",
+      "title": "Condensing Law of Security Information",
+      "authors": [
+        "Qi Tan",
+        "Tianyu Cui",
+        "Qi Li",
+        "Ke Xu"
+      ],
+      "url": "https://arxiv.org/abs/2611.17918",
+      "first_published_utc": "2026-11-13T08:57:58Z",
+      "latest": "v1",
+      "reading_depth": "abstract_and_metadata",
+      "decision": "queue",
+      "reason": "Information-bound assumptions and security-task controls not audited; not evidence for universal inverse scaling."
+    },
+    {
+      "id": "2611.14333",
+      "title": "AI Isn't Getting Dumber, We're Getting Pickier: Rising Standards in Human Evaluation of Large Language Models",
+      "authors": [
+        "Zihan Chen",
+        "Lei Nico Zheng",
+        "Di Zhu"
+      ],
+      "url": "https://arxiv.org/abs/2611.14333",
+      "first_published_utc": "2026-11-10T16:56:16Z",
+      "latest": "v1",
+      "reading_depth": "abstract_and_metadata",
+      "decision": "queue",
+      "reason": "Changing absolute human standards versus relative rankings; observational fixed-model cohort controls and causal interpretation need full audit."
+    },
+    {
+      "id": "2611.02366",
+      "title": "Do Visual RL Gains Scale at Test Time? A Quantile View of Post-Training",
+      "authors": [
+        "Austin Wang",
+        "Lexing Ying"
+      ],
+      "url": "https://arxiv.org/abs/2611.02366",
+      "first_published_utc": "2026-11-02T01:26:57Z",
+      "latest": "v1",
+      "reading_depth": "abstract_and_metadata",
+      "decision": "queue",
+      "reason": "Upper-tail preservation is relevant; matched selection/cost/holdout controls and QUPO experiments await method audit."
+    }
+  ],
+  "access_limits": [
+    "Representative search, not exhaustive.",
+    "Unbundling project website inaccessible via web tool; no code execution or independent replication.",
+    "Downloaded full texts in ignored temporary folder only."
+  ]
+}

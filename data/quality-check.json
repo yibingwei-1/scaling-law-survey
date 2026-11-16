@@ -1,17 +1,17 @@
 {
-  "checked_on": "2026-11-09",
-  "edition": "v0.3.8",
-  "source_records": 198,
-  "sources_cited_in_technical_chapters": 184,
+  "checked_on": "2026-11-16",
+  "edition": "v0.3.9",
+  "source_records": 202,
+  "sources_cited_in_technical_chapters": 187,
   "technical_chapters": 7,
-  "technical_han_characters": 46901,
+  "technical_han_characters": 47995,
   "community_records": 24,
-  "pdf_pages": 71,
-  "pdf_link_annotations": 780,
+  "pdf_pages": 73,
+  "pdf_link_annotations": 795,
   "display_formulas_rendered": 26,
   "display_formula_fallbacks": 0,
   "local_links_and_schema": "pass",
-  "review": "All100 English and71 Chinese pages inspected in15 contact sheets. Enlarged English pages1,2,3,7,14,20,42,47,52,57,77,78,97,100; Chinese1,2,11,15,30,34,40,55,69,71. Root additionally inspected EN20/57 and ZH11/40/55. Final copyedit raster comparison changed only EN6 and ZH11/15/40/55; root inspected all five final pages. A final one-character Chinese connective deletion changed only ZH40, re-rendered and rechecked. No remaining observed clipping, overlap, missing glyphs, broken tables, detached headings or the reported punctuation defects. All-page inspection is through contact sheets, not enlarged reading of every page. No experiments independently reproduced.",
+  "review": "All102 English and73 Chinese pages inspected through16contact sheets. Enlarged EN1–3,15–16,39–40,65–66,80–81,102; ZH1–2,12–13,28–29,46–47,56–57,73. Root additionally reviewed EN65/80 andZH12/28/46/56. Final Chinese copyedits changed only raster pages12/28, both rechecked; a subsequent same-meaning feedback sentence edit changed only28, re-rendered and rechecked. No remaining observed clipping, overlap, missing glyph blocks, broken tables or reported punctuation defects. Contact sheets provide all-page layout coverage, not full-size proofreading of every page. No scientific experiments independently reproduced.",
   "limits": [
     "No independent rerun of cited experiments",
     "External URL availability is based on research verification logs, not an automated live link crawl",
@@ -22,22 +22,22 @@
   "publication": "Public GitHub repository yibingwei-1/scaling-law-survey, main branch",
   "pdfs": {
     "en": {
-      "pages": 100,
+      "pages": 102,
+      "link_annotations": 807,
+      "display_formulas_rendered": 26,
+      "display_formula_fallbacks": 0,
+      "external_source_targets_verified": 397,
+      "external_link_occurrences_checked": 528,
+      "sha256": "8d75281d5b1bd3f8441c9600c34416bdd1fb24da4383ac038929cf1bcc8ce46e"
+    },
+    "zh-CN": {
+      "pages": 73,
       "link_annotations": 795,
       "display_formulas_rendered": 26,
       "display_formula_fallbacks": 0,
-      "external_source_targets_verified": 387,
-      "external_link_occurrences_checked": 518,
-      "sha256": "c914cb723839af235f9c0841b82bb2f364cd3c5c53b0174dc446449fdd62a5db"
-    },
-    "zh-CN": {
-      "pages": 71,
-      "link_annotations": 780,
-      "display_formulas_rendered": 26,
-      "display_formula_fallbacks": 0,
-      "external_source_targets_verified": 387,
-      "external_link_occurrences_checked": 518,
-      "sha256": "08a87117c7aaeb4d0bbfa2b3784f0845fc792a68ba6fd4e6d181d23e5c7ba1a3"
+      "external_source_targets_verified": 397,
+      "external_link_occurrences_checked": 528,
+      "sha256": "ab14ca0214fb594fe1a62a0f3f738fc3b66cf766860902797f94bfed77cd2fb8"
     }
   },
   "translation_review": {
@@ -52,8 +52,8 @@
       "All maintained chapters included once in assembled manuscript"
     ],
     "manifest": "data/translation-status.json",
-    "incremental_reviewed_on": "2026-11-09",
-    "incremental_chapters": 8
+    "incremental_reviewed_on": "2026-11-16",
+    "incremental_chapters": 5
   },
-  "content_date": "2026-11-09"
+  "content_date": "2026-11-16"
 }

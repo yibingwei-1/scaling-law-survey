@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2026-11-16",
+  "window": {
+    "start": "2026-10-26",
+    "end": "2026-11-16",
+    "priority_after": "2026-11-09"
+  },
+  "scope": "T1 predictive budgets/optimization,T2 effective data,T3 architecture/deployment; targeted incremental search, not exhaustive.",
+  "baseline": {
+    "edition": "v0.3.8",
+    "source_count": 198,
+    "technical_body_cited_source_count": 184,
+    "previous_successful_search": "2026-11-09"
+  },
+  "local_context_read": [
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-11-09-foundations.json",
+    "docs/en/01-predictability-budget.md",
+    "docs/en/02-data.md",
+    "docs/en/03-architecture-deployment.md",
+    "data/papers.json title/ID deduplication"
+  ],
+  "tools": {
+    "primary": "web__run search/open/find; Python urllib and standard-library HTMLParser for primary text/history",
+    "parallel_cli": "shutil.which returned None; not used",
+    "access_errors": [
+      "PicX scaling-training/14 direct web open returned cache miss; urllib returnedHTTP403. Search-index excerpts used only for discovery, original arXiv evidence read separately."
+    ],
+    "write_scope": "Only this weekly evidence log; no canonical docs/state/Git/PDF changes and no saved third-party fulltext."
+  },
+  "queries": [
+    {
+      "queries": [
+        "\"scaling laws\" \"pretraining\" after:2026-11-09 before:2026-11-17",
+        "\"compute-optimal\" after:2026-11-09 before:2026-11-17",
+        "\"scaling laws\" \"data\" site:arxiv.org/abs/2611",
+        "\"scaling laws\" \"mixture of experts\" after:2026-10-26 before:2026-11-17"
+      ],
+      "result": "Mostly older primary sources, proceedings and index freshness; no absence inference."
+    },
+    {
+      "queries": [
+        "site:arxiv.org/abs/2611 \"scaling\" \"pretraining\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"data-constrained\"",
+        "site:arxiv.org/abs/2611 \"compute-optimal\"",
+        "\"scaling laws\" \"November\" \"2026\" \"pretraining\""
+      ],
+      "result": "Dense retrieval2611.04979 and previously queued Yang2611.03590; secondary PicX weekly lead."
+    },
+    {
+      "queries": [
+        "site:arxiv.org/abs/2611 \"scaling\" \"November 10\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"November 12\"",
+        "site:arxiv.org/abs/2611 \"data-constrained\" \"negative\"",
+        "site:arxiv.org/abs/2611 \"pre-asymptotic\""
+      ],
+      "result": "Poor precision: unrelated physics and older results. No claim of complete monthly coverage."
+    },
+    {
+      "queries": [
+        "site:picx.dev/gallery/d/scaling-training/14 \"arxiv.org\"",
+        "\"scaling\" \"pre-asymptotic\" \"2026\" neural",
+        "\"data constraints\" \"negative results\" \"scaling\" November 2026",
+        "\"When and How SignSGD Outperforms SGD\""
+      ],
+      "result": "Resolved originals2611.13534 and2611.16560; primary histories and HTML subsequently read."
+    },
+    {
+      "queries": [
+        "site:picx.dev/gallery/d/scaling-training/14 \"negative\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"finite\" \"data\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"deployment\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"MoE\""
+      ],
+      "result": "Discovered data-curation gap lead and resolved older MoE preprint2509.23678; no fresh T3 conclusion justified."
+    },
+    {
+      "queries": [
+        "\"Advancement or Acceleration\" \"Data Curation\"",
+        "\"Learning Rate Transfer and Feature Learning Across Depth\" \"Complete Scion\"",
+        "\"scaling\" \"pretraining\" after:2026-11-10 before:2026-11-17 blog",
+        "\"scaling law\" \"data\" \"November 13\" \"2026\""
+      ],
+      "result": "Resolved2610.36983 within overlap and2611.15291. Author/institution-blog search returned older NVIDIA and scientific-ladder materials; no new blog counted independently."
+    },
+    {
+      "queries": [
+        "\"Advancement or Acceleration\" \"replication\"",
+        "\"2610.36983\" github",
+        "\"Advancement or Acceleration\" Jiaxing Wang blog",
+        "\"Beyond the Log-Linear Frontier\" github"
+      ],
+      "result": "Originals, mirrors, bibliographic lists and secondary discussion returned; no verified author implementation or independent replication located in this bounded search. This is not evidence that none exists."
+    }
+  ],
+  "previous_items_rechecked": [
+    {
+      "id": "baron2026dataconstrainedensemble",
+      "url": "https://arxiv.org/abs/2610.37842",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-27T18:52:54Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/submission history",
+      "decision": "No version increment; no fresh full-text diff claimed."
+    },
+    {
+      "id": "roberts2026rewritingscaling",
+      "url": "https://arxiv.org/abs/2610.31867",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-22T19:56:45Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/submission history",
+      "decision": "No version increment; no fresh full-text diff claimed."
+    },
+    {
+      "id": "mlodozeniec2026ambiguousfits",
+      "url": "https://arxiv.org/abs/2610.34514",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-25T19:16:53Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/submission history",
+      "decision": "No version increment; no fresh full-text diff claimed."
+    },
+    {
+      "id": "yu2026effectivelrschedule",
+      "url": "https://arxiv.org/abs/2610.40362",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-29T16:15:08Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/submission history",
+      "decision": "No version increment; no fresh full-text diff claimed."
+    }
+  ],
+  "decisions": [
+    {
+      "source_record": {
+        "id": "wang2026curationgap",
+        "title": "Advancement or Acceleration? How Data Curation Improves LLM Training",
+        "authors": [
+          "Jiaxing Wang",
+          "Zicheng Zhang",
+          "Deping Xiang",
+          "Jin Xu",
+          "Yong Li",
+          "Chao Liu",
+          "Pengzhang Liu",
+          "Qixia Jiang"
+        ],
+        "year": 2026,
+        "date": "2026-10-27",
+        "first_published_date": "2026-10-27",
+        "first_published_utc": "2026-10-27T10:34:29Z",
+        "last_revised_date": null,
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "url": "https://arxiv.org/abs/2610.36983",
+        "full_text_url": "https://arxiv.org/html/2610.36983v1",
+        "type": "paper",
+        "branch": "data-curation-target-alignment",
+        "problem": "A finite-budget curation gain does not identify whether a recipe changes the attainable target loss or merely reaches the same level sooner.",
+        "insight": "Separate endpoint advancement from acceleration, and examine whether a feasible allocation can correct a train–target mismatch.",
+        "method": "Teacher–student perceptron analysis, population bilevel optimality, and a baseline seen-training-versus-target loss diagnostic measured at half budget; paired mixture and selection experiments.",
+        "result": "Five independent runs under shared protocols: SlimPajama mixture comparisons at 160M and a TANDEM/Uniform scale check at 1.1B show negligible no-gap versus persistent finite-budget shifted/scarce-data gains; TinyLlama-1.1B selection compares in-distribution and MetaMath–Mammoth targets on a shared OpenWebMath pool.",
+        "limitation": "Population theorem assumes global minimization/consistent empirical risk minimization; static perceptron analysis omits LLM dynamics and order. Empirical Delta is not equivalent to distribution equality, has no universal threshold, and finite budgets do not establish asymptotic endpoints. Selection compares 3B retained tokens with a 5B full-pool baseline, plus a matched-size Random control. Total baseline/proxy/curation cost is not reported as a matched end-to-end budget. Code/configurations await internal approval; no independent replication.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-11-16",
+        "sections_read": "Primary abstract/history; HTML §§1–5, §7; Appendix A.3 population propositions and proofs, A.4 diagnostic measurement, A.5 protocols, A.6 tables/standard-deviation statements, A.7 limitations. A.1–2 replica derivations not fully audited; plots not digitized; no code run.",
+        "synthesis_status": "proposed",
+        "changes_existing_conclusion": "Adds a distinct question after target-aware selection: measure whether curation changes a finite-budget trajectory or supports an endpoint claim; use gap diagnostics as evidence-conditioned screening rather than a universal gate.",
+        "evidence_status": "Primary metadata, methods, controls and selected appendix proofs checked. Current paper promises future code release, not a verified implementation release.",
+        "independent_replication": false
+      },
+      "placement": "T2 after §3 target-distribution selection, before §4 FineWeb. Parallel conceptual followup, not a claimed direct replacement of DSIR.",
+      "proposal_en": "### Does Curation Change the Endpoint or the Time Needed to Reach It?\n\nA finite-budget gain from selection leaves another question: does it change attainable target performance or accelerate learning? [Wang et al. (27 October 2026)](https://arxiv.org/html/2610.36983v1) separate these effects. Their population argument assumes that baseline training globally minimizes the same objective as evaluation; under that condition, reallocation cannot produce a better endpoint. A correctable train–target mismatch creates potential headroom, without guaranteeing that a selector exploits it.\n\nTheir empirical diagnostic compares target loss with loss on examples already seen by one uncurated baseline, measured halfway through training. Five-run mixture experiments on SlimPajama at 160M parameters, with a TANDEM–Uniform comparison at 1.1B, find negligible gains for matched distributions and larger gains under domain shift or scarce-data repetition. These are gains at tested budgets, not measurements of infinite-budget endpoints.\n\nThe diagnostic is not a statistical distance: similar losses can conceal different distributions, and the paper does not establish a universal decision threshold. Static theory omits training dynamics and order; the experiments stop at 1.1B. Baseline and curation costs also require accounting, and implementation release remains pending. The contribution therefore sharpens what a “better data” claim must measure, rather than establishing that near-zero measured gaps make curation useless.",
+      "proposal_zh": "### 数据整理改变的是性能终点，还是达到终点所需的时间？\n\n选择数据在有限预算下带来收益之后，还需问：它改变了可达到的目标性能，还是加快了学习？[Wang 等（2026 年 10 月 27 日）](https://arxiv.org/html/2610.36983v1) 区分这两种效果。其总体风险论证假设基线训练已经全局最小化与评测相同的目标；在这一条件下，重新分配数据不能产生更好的终点。可修正的训练—目标错配提供潜在改进空间，但不保证选择器能够利用它。\n\n其经验诊断在训练进行到一半时，比较一个未经整理的基线模型在目标数据与已见训练样本上的损失。SlimPajama 上的 160M 参数混合实验重复五次，并以 1.1B 模型比较 TANDEM 与 Uniform，检查尺度迁移：分布匹配时收益很小，领域迁移或稀缺数据重复时收益更大。这些是已测试预算下的收益，并非无限预算终点的测量。\n\n该诊断不是统计距离：相近损失可能掩盖不同分布，论文也未建立通用决策阈值。静态理论忽略训练动力学与数据顺序，实验止于 1.1B；基线和整理成本仍须计入，相关实现尚待发布。因此，这项工作细化了“更好的数据”需要测量什么，不能据此断言测得的差距接近零就使数据整理无用。",
+      "evidence_checks": {
+        "definition": "§3.2 separates asymptotic endpoint from finite-budget acceleration; §A.3 global population/consistency assumptions.",
+        "diagnostic": "§4 Eq1 uses sum of absolute domain-weighted loss differences; Eq2 uses scalar absolute difference. Seen-training-data loss, not held-out train-distribution loss. §5/A5 measures at50% budget, no universal threshold.",
+        "scale": "Table3 Uniform minus TANDEM gain in perplexity: no-gap .05/.11; scarce-data2.58/2.29; shifted8.95/5.31 for160M/1.1B. Not accuracy percentage points.",
+        "cost": "Table5 40Ksteps,batch8,context2048. RegMix uses128 small1M proxies. Selection5B pool,60%retention3B vsBaseCT5B andRandom3B; Table6 steps/batch may not alone resolve actual consumed-token accounting. No end-to-end matched-cost claim.",
+        "replications": "§5/A5/A6 reportfiveindependent runs; sourceimplementationpendinginternalapproval; no independent reproduction bysurvey.",
+        "limits": "Finite-budget persistence is not empirical asymptotic identification. Delta may miss mismatches; no distribution-identity equivalence. Static theory ignores curriculum/order."
+      },
+      "pair_review": "Self-reviewed paragraph-by-paragraph: argument,dates,160M/1.1B,five runs,half-budget measurement,finite/asymptotic distinction and pending code match. Parent cross-review still required.",
+      "independent_replication_check": "Exact-title/ID replication, GitHub and author-blog queries found originals, mirrors and secondary summaries; no independent experiment or author implementation verified. Primary article still states release after internal approval."
+    }
+  ],
+  "candidates_not_promoted": [
+    {
+      "title": "Beyond the Log-Linear Frontier: Pre-Asymptotic Analysis of Finite-Budget Neural Scaling Laws",
+      "authors": [
+        "Tianyu Zhao",
+        "Zhixiang Ren"
+      ],
+      "url": "https://arxiv.org/abs/2611.13534",
+      "full_text_url": "https://arxiv.org/html/2611.13534v1",
+      "first_published_utc": "2026-11-10T03:56:41Z",
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_depth": "full_text_targeted",
+      "sections_read": "§1; §2.3 assumptions and selected §2.1–2.2 discussion; §3 introduction/3.1 setup; §§6.1–6.4 and §7; §5.3 allocation-regret proposition statements. Proof appendices and full§§3–5 not audited.",
+      "problem": "Finite-scale curvature, ill-conditioned flexible fits and allocation regret can diverge from a single asymptotic power law.",
+      "mechanism": "Spectral surrogate expansions, domain water filling and local curvature/envelope analysis; existing public pretraining-grid reanalyses.",
+      "verified_caveats": [
+        "Pythia5.89%/10.22% MAPE is a three-parameter shifted power law versus an unfloored two-parameter law, not validation of the full spectral expansion. Five pilots70M–1.4B, held-out2.8B/6.9B/12B;14 postwarmup checkpoints each (42 per corpus).",
+        "Chinchilla245 digitized triples:221 N<=4B pilot,24 held-out; loss<=3.15 trimming leaves205 pilot/23 held-out. No learning-rate histories, so trimming does not causally isolate schedule bias.",
+        "76.4% reduction is retrospective2D candidate-pool loss regret from0.0289 to0.0068nats; bins contain unequal compute, not new matched-compute training. Log-quadratic has constant affine allocation slope0.5288, not empirical proof of drifting exponent. It worsens1D frontier regret versus trimmed power law0.0709 vs0.0393nats despite better lossMAPE.",
+        "90% intervals quantify40 digitization-jitter replicates, not new training seeds.",
+        "RegMix59.4% RMSE gain is SAME-SCALE held-out1M mixtures across13 target domains, despite abstract cross-scale wording. Cross-scale results are ranking and selection; all four nonlinear methods find the same best of64 1B candidates, so zero regret is not a continuous global optimum.",
+        "No study code link found in accessed primary HTML; original-grid provenance cited but not independently rerun."
+      ],
+      "decision": "Retain targeted-reading queue. Useful control/measurement evidence, but not yet a validated general finite-budget prescription; T1 already covers form uncertainty and optimization confounding. Prioritize distinct curation/endpoint question this round.",
+      "changes_existing_conclusion": "No body change proposed; these caveats prevent promoting headline percentages as compute savings or cross-scale RMSE."
+    },
+    {
+      "title": "When and How SignSGD Outperforms SGD: A Functional Scaling Law Perspective",
+      "authors": [
+        "Zilin Wang",
+        "Binghui Li",
+        "Jia-Nan Wang",
+        "Lean Wang",
+        "Jinbo Wang",
+        "Lei Wu"
+      ],
+      "url": "https://arxiv.org/abs/2611.16560",
+      "full_text_url": "https://arxiv.org/html/2611.16560v1",
+      "first_published_utc": "2026-11-12T09:47:04Z",
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_depth": "full_text_targeted",
+      "sections_read": "Abstract/metadata/history, §5.2, AppendixA comparison to prior theories, H.3 training configuration/schedules; contents. No theorem proofs audited.",
+      "problem": "How does noise-conditioned sign normalization alter schedule and batch-size scaling?",
+      "mechanism": "Diagonal power-law kernel, label-noise-dominated SDE; noise/curvature alignment motivates square-root spectral preconditioning.",
+      "evidence_conditions": "0.1B LLaMA-style model10Btokens;cosine and8-1-1 fit predictsheld-outWSD;constant-rate B64/128 fit predictsB256. Adam extension is heuristic.",
+      "decision": "Targeted queue pending full theoretical and empirical audit. Not evidence of universal Muon/Adam superiority or a large-model compute optimum."
+    },
+    {
+      "title": "Learning Rate Transfer and Feature Learning Across Depth for Constrained Spectral Optimizers: Complete Scion",
+      "authors": [
+        "Eline Pot",
+        "Laurent Lefebvre",
+        "Mathieu Segond",
+        "Antonio Silveti-Falls"
+      ],
+      "url": "https://arxiv.org/abs/2611.15291",
+      "first_arxiv_utc": "2026-11-11T10:26:02Z",
+      "publication_month_shown": "2026-10 (TMLR journal reference)",
+      "first_published_date": null,
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_depth": "abstract/metadata/history",
+      "decision": "Queue. ArXiv debut Nov11 is not necessarily first public date; TMLR earlier date unresolved. Need full controls and depth/width conditions before revising μP discussion."
+    },
+    {
+      "title": "Scaling Laws For Data-Constrained Dense Retrieval",
+      "authors": [
+        "Bowen Fu",
+        "Jingtao Zhan"
+      ],
+      "url": "https://arxiv.org/abs/2611.04979",
+      "first_published_utc": "2026-11-03T14:33:11Z",
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_depth": "abstract/metadata/history",
+      "decision": "Queue specialized BERT/MSMARCO fine-tuning setting;35 models and minimum-over-trajectory evaluation require selection/cost audit, no transfer to generative pretraining claimed."
+    },
+    {
+      "title": "Towards a Comprehensive Scaling Law of Mixture-of-Experts",
+      "url": "https://arxiv.org/abs/2509.23678",
+      "proceedings_url": "https://aclanthology.org/2026.emnlp-main.1227/",
+      "first_published_utc": "2025-09-28T06:35:34Z",
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_depth": "abstract/metadata/history; proceedings discovery bibliography",
+      "decision": "Resolves Nov9 preprint-identity uncertainty. Not new November2026 work: arXivv1 Sep2025 says446experiments/XingwuSun whereas Oct2026 proceedings says450/SammSun; do not silently merge counts or author names without version comparison. No body adoption."
+    }
+  ],
+  "access_and_coverage_limits": [
+    "Search date/site constraints returned older and unrelated sources; no exhaustive census or no-new-material conclusion.",
+    "Primary scientific claims only; secondary PicX excerpts were discovery signals.",
+    "No social engagement metrics collected by this agent; community agent handlesX/YouTube/Reddit.",
+    "No model training, code execution, independent reproduction or pixel-level plot audit.",
+    "No new T3 body addition justified in this targeted pass; existing systems claims remain unchanged.",
+    "Parent owns canonical integration,bilingualcrossreview,builds andpublishing."
+  ],
+  "editorial_summary": "Recommend one T2 followup distinguishing curation endpoint claims from finite-budget gains, with strict diagnostic/theorem boundaries. Keep finite-budget spectral reanalysis deeply examined in queue; all four requested version checks unchanged.",
+  "cross_review_of_frontier": {
+    "checked_on": "2026-11-16",
+    "source": "https://arxiv.org/pdf/2611.17287v1",
+    "proposal_file": "sources/weekly-2026-11-16-frontier.json",
+    "reading_scope": "Original PDF §§2–4 objectives/verifier definitions, §5.1–5.4 and Tables1/3/4, AppendixB algorithm, C.1–C.2 full experimental protocol. No proof/code rerun or pixel audit.",
+    "verdict": "Core objective, numerical evidence and bilingual same-question adaptation caveat supported; two small clarifications recommended.",
+    "checks": [
+      "Eq10–11 defaultgamma1 weights only negatives bynon-falsified fraction; all-rejected groupszero actorweight; positives no direct loss.",
+      "Table3 CodeContests4B pass51266.95/51.05/48.54 andpass1NOPO26.87/GRPO37.23 verified. Finitebudget coverage, not a selector or proven zero-to-nonzero support.",
+      "AppendixC.1 says same testset for maintraining/evaluation; Table4 targetbenchmarksunusedfortraining.",
+      "C.2 sixteenprompts×sixteenrollouts,max150globalsteps; same settingsnotmethod-specifictotalcompute.",
+      "C.2 entropy checkpoint rule explicitly applies to negative-optimization-dominated methods; precise thresholdnotgiven."
+    ],
+    "recommended_edits": [
+      "Add explicit pass@1 NOPO26.87 vsGRPO37.23 tradeoff inbothlanguages.",
+      "Qualify entropy-based last-saved checkpoint selection to methods dominatedbynegativeupdates, notallruns."
+    ],
+    "communicated_to": [
+      "/root",
+      "/root/frontier_nov16"
+    ],
+    "resolution": "Frontier agent confirms both recommended edits incorporated in the paired NOPO proposal."
+  },
+  "incoming_cross_review": {
+    "reviewer": "frontier_nov16",
+    "date": "2026-11-16",
+    "primary_scope": "§§3.2–5.2, A.3–A.5/A.6 of2610.36983v1",
+    "verdict": "Pass; no substantive correction.",
+    "checks": "Global population minimizer/consistent ERM boundary, empirical seen-training loss rather than held-out train-distribution loss, half-budget diagnostic,160Mmixture plus1.1BTANDEM/Uniform check,fiveindependentruns,pendingimplementation;pairedprose avoidsasymptoticempiricalclaimanduniversalDeltathreshold."
+  },
+  "incoming_cross_review_community": {
+    "reviewer": "community_nov16",
+    "date": "2026-11-16",
+    "verdict": "Paired narrative/translation pass. Evidence-log sign label corrected to Uniform minus TANDEM; positive source values unchanged. Paired prose now explicitly names the two methods in the1.1Bcheck."
+  }
+}

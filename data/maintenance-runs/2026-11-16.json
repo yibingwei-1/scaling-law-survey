@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-16",
+  "edition": "v0.3.9",
+  "search_window": {
+    "from": "2026-10-26",
+    "through": "2026-11-16"
+  },
+  "status": "completed_with_access_limits",
+  "new_primary_sources": [
+    "wang2026curationgap",
+    "xu2026nopo",
+    "brown2026unbundling",
+    "tigges2026neurons"
+  ],
+  "new_body_sources": [
+    "wang2026curationgap",
+    "xu2026nopo",
+    "brown2026unbundling"
+  ],
+  "catalog_only_sources": [
+    "tigges2026neurons"
+  ],
+  "revised_sources": [
+    "khandelwal2026multimodalmixtures"
+  ],
+  "new_community_records": [],
+  "new_high_attention_records": 0,
+  "chapters_changed": [
+    "T2",
+    "T4",
+    "T7",
+    "community",
+    "introduction"
+  ],
+  "research_logs": [
+    "sources/weekly-2026-11-16-foundations.json",
+    "sources/weekly-2026-11-16-frontier.json",
+    "sources/weekly-2026-11-16-community.json",
+    "sources/weekly-2026-11-16-editor.json",
+    "sources/weekly-2026-11-16-review.json"
+  ],
+  "reason_for_body_updates": [
+    "Separate finite-budget acceleration from endpoint claims and conditional data-gap diagnostics.",
+    "Partial feedback can be useful when rejection is reliable, with same-question adaptation and budget-dependent coverage boundaries.",
+    "Separate visual pretraining priors from dedicated capacity and placement under defined training budgets."
+  ],
+  "version_correction": "Khandelwal v3 datedNov8 foundNov16; Nov9 latestv2 observation incomplete, historical log retained. Targeted current claims unchanged; not full diff.",
+  "review": [
+    "Root reviewed all five changed chapter pairs paragraph by paragraph: arguments, quantities, conditions, links and limitations. Independent cross-reviews checked T2 diagnostic, NOPO and Unbundling against primary methods/appendices. Clarified TANDEM–Uniform-only scale check, finite versus asymptotic gains, negative-update checkpoint rule, pass@1 tradeoff, and recaptioning accounting as an inference. Goodfire local/high-tail evidence remains index/radar only. Unchanged chapter hashes and historical social counters retained. No experiments independently rerun. Final Chinese copyedit shortens clauses without changing the paired English meanings, to avoid line-leading punctuation and a detached opening quote in PDF. Final feedback-design sentence shortened again with the same trust-and-independent-evaluation meaning.",
+    "All102 English and73 Chinese pages inspected through16contact sheets. Enlarged EN1–3,15–16,39–40,65–66,80–81,102; ZH1–2,12–13,28–29,46–47,56–57,73. Root additionally reviewed EN65/80 andZH12/28/46/56. Final Chinese copyedits changed only raster pages12/28, both rechecked; a subsequent same-meaning feedback sentence edit changed only28, re-rendered and rechecked. No remaining observed clipping, overlap, missing glyph blocks, broken tables or reported punctuation defects. Contact sheets provide all-page layout coverage, not full-size proofreading of every page. No scientific experiments independently reproduced."
+  ],
+  "validation": {
+    "status": "pass",
+    "checked_on": "2026-11-16",
+    "quality_record": "data/quality-check.json",
+    "pdf_pages": {
+      "en": 102,
+      "zh-CN": 73
+    },
+    "checks": [
+      "Bilingual schema/link/fingerprint validation",
+      "Both PDF --check:26display formulas,zero fallback,397unique external targets,528per-line occurrences",
+      "All-page contact sheets and enlarged changed-page review",
+      "Historical community records unchanged; only declared existing source revision changed"
+    ]
+  },
+  "access_limits": [
+    "Representative discovery, not exhaustive.",
+    "X403 and YouTube Cache miss persist; missing metrics do not mean absent discussion.",
+    "Unbundling project site inaccessible via web tool; NOPO HTML404 but primary PDF read.",
+    "No independent experiments or complete revision diffs."
+  ],
+  "publication_target": "https://github.com/yibingwei-1/scaling-law-survey",
+  "counts": {
+    "catalog": 202,
+    "technical_sources_cited": 187,
+    "community": 24,
+    "technical_han_characters": 47995
+  },
+  "completed_on": "2026-11-16"
+}

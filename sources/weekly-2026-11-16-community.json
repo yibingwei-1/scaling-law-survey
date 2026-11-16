@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-11-16",
+  "window": {
+    "start": "2026-10-26",
+    "end": "2026-11-16",
+    "inclusive": true,
+    "priority_subwindow": {
+      "start": "2026-11-10",
+      "end": "2026-11-16"
+    }
+  },
+  "baseline_head": "987453c0eaa805267bf090c64caac5bfa893a9da",
+  "baseline_edition": "v0.3.8",
+  "baseline_catalog_count": 24,
+  "baseline_files_read": [
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-11-09-community.json",
+    "sources/community.json (identities and metrics policy)",
+    "docs/04-community-radar.md (sections and final additions)",
+    "docs/en/06-theory-evaluation.md (closing sections)"
+  ],
+  "scope": "Only this weekly JSON is written as a publishable source record; temporary primary Markdown is ignored. Root owns canonical sources, chapters, state, git and PDFs.",
+  "policy": {
+    "missing_metrics": "null means unavailable, never zero",
+    "metric_observation": "Indexed counts have unknown measurement times; do not infer growth from relative-time renderings.",
+    "attention_thresholds": {
+      "reddit_score": 100,
+      "youtube_views": 100000,
+      "x_explicit_views": 100000
+    },
+    "cross_platform_ranking": false,
+    "deduplication": "Preserve24 historical observations; same Goodfire conversation followed without a new high-attention event.",
+    "tools": "Actual web__run queries/original reads and an official Markdown download; no logged-in social API."
+  },
+  "search_query_count": 43,
+  "queries": [
+    {
+      "batch": 1,
+      "queries": [
+        {
+          "q": "\"scaling laws\" after:2026-11-09 before:2026-11-17 site:reddit.com"
+        },
+        {
+          "q": "\"test-time scaling\" after:2026-11-09 before:2026-11-17 site:reddit.com"
+        },
+        {
+          "q": "\"scaling laws\" after:2026-10-25 before:2026-11-17 site:x.com"
+        },
+        {
+          "q": "\"scaling\" \"November 2026\" site:youtube.com/watch"
+        }
+      ],
+      "outcome": "All four queries returned no results. This is a visibility limitation, not evidence of no discussion."
+    },
+    {
+      "batch": 2,
+      "queries": [
+        {
+          "q": "\"scaling\" \"paper\" after:2026-11-09 before:2026-11-17 site:reddit.com/r/LocalLLaMA"
+        },
+        {
+          "q": "\"scaling\" \"compute\" after:2026-11-09 before:2026-11-17 site:reddit.com/r/singularity"
+        },
+        {
+          "q": "\"test-time compute\" after:2026-11-09 before:2026-11-17"
+        },
+        {
+          "q": "\"Neural Networks Are Already Clean\" after:2026-11-09 before:2026-11-17"
+        }
+      ],
+      "outcome": "Discovered original Goodfire companion through November12 LessWrong linkpost; also NCM, context-length and TorchTitan discussions. Technical judgments use primary sources."
+    },
+    {
+      "batch": 3,
+      "queries": [
+        {
+          "q": "\"Neurons as an Interpretable Basis\" site:reddit.com"
+        },
+        {
+          "q": "\"Neurons as an Interpretable Basis\" site:youtube.com/watch"
+        },
+        {
+          "q": "\"Neurons as an Interpretable Basis\" site:x.com"
+        },
+        {
+          "q": "\"scaling to 1T\" \"TorchTitan\""
+        }
+      ],
+      "outcome": "Exact title platform searches did not yield qualified metrics; TorchTitan original indexed November13 score16. Goodfire X announcement403. Primary companion and Markdown accessible; METR update log still lists November6."
+    },
+    {
+      "batch": 4,
+      "queries": [
+        {
+          "q": "\"Goodfire\" \"neurons\" after:2026-11-09 before:2026-11-17 site:reddit.com"
+        },
+        {
+          "q": "\"Goodfire\" \"interpretable basis\" youtube"
+        },
+        {
+          "q": "\"scaling\" \"reinforcement\" after:2026-11-09 before:2026-11-17 site:x.com -site:blog.x.com -site:communitynotes.x.com"
+        },
+        {
+          "q": "\"scaling law\" \"November\" \"2026\" youtube"
+        }
+      ],
+      "outcome": "Found author interview on Cognitive Revolution, one low-score podcast repost, and Honesty.Tools reading note. No verified new high-attention X/YouTube observation."
+    },
+    {
+      "batch": 5,
+      "queries": [
+        {
+          "q": "\"Next-Concept Modeling\" \"November\" \"2026\" Reddit"
+        },
+        {
+          "q": "\"scaling laws\" \"2026\" site:youtube.com/watch",
+          "recency": 21
+        },
+        {
+          "q": "\"test-time\" \"scaling\" site:youtube.com/watch",
+          "recency": 7
+        },
+        {
+          "q": "\"reinforcement learning\" \"scaling\" after:2026-11-09 before:2026-11-17 site:reddit.com"
+        }
+      ],
+      "outcome": "NCM secondary summaries and old October9 primary lead surfaced; conference keynoteNovember17 is future to this run and was not treated as a released recording."
+    },
+    {
+      "batch": 6,
+      "queries": [
+        {
+          "q": "\"hqXYtqQq50g\""
+        },
+        {
+          "q": "\"Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation\" site:reddit.com/r/LocalLLaMA"
+        },
+        {
+          "q": "\"goodfire\" \"neurons\" after:2026-11-09 before:2026-11-17 site:reddit.com/r/singularity"
+        },
+        {
+          "q": "\"scaling\" \"multimodal\" after:2026-11-09 before:2026-11-17 site:reddit.com"
+        }
+      ],
+      "outcome": "YouTube watch page Cache miss. Podcast Reddit indexNovember12 score1. NCM original page readable but only unanchored relative date and no numeric counter; no counter adopted."
+    },
+    {
+      "batch": 7,
+      "queries": [
+        {
+          "q": "\"nextconcept_modeling_fast_parallel_coarsetofine\" \"votes\""
+        },
+        {
+          "q": "\"The Neuron Basis\" \"hqXYtqQq50g\""
+        },
+        {
+          "q": "\"Neurons as an Interpretable Basis\" \"critique\""
+        },
+        {
+          "q": "\"Neurons as an Interpretable Basis\" \"November 16\""
+        }
+      ],
+      "outcome": "Most criticism results refer to October essay, not November companion. No new platform counter from these queries."
+    },
+    {
+      "batch": 8,
+      "queries": [
+        {
+          "q": "\"compute-optimal\" after:2026-10-25 before:2026-11-17 site:reddit.com"
+        },
+        {
+          "q": "\"data-constrained\" after:2026-10-25 before:2026-11-17 site:x.com"
+        },
+        {
+          "q": "\"reward scaling\" after:2026-10-25 before:2026-11-17 site:reddit.com"
+        },
+        {
+          "q": "\"test-time compute\" after:2026-10-25 before:2026-11-17 site:youtube.com/watch"
+        }
+      ],
+      "outcome": "Most results irrelevant or absent, including a Reddit game. No qualified platform observation."
+    },
+    {
+      "batch": 9,
+      "queries": [
+        {
+          "q": "\"Next-Concept Modeling\" site:reddit.com/r/LocalLLaMA \"November 08\" \"votes\""
+        },
+        {
+          "q": "\"neurons\" \"Goodfire\" after:2026-11-10 before:2026-11-17 site:reddit.com/r/MachineLearning"
+        },
+        {
+          "q": "\"METR\" \"correction\" after:2026-11-09 before:2026-11-17"
+        },
+        {
+          "q": "\"scaling laws\" \"November 2026\" site:x.com -site:blog.x.com"
+        }
+      ],
+      "outcome": "Goodfire companion Reddit original indexNovember13 score53; direct authoru/TemetN, unanchored1h. METR results mainly repeated report/secondary commentary, no newly verified official correction."
+    },
+    {
+      "batch": 10,
+      "queries": [
+        {
+          "q": "\"1xx1k2o\" \"votes\""
+        },
+        {
+          "q": "\"Unbundling Multimodal Vision Encoding\" site:reddit.com"
+        },
+        {
+          "q": "\"Unbundling Multimodal Vision Encoding\" site:x.com"
+        },
+        {
+          "q": "\"Unbundling Multimodal Vision Encoding\" site:youtube.com/watch"
+        }
+      ],
+      "outcome": "No search results for four targeted queries. Root-supplied Unbundling Reddit original readable with author disclosure but no anchored date or counters."
+    },
+    {
+      "batch": 11,
+      "queries": [
+        {
+          "q": "\"Unbundling Multimodal\" \"votes\""
+        },
+        {
+          "q": "\"Meta FAIR + NYU\" \"November 15 2026\""
+        },
+        {
+          "q": "\"meta_fair_nyu_unbundling\" \"November\""
+        }
+      ],
+      "outcome": "Only third-party date/heat or other-platform counts. Neither those nor alphaXiv/HF votes substitute for Reddit metrics. Both author X links403."
+    }
+  ],
+  "proposal": {
+    "status": "material_primary_followup_without_new_high_attention_record",
+    "recommended_new_community_records": 0,
+    "entries": [],
+    "primary_source_catalog_records": [
+      {
+        "id": "tigges2026neurons",
+        "title": "Neurons as an Interpretable Basis",
+        "authors": [
+          "Curt Tigges",
+          "Matthew Kowal",
+          "Thomas McGrath",
+          "Owen Lewis",
+          "Nick Cammarata"
+        ],
+        "year": 2026,
+        "date": "2026-11-10",
+        "first_published": "2026-11-10",
+        "first_published_date": "2026-11-10",
+        "last_revised_date": null,
+        "type": "official_technical_report",
+        "url": "https://www.goodfire.com/research/neurons-as-an-interpretable-basis/",
+        "full_text_url": "https://www.goodfire.com/research/neurons-as-an-interpretable-basis/article.md",
+        "branch": [
+          "T6"
+        ],
+        "version": "Mutable official web report, retrieved 2026-11-16; no numbered revision history verified",
+        "version_read": "Official HTML and Markdown as retrieved 2026-11-16",
+        "latest_version_verified": "Web report retrieved 2026-11-16",
+        "reading_depth": "targeted_fulltext",
+        "verification_date": "2026-11-16",
+        "synthesis_status": "index_only",
+        "independent_replication": false,
+        "problem": "Can readable neuron labels explain computations rather than only classify compelling examples?",
+        "insight": "Evaluate native MLP units with sparsification and held-out replacement tests.",
+        "method": "Qwen3.6-35B-A3B; router-weighted layer top-320 mask, agent-written descriptions, held-out simulation and random-direction controls.",
+        "result": "High-tail simulation restores 72.7% of a ten-level oracle ceiling across 486 poles; sparse-model benchmark recovery uses 91M SFT and 9M RL tokens.",
+        "limitation": "Conditional local interventions; remaining benchmark losses, fixed routing, partial activation regimes, unaudited interactive exhibits and no independent rerun. Not a universal interpretability scaling law.",
+        "sections_read": "Header/metadata; definitions; sparsity and shared-expert scope; random-direction summary; description-generation, detection, simulation and input-synthesis methods/captions; Table3; fine-tuning appendix and Table8; token-level simulation appendix; conclusion/future-work. Not all galleries, every appendix, interactive chart states, atlas files or code.",
+        "changes_existing_conclusion": "Resolves the pending-companion status and adds testable conditional evidence; preserves the distinction between local neuron explanation and full-model or scaling-law explanation."
+      }
+    ],
+    "technical_body_change": false,
+    "t6_insertion_zh": "此前“可读标签不等于机制解释”的问题，现在有了可检查的后续。[Tigges等的配套报告](https://www.goodfire.com/research/neurons-as-an-interpretable-basis/)于2026年11月10日公开：它在Qwen3.6-35B-A3B上检验原生MLP神经元，使用稀疏化、随机方向对照和留出文本上的激活替换，而非只展示解释标签。每层按路由加权强度保留4,096个已路由激活中的320个，会移除92.2%的该类激活；共享专家不动。推理表现恢复还使用91M token的SFT和9M token的RL，Table8仍保留MMLU-Pro、MMLU和HellaSwag的下降。486个神经元极点的模拟结果约为十级oracle可恢复损伤上限的73%，只汇总p99.9以上等强激活区间，并固定原模型路由。因而这一进展支持带条件的局部解释实验；它尚未给出跨模型规模的理解率—计算定律，也没有证明整体行为、弱激活或注意力已被完整解释。报告是作者证据，本综述未独立重跑。",
+    "t6_insertion_en": "The concern that readable labels need not explain computation now has a testable follow-up. [Tigges et al.’s companion report](https://www.goodfire.com/research/neurons-as-an-interpretable-basis/), dated November 10, 2026, studies native MLP neurons in Qwen3.6-35B-A3B through sparsification, random-direction controls and activation replacement on held-out text. Keeping 320 of 4,096 routed activations per layer by router-weighted strength removes 92.2% of those activations; the shared expert remains unchanged. Recovering reasoning performance additionally uses 91M SFT and 9M RL tokens, and Table 8 retains losses on MMLU-Pro, MMLU and HellaSwag. Simulation across 486 neuron poles recovers about 73% of a ten-level oracle’s recoverable-damage ceiling, pooling only strong activation regimes such as p99.9 and above while fixing the original routing. This supports conditional local explanation experiments. It does not establish a cross-model understanding-versus-compute law or complete explanations of behavior, weak activations or attention. These are author-reported results; this survey did not independently rerun them.",
+    "radar_heading_zh": "## 12. 2026-11-16 追踪：从待发布声明到可检查的神经元实验",
+    "radar_heading_en": "## 12. November 16, 2026: From a pending claim to testable neuron experiments",
+    "radar_paragraph_zh": "Goodfire的[配套技术报告](https://www.goodfire.com/research/neurons-as-an-interpretable-basis/)已公开，原站日期为11月10日；此前“等待配套论文”的状态应更新。[11月13日Reddit讨论](https://www.reddit.com/r/singularity/comments/1xvb8kj/neurons_as_an_interpretable_basis/)在本轮索引中显示53分，低于100分阈值。它是RD-12既有争论的后续，不新增独立高关注事件或刷新旧计数。新报告把标签推进到稀疏化和留出替换实验，但推理恢复含额外训练，73%也只指强激活区间相对oracle上限的损伤恢复。X发布帖返回403；[作者访谈](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/)确认节目身份，YouTube页面返回Cache miss，观看数保持未知。",
+    "radar_paragraph_en": "Goodfire’s [technical companion](https://www.goodfire.com/research/neurons-as-an-interpretable-basis/) is now public, with a November 10 date on the original site, resolving the pending-companion status. A [November 13 Reddit discussion](https://www.reddit.com/r/singularity/comments/1xvb8kj/neurons_as_an_interpretable_basis/) has indexed score 53 in this search, below the 100-point threshold. It follows the existing RD-12 conversation; it neither creates an independent high-attention event nor refreshes historical counters. The report moves from labels to sparsification and held-out replacement experiments, but reasoning recovery includes extra training and 73% concerns strong-tail damage recovery relative to an oracle ceiling. The X announcement returned 403. The [author interview’s own site](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/) establishes the episode’s identity; YouTube returned Cache miss, leaving view counts unknown.",
+    "conclusion_change": "The companion exists and supplies local intervention evidence; no universal exponent, solved interpretability or independent replication follows.",
+    "t6_insertion_status": "Not selected by root: this is a bounded mechanism study, not a measured cross-scale law. Draft retained below for provenance, not adopted as technical-body text."
+  },
+  "primary_source_checks": [
+    {
+      "url": "https://www.goodfire.com/research/neurons-as-an-interpretable-basis/",
+      "verification_date": "2026-11-16",
+      "record_pointer": "proposal.primary_source_catalog_records[0]",
+      "date_evidence": "Original header and BibTeX explicitly November10,2026. LessWrong linkpost November12 says yesterday; not used to override primary date.",
+      "artifact_fingerprint": {
+        "scope": "Official Markdown bytes used for this reading; stored only in ignored tmp",
+        "sha256": "55d3b4617458f17e4ae14c82d24d0bd4deaac1903c1bea2076d42ba7d3ccad4b"
+      },
+      "version_caution": "Current original abstract differs from the quoted abstract in Nov12 linkpost; no exact revision date or comprehensive diff established. Old Already Clean essay still says forthcoming; that stale phrase cannot override the released companion.",
+      "evidence_audit": {
+        "sparsity": "Top320 ranks absolute activation times router weight over8x512 routed neurons, zeroing others before downprojection; shared expert untouched. Not92.2% parameters or FLOPs removed.",
+        "recovery": "All weights train under the mask;91M KL-distillationSFT tokens plus9M RL. Protocol prose describes original pools while currentTable8 marks trained columns with RACE replacements and hardware differences. Avoid merging variants into one exact result.",
+        "retained_losses": "CurrentTable8 top320trained vsbase: MMLU-Pro -2.9points, MMLU -1.0, HellaSwagaccuracy -1.2 (normalized -2.3), intervals excludezero.",
+        "evaluation_caps": "Thinking panel4096tokens; PanelV2 note separately says base finished noAIME item at16k. Do not label all reasoning results4096cap or treat finishing gains as new ability.",
+        "simulation": "486poles; per-pole isotonic10level tables fit description-side windows, testwindows heldout; cleanroutingfixed; headline72.7%/73% relativeoracleceiling, Table3 allbands pools99.9–99.99,99.99+,top1000 only. Two73% figures (damage concentration and recoveryratio) differ.",
+        "scope": "Authors call compute-scaling of understanding futurework; weakactivations,attention,trainingevolution/generalization unresolved. No independent rerun; no completeatlas or interactiveinspection."
+      }
+    },
+    {
+      "url": "https://already-clean.goodfire.com/",
+      "reading_depth": "selected_official_sections",
+      "finding": "Working-hypothesis framing and old forthcoming phrase still visible. Record companion separately datedNov10; do not rewrite historicOct15 claim as already technically verified then.",
+      "status": "watchlist_resolved_with_limits"
+    },
+    {
+      "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+      "reading_depth": "summary_and_update_log",
+      "finding": "Official update log still listsNov6 AEFitem1.1 Yes→No; no new correction verified in opened log. Prior slope-vs-cause limitation unchanged.",
+      "status": "existing_event_no_conclusion_change"
+    },
+    {
+      "url": "https://www.honesty.tools/blog/goodfire-clean-neurons-reading-note/",
+      "title": "We read Goodfire’s “Neurons as an Interpretable Basis” post",
+      "authors": [
+        "Abe (Honesty.Tools)"
+      ],
+      "published_at": "2026-11-10",
+      "last_revised_date": "2026-11-10",
+      "reading_depth": "rendered_reading_note",
+      "finding": "Explicitly a staticreading, notreplication. Table8 losses and distinctionbetween73%measures independently checked againstprimary here. Its claim that original never saysfullrecovery is not true of currentabstract; no datedrevision reconstructed. Its atlas/censusclaim not independently checked and not adopted. Its4096cap shorthand notgeneralized toPanelV2.",
+      "status": "context_only_not_independent_replication"
+    },
+    {
+      "url": "https://livgorton.com/already-clean-thoughts/",
+      "title": "Some initial thoughts on Nick Cammarata's \"Neural Networks Are Already Clean\"",
+      "published_at": "2026-10-20",
+      "reading_depth": "header_introduction_and_concerns",
+      "finding": "Critique targets prior visionessay/definition and experimentalcontrols; it predatesNov10companion. Do not call it independent replication orrefutation of the newQwen3.6report.",
+      "status": "existing_followup_queue_no_new_experiment_audit"
+    }
+  ],
+  "context_candidates": [
+    {
+      "candidate_id": "CTX-GOODFIRE-COMPANION",
+      "platform": "Reddit",
+      "community": "r/singularity",
+      "title": "Neurons as an Interpretable Basis",
+      "url": "https://www.reddit.com/r/singularity/comments/1xvb8kj/neurons_as_an_interpretable_basis/",
+      "author": "u/TemetN",
+      "published_at": "2026-11-13",
+      "publication_date_evidence": "[Friday November13 2026] in original-index result",
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": 53
+      },
+      "metric_evidence": "[Friday November 13 2026] [+53 votes]",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "access_status": "Original readable, direct1hago unanchored andno numericcounters; selectedrepliesonly",
+      "attention_status": "context_below_screening_threshold",
+      "primary_sources": [
+        "https://www.goodfire.com/research/neurons-as-an-interpretable-basis/"
+      ],
+      "status": "followup_to_RD12_not_new_event"
+    },
+    {
+      "candidate_id": "CTX-GOODFIRE-PODCAST",
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=hqXYtqQq50g",
+      "title": "The Neuron Basis: Goodfire's Curt Tigges on Agentic Interp, Monosemanticity & Reverse Engineering",
+      "channel": "Cognitive Revolution",
+      "episode_page": "https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/",
+      "episode_page_date": "2026-11-10",
+      "published_at": null,
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": null
+      },
+      "access_status": "Originalepisodepage readable; YouTubeembed andwatch Cachemiss",
+      "reading_depth": "episodeidentity,shownotesandopeningtranscript; notwatched",
+      "status": "candidate_only_same_conversation",
+      "note": "Episode date not asserted asYouTubeupload date; automatedshownotes/transcript notused for technicalnumbers."
+    },
+    {
+      "candidate_id": "CTX-TORCHTITAN",
+      "platform": "Reddit",
+      "url": "https://www.reddit.com/r/MachineLearning/comments/1xvce5h/scaling_to_1t_moe_on_torchtitan_p/",
+      "title": "Scaling to 1T MoE on TorchTitan [P]",
+      "published_at": "2026-11-13",
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "score": 16,
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null
+      },
+      "metric_evidence": "[Friday November13 2026] [+16 votes]",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "attention_status": "context_below_screening_threshold",
+      "status": "technical_followup_queue",
+      "reason": "Author reply says fulltraining hasnotstarted; throughputengineering results nottrained1Tqualityevidence. LinkedoriginalDomyn/PyTorchblogs notaudited here; no newtechnicalclaim adopted."
+    },
+    {
+      "candidate_id": "CTX-NCM",
+      "platform": "Reddit",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xr6krp/nextconcept_modeling_fast_parallel_coarsetofine/",
+      "author": "u/Lorian0x7",
+      "title": "Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation: This will completely change everything!",
+      "published_at": null,
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "score": null,
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null
+      },
+      "access_status": "Originalreadable butunanchored56mago; numericmetrics unavailable",
+      "primary_source_lead": "https://arxiv.org/abs/2610.14162",
+      "status": "candidate_only",
+      "reason": "No indexedcounter/dateverified. Headlinefrontiercapabilityon32GB claim notadopted; primarynotread inthissubtask."
+    },
+    {
+      "candidate_id": "CTX-UNBUNDLING",
+      "platform": "Reddit",
+      "community": "r/MachineLearning",
+      "url": "https://www.reddit.com/r/MachineLearning/comments/1xx1k2o/meta_fair_nyu_unbundling_multimodal_vision/",
+      "title": "[Meta FAIR + NYU] Unbundling Multimodal Vision Encoding: training 200+ MLLMs to find encoder pretraining is optional but vision-only parameters are not [R]",
+      "author": "u/trungh98",
+      "author_disclosure": "Originalpost says I am oneof theauthors",
+      "published_at": null,
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "score": null,
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null
+      },
+      "access_status": "Originalbody andselectedreply readable; direct1hago unanchored; no numericmetrics",
+      "primary_sources": [
+        "https://arxiv.org/abs/2611.17334",
+        "https://unbundling.github.io"
+      ],
+      "status": "candidate_only_metrics_unavailable",
+      "reason": "Rootaudits primary. SecondaryNov15date/heat andHF/alphaXivvotes arenot Redditdate/counterverification; nohighattentionclassification."
+    }
+  ],
+  "unverified_candidates": [
+    {
+      "platform": "X",
+      "url": "https://x.com/GoodfireAI/status/2120221477245182460",
+      "published_at": null,
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": null
+      },
+      "access_status": "403Forbidden",
+      "status": "not_promoted"
+    },
+    {
+      "platform": "X",
+      "url": "https://x.com/choang333/status/2121335484236386574",
+      "published_at": null,
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": null
+      },
+      "access_status": "403Forbidden",
+      "status": "not_promoted"
+    },
+    {
+      "platform": "X",
+      "url": "https://x.com/_ellisbrown/status/2121335477244428419",
+      "published_at": null,
+      "observed_at": "2026-11-16",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": null
+      },
+      "access_status": "403Forbidden",
+      "status": "not_promoted"
+    }
+  ],
+  "not_selected": [
+    {
+      "url": "https://www.reddit.com/r/philosophypodcasts/comments/1xud1jy/the_cognitive_revolution_the_neuron_basis/",
+      "date": "2026-11-12",
+      "indexed_score": 1,
+      "reason": "SameGoodfireauthorinterview; lowattention and noindependent evidence."
+    },
+    {
+      "url": "https://www.lesswrong.com/posts/GPDhwwsFoZGwbcvdS/linkpost-neural-networks-are-already-clean-followup",
+      "date": "2026-11-12",
+      "reason": "Discoverylink; outside requested3platformcatalog andsameconversation. Its yesterday wording conflictswithprimaryNov10; quotedabstractnotused ascurrentversion."
+    },
+    {
+      "url": "https://nitter.rdrama.net/GoodfireAI",
+      "reason": "Third-partymirrorcounters notadopted asXmetrics."
+    },
+    {
+      "url": "https://sc26.conference-program.com/presentation/?id=key101&sess=sess248",
+      "reason": "November17futurekeynote; no releasedrecordingvalidated onNov16."
+    },
+    {
+      "url": "https://developers.reddit.com/apps/blackout-sq356",
+      "reason": "Keywordcollision withgame rewards, outside scientificscope."
+    }
+  ],
+  "limitations": [
+    "Purposeful English-language discovery, not a platform census or live ranking.",
+    "Date-filtered searches surface older originals or recent replies; social metrics remain indexed snapshots unless explicitly noted.",
+    "No complete comment trees, video viewing, figure digitization, atlas recount, code execution or independent primary experiment rerun.",
+    "X 403 and YouTube Cache miss mean access limits, not absence of discussion.",
+    "The Goodfire mutable web report has no audited dated revision history; preserve retrieval date and reading scope. No change to the old 24 dates or counters."
+  ],
+  "maintenance_decision": "Integrate the Goodfire companion into the source index and bounded radar follow-up only; retain 24 community observations. Update the watchlist from waiting for a companion to independent replication, cross-model and full-cost checks. METR has no newly verified correction. Other platform leads remain queued.",
+  "cross_review": {
+    "reviewer": "community researcher",
+    "reviewed_on": "2026-11-16",
+    "target": "sources/weekly-2026-11-16-foundations.json decisions[0]",
+    "primary_url": "https://arxiv.org/html/2610.36983v1",
+    "scope": "Primary §§3–5, A.3 population assumptions/proofs, A.4 seen-data diagnostic, A.5 protocol, A.6 standard deviations, A.7 limits; no plot digitization or experimental rerun. Paired English/Chinese proposed paragraphs compared.",
+    "verdict": "Narrative passes with a minor evidence-log sign-label correction; parent and foundations researcher notified.",
+    "findings": [
+      {
+        "severity": "minor",
+        "location": "evidence_checks.scale",
+        "issue": "Label says TANDEM minus Uniform; primary Table3 defines gain as Uniform minus TANDEM. All six positive values are correct.",
+        "requested_fix": "Correct the label without changing the numbers."
+      },
+      {
+        "severity": "optional",
+        "location": "proposal_en / proposal_zh scale-check sentence",
+        "issue": "The 1.1B scale check is TANDEM versus Uniform, not a rerun of all five mixture optimizers.",
+        "requested_fix": "Name the compared methods if space permits."
+      }
+    ],
+    "confirmed": [
+      "Finite-budget evidence is not an infinite-budget endpoint measurement.",
+      "Empirical seen-training-versus-target losses are not distribution identity or a universal decision threshold.",
+      "Five independent runs, half-budget diagnostic and 160M/1.1B scales match primary methods.",
+      "3B retained selection versus 5B full-pool baseline and a 3B Random control are kept separate; no matched full-cost superiority is claimed.",
+      "English and Chinese arguments, numbers and caveats align."
+    ]
+  }
+}

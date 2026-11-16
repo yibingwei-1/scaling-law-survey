@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-16",
+  "bilingual_review": "Root reviewed all five changed chapter pairs paragraph by paragraph: arguments, quantities, conditions, links and limitations. Independent cross-reviews checked T2 diagnostic, NOPO and Unbundling against primary methods/appendices. Clarified TANDEM–Uniform-only scale check, finite versus asymptotic gains, negative-update checkpoint rule, pass@1 tradeoff, and recaptioning accounting as an inference. Goodfire local/high-tail evidence remains index/radar only. Unchanged chapter hashes and historical social counters retained. No experiments independently rerun.",
+  "cross_review_findings": [
+    "NOPO pass@1 tradeoff and negative-update-only checkpoint wording included.",
+    "T2 evidence log corrected Uniform minus TANDEM sign; published numeric values unchanged.",
+    "Unbundling recaptioning budget omission labeled as inference."
+  ],
+  "pdf_review": "All102 English and73 Chinese pages inspected through16contact sheets. Enlarged EN1–3,15–16,39–40,65–66,80–81,102; ZH1–2,12–13,28–29,46–47,56–57,73. Root additionally reviewed EN65/80 andZH12/28/46/56. Final Chinese copyedits changed only raster pages12/28, both rechecked; a subsequent same-meaning feedback sentence edit changed only28, re-rendered and rechecked. No remaining observed clipping, overlap, missing glyph blocks, broken tables or reported punctuation defects. Contact sheets provide all-page layout coverage, not full-size proofreading of every page. No scientific experiments independently reproduced.",
+  "build_checks": {
+    "build_survey": "pass",
+    "validate": "pass",
+    "pdf_en": "pass",
+    "pdf_zh": "pass",
+    "generated_artifacts": "pass: eight generated artifacts unchanged on final regeneration"
+  }
+}

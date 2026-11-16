@@ -1,8 +1,8 @@
 # Scaling Law: A Problem-Driven Review
 
-Edition v0.3.8 · Searches and verification through 2026-11-09 · English living edition
+Edition v0.3.9 · Searches and verification through 2026-11-16 · English living edition
 
-From predicting returns to scale to jointly allocating pretraining, post-training, and inference budgets. This edition contains 198 distinct primary-source records and a separate community radar. It is a representative narrative review, not an exhaustive systematic review; the cited experiments have not been independently reproduced.
+From predicting returns to scale to jointly allocating pretraining, post-training, and inference budgets. This edition contains 202 distinct primary-source records and a separate community radar. It is a representative narrative review, not an exhaustive systematic review; the cited experiments have not been independently reproduced.
 
 ![Research problem evolution map](figures/evolution-map.png)
 
@@ -80,7 +80,7 @@ A more detailed account of paper relationships and branching rationales is avail
 
 For the classical allocation debate, start with the Kaplan–Chinchilla–reanalysis chain in [predictability and budgets](docs/en/01-predictability-budget.md), then read [data](docs/en/02-data.md) and [deployment costs](docs/en/03-architecture-deployment.md). To assess whether test-time scaling is taking over, begin with the proposers, verifiers, and allocation policies in [post-training](docs/en/04-posttraining.md) and [inference-time computation](docs/en/05-inference.md), then examine [capability evaluation](docs/en/06-theory-evaluation.md) and negative results. To follow new work, first identify the question raised in the community radar, return to the primary evidence, and decide which connection in the narrative should change.
 
-This survey prioritizes representative studies that explain turning points rather than mechanically ranking papers by citations or social-media exposure. References to “current” or “latest” are relative to the latest incremental search date, November 9, 2026. Reading scope and unresolved issues are disclosed in the chapters and metadata.
+This survey prioritizes representative studies that explain turning points rather than mechanically ranking papers by citations or social-media exposure. References to “current” or “latest” are relative to the latest incremental search date, November 16, 2026. Reading scope and unresolved issues are disclosed in the chapters and metadata.
 
 
 ---
@@ -198,7 +198,7 @@ For a model that will provide a long-running service, the objective must also in
 
 ## T2 Data Bottlenecks: From Token Counts to Useful Information, Mixtures, and Training Order
 
-> Latest incremental verification: 2026-11-09. Scope: unique data volume, deduplication, selection, domain mixtures, data curricula, supply forecasts, and synthetic feedback. The chapter distinguishes experimental evidence in the original papers from this survey's synthesis of mechanisms; data processing and training experiments were not independently rerun. See the [foundational sources](sources/foundations.json) and [additional sources](sources/expansion-foundations.json) for reading depth. Works checked only at the abstract level, including TinyStories, Phi-3, and Scaling Laws for Transfer, remain in the source registry but are not used to support this chapter's technical conclusions.
+> Latest incremental verification: 2026-11-16. Scope: unique data volume, deduplication, selection, domain mixtures, data curricula, supply forecasts, and synthetic feedback. The chapter distinguishes experimental evidence in the original papers from this survey's synthesis of mechanisms; data processing and training experiments were not independently rerun. See the [foundational sources](sources/foundations.json) and [additional sources](sources/expansion-foundations.json) for reading depth. Works checked only at the abstract level, including TinyStories, Phi-3, and Scaling Laws for Transfer, remain in the source registry but are not used to support this chapter's technical conclusions.
 
 ### 1. Data Becomes a Bottleneck Because D Carries Too Many Meanings
 
@@ -241,6 +241,14 @@ Sorscher et al. posed a challenge: randomly enlarging a dataset may be an ineffi
 DSIR addresses a more specific and actionable condition: **samples from the target domain are already available**. It represents documents using low-dimensional features such as hashed n-grams, estimates the density ratio between the target and the raw corpus in that feature space, and performs importance resampling. Intuitively, feature combinations that are common in the target but rare in the raw pool receive higher weights. This offers a cheaper route to data selection than running a large quality model on every document. [Data Selection for Language Models via Importance Resampling, methods and experiments](https://arxiv.org/html/2302.03169v3)
 
 Its evidence comes primarily from continued pretraining for domain adaptation and comparisons with matched training-token budgets. Target samples determine what to select, while the low-dimensional approximation determines which distributional differences are visible. The method does not discover an unknown general-purpose target on the researcher's behalf, nor does n-gram matching guarantee semantic correctness. This creates a substantive branch in the research: a known deployment domain permits optimization of distribution matching, while unknown future tasks call for broader domain coverage and robust objectives. There is no single optimal filtering score for both.
+
+#### Does Curation Change the Endpoint or the Time Needed to Reach It?
+
+A finite-budget gain from selection leaves another question: does it change attainable target performance or accelerate learning? [Wang et al. (27 October 2026)](https://arxiv.org/html/2610.36983v1) separate these effects. Their population argument assumes that baseline training globally minimizes the same objective as evaluation; under that condition, reallocation cannot produce a better endpoint. A correctable train–target mismatch creates potential headroom, without guaranteeing that a selector exploits it.
+
+Their empirical diagnostic compares target loss with loss on examples already seen by one uncurated baseline, measured halfway through training. Five-run mixture experiments on SlimPajama at 160M parameters, with a 1.1B TANDEM-versus-Uniform scale check, find negligible gains for matched distributions and larger gains under domain shift or scarce-data repetition. These are gains at tested budgets, not measurements of infinite-budget endpoints.
+
+The diagnostic is not a statistical distance: similar losses can conceal different distributions, and the paper does not establish a universal decision threshold. Static theory omits training dynamics and order; the experiments stop at 1.1B. Baseline and curation costs also require accounting, and implementation release remains pending. The contribution therefore sharpens what a “better data” claim must measure, rather than establishing that near-zero measured gaps make curation useless.
 
 ### 4. FineWeb: Why Is “Educational Quality” Not Quality for Every Task?
 
@@ -493,7 +501,7 @@ The shared conclusion this survey draws from these lines of work is that systems
 
 ## T4　Post-Training and Reinforcement Learning: From Feedback Objectives to Scalable Reasoning Policies
 
-> Latest incremental verification: 2026-11-09. Organized around problems, mechanisms, experimental conditions, and limitations; a logical connection does not automatically establish direct historical influence. Newly added literature is recorded in [expansion-frontier.json](sources/expansion-frontier.json), and earlier turning points and 2026 material in [frontier.json](sources/frontier.json). Reading depth is recorded for each source; this chapter does not claim exhaustive coverage of all papers available by this date.
+> Latest incremental verification: 2026-11-16. Organized around problems, mechanisms, experimental conditions, and limitations; a logical connection does not automatically establish direct historical influence. Newly added literature is recorded in [expansion-frontier.json](sources/expansion-frontier.json), and earlier turning points and 2026 material in [frontier.json](sources/frontier.json). Reading depth is recorded for each source; this chapter does not claim exhaustive coverage of all papers available by this date.
 
 ### 1. The Starting Point Is Misaligned Objectives, Data, and Feedback, Not Insufficient Model Size
 
@@ -653,6 +661,12 @@ Binary or stepwise scorers often compress a complex proof into a very small outp
 DeepSeekMath-V2 further connects complete proofs, self-analysis, a generative verifier, and a meta-verifier that checks whether critiques are valid, then uses these signals to train generators and checkers. It addresses more than final numerical answers that can be directly compared as strings. Its high-compute evaluation also includes multiple candidates, repeated verification, and iterative refinement. The corresponding results belong to the budget of the entire system, rather than an ordinary single response. Adding another verifier does not automatically provide a guarantee of formal correctness; ultimate reliability still depends on labels, checking procedures, and independent review. [DeepSeekMath-V2, §2–3](https://arxiv.org/abs/2511.22570)
 
 This forms the most important connection between post-training and inference budgets: a stronger verifier can improve the current selection and produce better training examples; a better generator in turn changes the error distribution that the verifier faces. When both scale together, one should therefore be frozen for ablations, with cross-evaluation on old and new generation distributions. Evaluating only the current generator paired with the current verifier cannot reveal whether the verifier has actually learned more general judgment.
+
+#### When Only Falsification Is Reliable
+
+When complete checking is costly, increasing verifier capacity is not the only option. NOPO distinguishes reliable rejection from uncertain acceptance: it suppresses rejected trajectories relative to a reference policy, weights updates by the group’s fraction of non-falsified responses, and skips all-rejected groups. Accepted responses receive no direct positive gradient. This limits ungrounded probability redistribution while avoiding explicit reinforcement of unchecked errors.
+
+With non-thinking Qwen3-4B on CodeContests, oracle pass@512 reaches 66.95%, versus 51.05% before adaptation and 48.54% with GRPO. At pass@1, however, NOPO scores 26.87% versus GRPO’s 37.23%. These main experiments train and evaluate on the same test questions using partial feedback; separate cross-benchmark transfers provide the generalization evidence. Finite-sample coverage neither proves previously zero solution probability nor supplies a deployable selector. Runs share sixteen rollouts per prompt and a maximum of 150 updates; negative-update-dominated methods use the last saved checkpoint before observed entropy divergence. Independent training uncertainty and equal total compute remain unestablished. Reliable negative judgments are also a condition, especially for learned verifiers. This adds a feedback-design branch: scaling learning requires identifying which side of a noisy signal can be trusted, while retaining independent evaluation. [NOPO, §3–5 and Appendices C–F](https://arxiv.org/pdf/2611.17287v1)
 
 ### 10. Does RL Change the Range of Solvable Problems or the Sampling Probabilities?
 
@@ -1020,7 +1034,7 @@ Reading records are available in the [new primary-source metadata](sources/expan
 
 ## Chapter 7 — Vision, Multimodality, Diffusion, and Robotics: What Should Be Scaled to Improve the Target Capability?
 
-> Updated: 2026-11-09. Problem thread T7. What transfers across domains is the experimental methodology and the resource-allocation question, not an assumed shared exponent. Core sources read in full include mixed-modal scaling, diffusion inference search, and robotic data scaling; frontier or historical additions checked only at the abstract level are marked separately.
+> Updated: 2026-11-16. Problem thread T7. What transfers across domains is the experimental methodology and the resource-allocation question, not an assumed shared exponent. Core sources read in full include mixed-modal scaling, diffusion inference search, and robotic data scaling; frontier or historical additions checked only at the abstract level are marked separately.
 
 Parameter counts and token counts in language models provide a convenient starting point, but they are not naturally shared units across every domain. An image can become hundreds of patches, thousands of discrete codes, or a continuous latent representation; a robotic trajectory also carries correlations involving environments, objects, actions, and time. Plotting different domains on log-log axes therefore does not establish that they follow the same resource relationships.
 
@@ -1077,9 +1091,15 @@ MM1's abstract offers an engineering route to follow: image encoders, resolution
 
 #### Unequal mixtures: transfer gains must be weighed against shared-capacity costs
 
-Equal-ratio interactions leave modality supply and repetition unresolved. [Khandelwal et al., 2026, §§3–6 and Appendices G–H](https://arxiv.org/html/2610.14423v2) use 268 training runs to separate directional transfer, shared-capacity competition, and repetition saturation in effective data and parameter models. The fixed MoE family spans 457M–8.3B total parameters, including inactive experts and embeddings; these counts cannot directly represent active computation per token. Vision and audio validation losses also include associated text, rather than measuring pure perceptual quality.
+Equal-ratio interactions leave modality supply and repetition unresolved. [Khandelwal et al., 2026, §§3–6 and Appendices G–H](https://arxiv.org/html/2610.14423v3) use 268 training runs to separate directional transfer, shared-capacity competition, and repetition saturation in effective data and parameter models. The fixed MoE family spans 457M–8.3B total parameters, including inactive experts and embeddings; these counts cannot directly represent active computation per token. Vision and audio validation losses also include associated text, rather than measuring pure perceptual quality.
 
 Three validations without refitting cover larger-model training from scratch and two continued-pretraining mixtures. Eight of nine modality losses have relative prediction errors within 2.51%, but text error reaches 6.73% for the non-text-heavy continuation. Longer training is a proposed explanation for resolving this discrepancy, not a demonstrated fix. Repetition saturates asymptotically rather than becoming worthless after two epochs; optimal repetition still depends on supply and budget. Transfer from audio to text and vision is near zero and unstable across folds; this does not eliminate capacity costs. This extends resource accounting, but fixed tokenizers, mostly single-seed runs, and trade-offs across ablation metrics do not establish universal coefficients or unrestricted extrapolation.
+
+#### Vision capacity: separating a pretrained prior from where parameters are used
+
+Mixture laws leave another allocation question open: does an encoder help because it imports knowledge, or because it reserves computation for vision? [Brown et al., 2026, §§2–6, Appendix G](https://arxiv.org/html/2611.17334v1) separate the pretrained prior, dedicated capacity and placement. On common data and matched training FLOPs, scratch encoders match pretrained ones; adding the encoder’s parameter count to a shared backbone does not close the encoder-free VQA deficit. Instead, vision-only attention projections and feed-forward branches in early shared layers track a separate scratch encoder across a 0.6B–6.4B dense-backbone ladder. The implication is to allocate capacity by function, rather than infer its value from total parameter count.
+
+The paper’s “lifetime compute” excludes downstream instruction tuning and systems overhead; its enumerated training-stage ledger also leaves recaptioning outside the budget. VQA follows three epochs of Cambrian-7M tuning at 448 pixels, while pretraining uses 224 pixels; each recipe and size has one ladder run. A shared data mixture selected with the scratch encoder also leaves recipe-specific tuning open. The results do not rule out benefits from external encoders trained on additional data. Lower first-token latency is measured in a custom eager implementation on one H200 with 16 concurrent image requests, not a universal serving-speed gain.
 
 #### Pairing Is Also a Resource: Why Equal Modality Totals Are Insufficient
 
@@ -1327,7 +1347,15 @@ This round used 32 queries for October 19–November 9 and adds two observations
 
 [RD-14: METR](https://www.reddit.com/r/agi/comments/1xpboa1/metrs_ryan_greenblatt_estimates_ai_is_now/) has an indexed November 6 date and score 132. The [report's](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) 1.9x estimate (95% interval 1.5–2.8) compares growth slopes of the benchmark-derived AECI index; alternative link functions yield 1.1–2.9x. The reported 95% interval excludes uncertainty over which models enter the fit. Attribution to AI relies on judgment and extensively redacted evidence, not a publicly reproduced causal multiplier.
 
-Original X posts still returned 403 and the prior YouTube candidate returned Cache miss; missing metrics do not establish no new discussion. Neither comment tree was fully read. Goodfire still labels its companion forthcoming; a new response remains a follow-up candidate. See this week's log. [Search and review log](sources/weekly-2026-11-09-community.json)
+Original X posts still returned 403 and the prior YouTube candidate returned Cache miss; missing metrics do not establish no new discussion. Neither comment tree was fully read. At that observation, Goodfire still labeled its companion forthcoming; a new response remains a follow-up candidate. See this week's log. [Search and review log](sources/weekly-2026-11-09-community.json)
+
+### 12. November 16, 2026: From a pending claim to testable neuron experiments
+
+Goodfire’s [technical companion](https://www.goodfire.com/research/neurons-as-an-interpretable-basis/) is now public, with a November 10 date on the original site, resolving the pending-companion status. A [November 13 Reddit discussion](https://www.reddit.com/r/singularity/comments/1xvb8kj/neurons_as_an_interpretable_basis/) has indexed score 53 in this search, below the 100-point threshold. It follows the existing RD-12 conversation; it neither creates an independent high-attention event nor refreshes historical counters.
+
+The report moves from labels to sparsification and held-out replacement experiments, but reasoning recovery adds 91M SFT and 9M RL tokens. Approximately 73% refers to strong-tail simulation across 486 neuron poles with fixed original routing, relative to a ten-level oracle’s recoverable-damage ceiling; it is not a whole-model explanation rate.
+
+The X announcement returned 403. The [author interview’s own site](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/) establishes the episode’s identity; YouTube returned Cache miss, leaving view counts unknown. The counter is an indexed snapshot obtained this round, with unknown measurement time; all 24 existing observations remain unchanged. An author discussion of Unbundling was found, but its original lacked an absolute date and counters and remains queued. [This week’s search and reading scope](sources/weekly-2026-11-16-community.json).
 
 
 ---
@@ -1626,6 +1654,7 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [A study of sequence weighting at scale](https://blog.janestreet.com/a-study-of-sequence-weighting-at-scale) | Full text | Web snapshot / Technical article | [02](docs/en/02-data.md) |
 | 2026 | [AXIS: A Growable Community-Driven Data Engine for Scalable Robot Manipulation](https://arxiv.org/abs/2607.21588) | Abstract / metadata | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Adaptive Test-Time Compute Allocation for Reasoning LLMs via Constrained Policy Optimization](https://arxiv.org/abs/2604.14853) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
+| 2026 | [Advancement or Acceleration? How Data Curation Improves LLM Training](https://arxiv.org/abs/2610.36983) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
 | 2026 | [Ambiguous Fits: The Rashomon Effect and Challenges in Scaling Law Estimation](https://arxiv.org/abs/2610.34514) | Selected full-text sections | v1 / Paper / preprint | [01](docs/en/01-predictability-budget.md) |
 | 2026 | [Capability Scaling-Down Laws for LLM Compression](https://arxiv.org/abs/2610.02462) | Selected full-text sections | v1 / Paper / preprint | [03](docs/en/03-architecture-deployment.md) |
 | 2026 | [Curriculum Reinforcement Learning Can Incentivize Reasoning Capacity in LLMs Beyond the Base Model](https://arxiv.org/abs/2606.22317) | Selected full-text sections | v1 / Paper / preprint | [04](docs/en/04-posttraining.md) |
@@ -1647,6 +1676,8 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [Li²SAO: Lifting Light Single-Rollout Asynchronous RL Optimization via Group-Relative Actor-Critic Bootstrapping](https://arxiv.org/abs/2610.40726) | Selected full-text sections | v2 / Paper / preprint | [04](docs/en/04-posttraining.md) |
 | 2026 | [Mixed Precision Scaling Laws for Quantized Pretraining](https://arxiv.org/abs/2610.17637) | Selected full-text sections | v1 / Paper / preprint | [03](docs/en/03-architecture-deployment.md) |
 | 2026 | [More Than Seeing: Vision as Scalable Anchors in Native Multimodal Pre-Training](https://arxiv.org/abs/2610.19443) | Selected full-text sections | v1 / Paper / preprint | Catalog only |
+| 2026 | [Negative-Only Policy Optimization for One-Sided Verifiable Rewards](https://arxiv.org/abs/2611.17287) | Selected full-text sections | v1 / Paper / preprint | [04](docs/en/04-posttraining.md) |
+| 2026 | [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) | Selected full-text sections | Web snapshot / Report | Catalog only |
 | 2026 | [On the Limits of Scale: Inverse Scaling in Vision-Language Models](https://arxiv.org/abs/2610.27360) | Selected full-text sections | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Paired Multimodal Scaling Laws](https://arxiv.org/abs/2609.36263) | Selected full-text sections | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Planned Test-Time Scaling with Coordinated Reasoning Paths](https://arxiv.org/abs/2609.27374) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
@@ -1656,7 +1687,7 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [Rewriting Scaling Laws for Synthetic Data with Compute and Data Constraints](https://arxiv.org/abs/2610.31867) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
 | 2026 | [Sample Count Is Not Enough: Candidate-Generation Strategy Shapes the Energy and Performance of LLM Test-Time Scaling](https://arxiv.org/abs/2609.19499) | Selected full-text sections | v2 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Scaling Laws for Generative Reward Models](https://arxiv.org/abs/2610.30765) | Selected full-text sections | v1 / Paper / preprint | [04](docs/en/04-posttraining.md) |
-| 2026 | [Scaling Laws for Multimodal Data Mixtures](https://arxiv.org/abs/2610.14423) | Selected full-text sections | v2 / Paper / preprint | [07](docs/en/07-multimodal.md) |
+| 2026 | [Scaling Laws for Multimodal Data Mixtures](https://arxiv.org/abs/2610.14423) | Selected full-text sections | v3 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis](https://arxiv.org/abs/2610.37648) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Scaling Misuse Detection with Self-Assessment](https://safeguards.anthropic.com/2026/self-assessment) | Selected full-text sections | Web snapshot / Technical article | Catalog only |
 | 2026 | [Scaling Multilingual Mixture-of-Experts: How Language Coverage Changes Capacity and Compute Allocation](https://arxiv.org/abs/2610.20247) | Selected full-text sections | v3 / Paper / preprint | [03](docs/en/03-architecture-deployment.md) |
@@ -1665,6 +1696,7 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [Test-Time Compute Scales Better with Parallel Agent Teams](https://arxiv.org/abs/2611.09798) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Test-Time Scaling in Reasoning LLMs: Inference Regimes, Evaluation, and Reproducibility](https://arxiv.org/abs/2608.04001) | Selected full-text sections | v2 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Thinking Long, but Short: Stable Sequential Test-Time Scaling for Large Reasoning Models](https://arxiv.org/abs/2601.09855) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
+| 2026 | [Unbundling Multimodal Vision Encoding](https://arxiv.org/abs/2611.17334) | Selected full-text sections | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [What Is a Repeated Token Worth? The Scaling Geometry of Multi-Epoch Pretraining](https://arxiv.org/abs/2610.05591) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
 | 2026 | [When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity](https://arxiv.org/abs/2610.41970) | Selected full-text sections | v2 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training](https://arxiv.org/abs/2610.40362) | Selected full-text sections | v1 / Paper / preprint | [01](docs/en/01-predictability-budget.md) |

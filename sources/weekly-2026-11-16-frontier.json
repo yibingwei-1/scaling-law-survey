@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-16",
+  "window": {
+    "start": "2026-10-26",
+    "end": "2026-11-16",
+    "priority_after": "2026-11-09"
+  },
+  "baseline_edition": "v0.3.8",
+  "scope": "T4 posttraining/RL and T5 inference/agent budgets",
+  "method": "Primary web search; arXiv metadata/history; targeted PDF audit. No independent experiments or proof/code reruns.",
+  "local_context_read": [
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-11-09-frontier.json",
+    "docs/04-posttraining.md",
+    "docs/05-inference.md",
+    "docs/en/05-inference.md"
+  ],
+  "query_batches": [
+    {
+      "date": "2026-11-16",
+      "queries": [
+        "site:arxiv.org \"scaling\" \"reinforcement learning\" \"Nov\" \"2026\"",
+        "site:arxiv.org \"test-time\" \"Nov\" \"2026\" \"13\"",
+        "site:arxiv.org \"agent\" \"scaling\" \"2026\" \"Nov 12\""
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "queries": [
+        "site:arxiv.org \"test-time\" \"scaling\" after:2026-11-09 before:2026-11-17",
+        "site:arxiv.org \"post-training\" \"scaling\" after:2026-11-09 before:2026-11-17",
+        "site:arxiv.org \"compute-optimal\" \"reinforcement\" after:2026-10-26 before:2026-11-17",
+        "site:arxiv.org \"agents\" \"scaling\" after:2026-11-09 before:2026-11-17"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "queries": [
+        "\"Negative-Only Policy Optimization\" reproduction OR github OR replication",
+        "site:thinkingmachines.ai \"scaling\" after:2026-10-26 before:2026-11-17",
+        "site:anthropic.com/research \"agent\" \"scaling\" after:2026-10-26 before:2026-11-17",
+        "site:research.google \"test-time\" \"scaling\" after:2026-10-26 before:2026-11-17"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "queries": [
+        "\"2611.17287\" github",
+        "\"Negative-Only Policy Optimization\" \"replication\"",
+        "\"post-training\" \"scaling\" \"Nov 13\" \"2026\"",
+        "\"test-time scaling\" \"Nov 12\" \"2026\""
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "queries": [
+        "site:arxiv.org \"scaling\" \"Nov 13\" \"2026\" \"reinforcement\"",
+        "site:arxiv.org \"scaling\" \"Nov 12\" \"2026\" \"reasoning\"",
+        "site:arxiv.org \"scaling\" \"Nov 10\" \"2026\" \"agents\""
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "queries": [
+        "site:arxiv.org \"reinforcement learning\" \"scaling\" after:2026-10-26 before:2026-11-17",
+        "site:arxiv.org \"inference-time\" \"budget\" after:2026-10-26 before:2026-11-17",
+        "site:arxiv.org \"test-time scaling\" \"Nov 16\" \"2026\""
+      ]
+    }
+  ],
+  "existing_source_checks": [
+    {
+      "url": "https://arxiv.org/abs/2611.06372",
+      "title": "Give Up to Get More: Priors, Not Policies, Govern Test-Time Compute Allocation",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-04T11:32:30Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-11-16",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "No newer version shown in current arXiv history; not a repeated full-text audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.09798",
+      "title": "Test-Time Compute Scales Better with Parallel Agent Teams",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-06T17:53:07Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-11-16",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "No newer version shown in current arXiv history; not a repeated full-text audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.40726",
+      "title": "Li²SAO: Lifting Light Single-Rollout Asynchronous RL Optimization via Group-Relative Actor-Critic Bootstrapping",
+      "latest_version_verified": "v2",
+      "first_published_utc": "2026-10-29T09:02:00Z",
+      "last_revised_utc": "2026-11-02T03:52:43Z",
+      "checked_on": "2026-11-16",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "No newer version shown in current arXiv history; not a repeated full-text audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.37648",
+      "title": "Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-27T17:56:46Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-11-16",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "No newer version shown in current arXiv history; not a repeated full-text audit."
+    }
+  ],
+  "recommended_body_additions": [
+    {
+      "source_record": {
+        "id": "xu2026nopo",
+        "title": "Negative-Only Policy Optimization for One-Sided Verifiable Rewards",
+        "authors": [
+          "Jiacheng Xu",
+          "Shuo He",
+          "Fuxiang Zhang",
+          "Chaojie Wang",
+          "Bo An"
+        ],
+        "year": 2026,
+        "date": "2026-11-12",
+        "first_published": "2026-11-12",
+        "first_published_date": "2026-11-12",
+        "first_published_utc": "2026-11-12T18:52:33Z",
+        "last_revised_date": null,
+        "last_revised_utc": null,
+        "url": "https://arxiv.org/abs/2611.17287",
+        "full_text_url": "https://arxiv.org/pdf/2611.17287v1",
+        "type": "paper",
+        "branch": [
+          "T4"
+        ],
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "verification_date": "2026-11-16",
+        "reading_depth": "full_text_targeted",
+        "synthesis_status": "proposed",
+        "independent_replication": false,
+        "problem": "完整验证反馈难以扩张；可靠拒绝并不意味着通过检查的样本正确，直接强化后者会学习部分检查的漏洞。",
+        "insight": "把未被证伪的回答当作无标签样本，仅抑制可信失败；但负更新仍须控制概率质量移动，不能把所有失败组无差别地持续推离。",
+        "method": "NOPO uses reference-relative NPO loss on rejected trajectories, weighted by the same rollout group’s non-falsified fraction (default gamma=1); all-rejected groups get zero actor weight. Qwen3-4B/8B non-thinking, G=16; main training and evaluation use the same benchmark test questions, with partial feedback in training and oracle evaluation.",
+        "result": "CodeContests Qwen3-4B oracle pass@512: NOPO66.95%, Base51.05%, GRPO48.54%; these are finite-budget coverage after test-question adaptation, not reliable answer selection or proof of zero-to-nonzero support change. Separately, CodeContests-trained NOPO averages pass@16 29.49 vs Base23.66 on three unseen code benchmarks.",
+        "limitation": "Same-question main evaluation; methods dominated by negative updates retain the last saved checkpoint before observed entropy divergence, whose precise threshold is not specified. Shared rollout settings and maximum150steps do not establish equal total FLOPs, tokens or verifier cost. Independent training seeds/CIs and independent replication not established; LLM negative precision is empirical, not guaranteed. Approximate12h on8A100 training and12h512-rollout evaluation are resource observations, not a compute-optimal law.",
+        "sections_read": "arXiv metadata/history; PDF §§1–5,7 and Appendices B–F; selected Appendix H verifier description. Tables1–8 and methods/objective/budget details checked. References and all Appendix G/H material not exhaustively audited. No experiment/code rerun or PDF pixel audit.",
+        "changes_existing_conclusion": "Adds feedback asymmetry as a condition on RL scaling: useful partial rejection can support learning without treating unchecked acceptance as correctness, while finite-budget pass@k and same-question adaptation still cannot establish universal support expansion."
+      },
+      "placement": "T4 §9 after verifier scaling discussion and before §10; suggested subheading: When only falsification is reliable / 只能可靠证伪时，怎样使用反馈？",
+      "proposal_en": "When complete checking is costly, increasing verifier capacity is not the only option. NOPO distinguishes reliable rejection from uncertain acceptance: it suppresses rejected trajectories relative to a reference policy, weights updates by the group’s fraction of non-falsified responses, and skips all-rejected groups. Accepted responses receive no direct positive gradient. This limits ungrounded probability redistribution while avoiding explicit reinforcement of unchecked errors.\n\nWith non-thinking Qwen3-4B on CodeContests, oracle pass@512 reaches 66.95%, versus 51.05% before adaptation and 48.54% with GRPO. At pass@1, however, NOPO scores 26.87% versus GRPO’s 37.23%. These main experiments train and evaluate on the same test questions using partial feedback; separate cross-benchmark transfers provide the generalization evidence. Finite-sample coverage neither proves previously zero solution probability nor supplies a deployable selector. Runs share sixteen rollouts per prompt and a maximum of 150 updates; negative-update-dominated methods use the last saved checkpoint before observed entropy divergence. Independent training uncertainty and equal total compute remain unestablished. Reliable negative judgments are also a condition, especially for learned verifiers. This adds a feedback-design branch: scaling learning requires identifying which side of a noisy signal can be trusted, while retaining independent evaluation. [NOPO, §3–5 and Appendices C–F](https://arxiv.org/pdf/2611.17287v1)",
+      "proposal_zh": "当完整检查成本很高时，扩大奖励模型并非唯一选择。NOPO 区分可靠的拒绝与不确定的接受：相对参考策略抑制被拒绝的轨迹，按组内未被证伪回答的比例加权更新，并跳过全部被拒绝的组。通过检查的回答不直接获得正向梯度。这样既限制缺乏依据的概率重分配，也避免显式强化未被检查发现的错误。\n\n在非思考模式的 Qwen3-4B、CodeContests 上，oracle pass@512 达到 66.95%，适应前为 51.05%，GRPO 为 48.54%。但 pass@1 为 26.87%，低于 GRPO 的 37.23%。这些主实验用部分反馈在同一批测试问题上训练与评估；泛化证据来自另外的跨基准迁移。有限采样覆盖率既不能证明原来的正确解概率为零，也不提供可部署的选择器。各运行每题采样十六条轨迹、最多更新 150 次，以负更新为主的方法选取观察到熵发散前保存的最近检查点；独立训练不确定性及相同总计算量尚未确立。负判断可靠也是前提，尤其对学习到的验证器。因此，这增加了一条反馈设计分支：扩展学习需要先确定噪声信号的哪一侧值得信任，同时保留独立评估。[NOPO，§3–5、附录 C–F](https://arxiv.org/pdf/2611.17287v1)",
+      "evidence_locator": [
+        "§3/Table1 distinguishes negative precision qneg from positive error fraction qpos; qneg for learned math verifier95.8/97.4%, not guaranteed; qneg≠negative recall.",
+        "§4 Eq3,Eq10–11: frozen-reference negative suppression and group support weight; default gamma1, all-negative groups zero; accepted responses no direct positive loss.",
+        "§5/Table3 CodeContests non-thinking Qwen3-4B oracle pass512 66.95/51.05/48.54; pass1 NOPO26.87 vs GRPO37.23 so no uniform all-budget domination.",
+        "AppendixC.1 main results train/evaluate same test questions; Table4 cross-benchmark transfer is separate evidence.",
+        "AppendixC.2 sixteen prompts × sixteen rollouts; max150steps; last saved checkpoint before observed entropy divergence; approximate12h8A100 training and12h512-sweep, not method-specific total compute comparison.",
+        "AppendixF/Table8 defines frontier operationally at512samples; 120/122base-solved retained and40new on239CodeContests, not proof of zero initial support.",
+        "AppendixE/Table7 qpos code falls20.7→16.6(NOPO), rises25.2(GRPO); this is posthoc oracle analysis, not training-time oracle noise calibration."
+      ],
+      "additional_cautions": [
+        "Main experiment same-question adaptation is essential context, not a conventional clean held-out test.",
+        "Checkpoint selection is entropy-based, not stated oracle-best selection; exact divergence threshold and independent training uncertainty not specified in audited text.",
+        "No seed text found in PDF search; do not claim a specific number of training seeds.",
+        "Pass@512 is oracle coverage; do not call it selection accuracy or claim strict support expansion.",
+        "Author metadata reports NeurIPS2026Spotlight; official proceedings acceptance was not independently verified and not used to elevate certainty.",
+        "C.2 entropy-divergence checkpoint rule is stated for methods dominated by negative optimization, not all baselines; paired paragraph qualified accordingly after independent review."
+      ],
+      "code_url": null,
+      "code_access": "No author code URL in inspected arXiv metadata/PDF; exact title/ID search found paper mirrors and secondary summaries, not a verified author artifact. This bounded search is not proof no implementation exists.",
+      "independent_replication_check": "Exact-title/ID reproduction and replication searches found summaries/mirrors rather than independent experimental evidence. No claim that none exists."
+    }
+  ],
+  "recommended_index_only": [],
+  "candidates_not_promoted": [
+    {
+      "url": "https://arxiv.org/abs/2611.14965",
+      "title": "Early Signals, Strong Decisions: Prefix-Guided Sampling for Parallel Test-Time Scaling",
+      "authors": [
+        "Jie Ren",
+        "Jonathan Rosenfeld",
+        "Neil Thompson"
+      ],
+      "first_published_utc": "2026-11-11T03:18:08Z",
+      "latest_version_verified": "v1",
+      "checked_on": "2026-11-16",
+      "reading_depth": "abstract_metadata",
+      "mechanism": "Generate short prefixes, rank by internal confidence, then complete retained candidates; attempts to use cheap early signals before paying for full trajectories.",
+      "reason_not_promoted": "HTML accessed and selected theoretical formulation seen, but empirical controls, signal extraction/selection overhead and hardware claims not fully audited. Do not promote an efficiency headline from this shallow review."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.12293",
+      "title": "Depth as a Candidate Source: Portfolio Allocation for Recurrent Test-Time Scaling in Large Language Models",
+      "authors": [
+        "Chaoyuan Hao",
+        "Wentao Yue",
+        "Yanyan Wu",
+        "Boyuan Gao",
+        "Tianyou Lai",
+        "Maolin Wang",
+        "Yongxin Ni",
+        "Hanwen Du",
+        "Youhua Li"
+      ],
+      "first_published_utc": "2026-11-09T12:17:59Z",
+      "latest_version_verified": "v1",
+      "checked_on": "2026-11-16",
+      "reading_depth": "abstract_metadata",
+      "mechanism": "Allocate a budget across recurrent-depth candidate sources rather than choose a single stopping depth; fixed and feedback-guided portfolios.",
+      "reason_not_promoted": "Novelty and effect beyond oracle coverage, nominal cost accounting, actual adaptive feedback and independent uncertainty need method audit. Discovered this run though v1 predates Nov9 maintenance."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.17167",
+      "title": "Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents",
+      "authors": [
+        "Haochen Liu",
+        "Qianhao Zhu",
+        "Zixuan Wang",
+        "Dingming Li",
+        "Tongbo Chen",
+        "Peng Qiu",
+        "Yingqi Qu",
+        "Weiming Lu",
+        "Jun Xiao",
+        "Yongliang Shen"
+      ],
+      "first_published_utc": "2026-11-12T17:42:46Z",
+      "latest_version_verified": "v1",
+      "checked_on": "2026-11-16",
+      "reading_depth": "abstract_metadata",
+      "mechanism": "Separate acting from hindsight action judging and teacher feedback for long-horizon agent RL.",
+      "reason_not_promoted": "Potential companion to static-judge versus online-rewarder distinction, but hindsight information, teacher costs, held-out protocol and seed uncertainty not audited."
+    }
+  ],
+  "other_discovery_leads": [
+    {
+      "url": "https://arxiv.org/abs/2611.02366",
+      "title": "Do Visual RL Gains Scale at Test Time? A Quantile View of Post-Training",
+      "authors": [
+        "Austin Wang",
+        "Lexing Ying"
+      ],
+      "first_published_utc": "2026-11-02T01:26:57Z",
+      "reading_depth": "search_abstract",
+      "note": "T7 lead sent to root; no local deep audit. Quantile-tail view of RL and best-of-N, QUPO on SD3.5-M/BAGEL."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.13802",
+      "title": "Scaling Shapley Energy Attribution to Large LLM Batches",
+      "authors": [
+        "Qi Luo",
+        "Ziwen Wang",
+        "Kunlin Li",
+        "Changxi Liu",
+        "Yun Chen"
+      ],
+      "first_published_utc": "2026-11-10T09:34:38Z",
+      "reading_depth": "search_abstract",
+      "note": "T3 potential resource-accounting candidate; fair per-request energy allocation rather than accuracy scaling. Hardware/protocol audit not done."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.06905",
+      "title": "Reinforcement Learning Enables Scaling Generalist Robot Policy Improvement",
+      "first_published_utc": "2026-11-04T18:52:28Z",
+      "reading_depth": "search_abstract",
+      "note": "T7 robotics, outside this branch priority; not audited."
+    }
+  ],
+  "access_and_reading_limits": [
+    "NOPO HTML URL returned404; primary arXiv PDF readable and used.",
+    "Long initial combined file/tool outputs truncated; targeted relevant T4/T5 passages and NOPO PDF experiment/appendix sections were subsequently read.",
+    "Screenshot calls returned reference-only output without displayed pixels; do not claim visual figure inspection.",
+    "Search date filters return older pages and recent crawl times; original metadata dates determine eligibility.",
+    "Institutional queries mainly returned older reports/engineering posts; no newer institutional technical result was adopted from this bounded search.",
+    "No fresh community metrics assessed by this agent; community work handled separately.",
+    "No scientific experiments, source code or independently reproduced outcomes; targeted audit depth only.",
+    "Primary NOPO PDF and pdftotext extraction downloaded into ignored temporary research folder for independent review; not for publication. Bundled Python lacked fitz; standard pdftotext used instead."
+  ],
+  "editorial_summary": "One proposed T4 addition: reliable falsification as a feedback-scaling condition. It changes the problem tree by relaxing full-verification requirements, with explicit same-question adaptation and finite-coverage limitations. No universal scaling exponent or complete cost-optimal claim. Other items remain candidates rather than quota-driven body additions.",
+  "cross_review_of_editor": {
+    "date": "2026-11-16",
+    "reviewer": "frontier_nov16",
+    "source": "https://arxiv.org/html/2611.17334v1",
+    "read_scope": "Primary local text §§2–6,8,A.5,G,H.3; Table2 and Table36; paired proposal and source record. Not full appendix/figure/proof/code audit.",
+    "result": "Pass, no substantive correction. Common-data/matched algorithmic training FLOPs, scratch/prior/capacity placement, 0.6B–6.4B ladder, one constant-LR run per recipe/size and17 endpoints per recipe verified. 224px training/448px three-epoch SFT, scratch-selected mixture, H200/16request eager timing and four timing repetitions verified. Paired languages preserve conditions. Recaptioning exclusion inferred from enumerated stage accounting, not directly named in A.5."
+  },
+  "cross_review_of_foundations": {
+    "date": "2026-11-16",
+    "reviewer": "frontier_nov16",
+    "source": "https://arxiv.org/html/2610.36983v1",
+    "read_scope": "§§3.2–5.2,A.3–A.6; primary HTML, paired proposal and source record. Replica derivations not fully audited.",
+    "result": "Pass, no substantive correction. Global population minimization/consistent ERM assumptions distinguish theorem from empirical seen-training-loss diagnostic at50%budget; five independent runs;160Mmixture and1.1BTANDEM/Uniform scalecheck. Finite-budget results not asymptotic endpoint evidence; no universal threshold. Pending implementation and missing end-to-end curation budget preserved in both languages."
+  },
+  "independent_cross_review": {
+    "date": "2026-11-16",
+    "reviewer": "foundations_nov16 with root editorial check",
+    "result": "Independent primary PDF check confirmed NOPO Eq10–11,Table3,AppendixC.1/C.2. Added explicit pass1tradeoff26.87vs37.23 and qualified pre-entropy-divergence checkpoint rule to negative-update-dominated methods in both languages. Main same-question adaptation/oraclecoverage/compute limitations retained.",
+    "post_review_pair_check": "Self-rechecked updated English/Chinese paragraphs for numbers and checkpoint-rule scope."
+  }
+}

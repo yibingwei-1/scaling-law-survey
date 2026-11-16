@@ -142,4 +142,12 @@ X 原帖身份、日期或有标签的指标仍未核验；YouTube 本轮未获�
 
 [RD-14：METR讨论](https://www.reddit.com/r/agi/comments/1xpboa1/metrs_ryan_greenblatt_estimates_ai_is_now/)的索引显示11月6日、132分。[原报告](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)的1.9倍（95%区间1.5–2.8）是基准能力指数 AECI 增长斜率之比；不同链接函数得到1.1–2.9倍。所报 95% 区间不包含选取哪些模型的不确定性。AI 归因依赖主观判断和大量删节证据，不是公开复现的因果乘数。
 
-X原帖仍有403、YouTube旧候选仍返回Cache miss；没有取得新指标不表示没有新讨论。两条记录均未完整读取评论树。Goodfire配套论文在原站仍标为待发布；新回应只入待查。详见本周日志。 [检索与核验记录](../sources/weekly-2026-11-09-community.json)
+X原帖仍有403、YouTube旧候选仍返回Cache miss；没有取得新指标不表示没有新讨论。两条记录均未完整读取评论树。截至当轮观测，Goodfire配套论文在原站仍标为待发布；新回应只入待查。详见本周日志。 [检索与核验记录](../sources/weekly-2026-11-09-community.json)
+
+## 12. 2026-11-16 追踪：从待发布声明到可检查的神经元实验
+
+Goodfire 的[配套技术报告](https://www.goodfire.com/research/neurons-as-an-interpretable-basis/)已公开，原站日期为 11 月 10 日；此前“等待配套论文”的状态应更新。[11月13日Reddit讨论](https://www.reddit.com/r/singularity/comments/1xvb8kj/neurons_as_an_interpretable_basis/)在本轮索引中显示 53 分，低于 100 分阈值。它是 RD-12 既有争论的后续，不新增独立高关注事件或刷新旧计数。
+
+新报告把标签推进到稀疏化和留出替换实验，但推理恢复另用 91M token 的 SFT 与 9M token 的 RL；约 73% 指 486 个神经元极点、固定原路由下的强激活区间模拟，相对于十级 oracle 可恢复损伤上限，不是全模型解释率。
+
+X 发布帖返回 403；[作者访谈](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/)确认节目身份，YouTube 页面返回 Cache miss，观看数保持未知。计数是本轮取得的索引快照，实际采集时间未知；24 条既有观测不变。Unbundling 的作者讨论已找到，但原帖缺绝对日期和计数，保留待查。 [本周检索及阅读范围](../sources/weekly-2026-11-16-community.json)。

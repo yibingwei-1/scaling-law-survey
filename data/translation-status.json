@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "source_language": "zh-CN",
   "target_language": "en",
-  "reviewed_on": "2026-11-09",
+  "reviewed_on": "2026-11-16",
   "review_scope": "Complete chapter translations reviewed for argument, conditions, limitations, source-link multiplicity, and exact mathematics. Hashes detect later drift; they do not establish translation quality or independently revalidate the science.",
   "chapters": {
     "introduction.md": {
       "source_path": "docs/introduction.md",
       "translation_path": "docs/en/introduction.md",
-      "source_sha256": "37e79da33d7c0c2d3c5a08cbbe4a2896b41da513e476580cca30819a0fb2d16b",
-      "translation_sha256": "8950c7600e43d114aa61f2c6e96c89a0a8af47dcbbe243deddd28e1ce5ef53c2",
+      "source_sha256": "1be7497c499d89f3dc1982e96a59df0be576f3104b1d60e694633f150589d5f9",
+      "translation_sha256": "99d42ff151a57bd7c7e77b3b7d15708e79cceee47ee0aad3d6b9ba53be36c106",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-11-16"
     },
     "01-predictability-budget.md": {
       "source_path": "docs/01-predictability-budget.md",
@@ -24,10 +24,10 @@
     "02-data.md": {
       "source_path": "docs/02-data.md",
       "translation_path": "docs/en/02-data.md",
-      "source_sha256": "f6d86b87be5d6f70e8cf7f15c910ebfdd5d39c5ce6d0c98759e5d6e85e8b22d8",
-      "translation_sha256": "71cb0927fd2f66932047229b209845d5235ae10ecceee53f1213ab7e6de944a9",
+      "source_sha256": "9c5314a1dd443a0727c4056f208512c2b7f14f71c326ca09a16932cf9674cb13",
+      "translation_sha256": "a0103c8da117a641c3b75aa830ed9af1c4da3cb1a14cb21dccb24d818f12c0a3",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-11-16"
     },
     "03-architecture-deployment.md": {
       "source_path": "docs/03-architecture-deployment.md",
@@ -40,10 +40,10 @@
     "04-posttraining.md": {
       "source_path": "docs/04-posttraining.md",
       "translation_path": "docs/en/04-posttraining.md",
-      "source_sha256": "234129657e39985e82684c32fbf950d4cf84e6717c0917323acacb5fbd2f0950",
-      "translation_sha256": "f91af0bf5531734d30eef51d6af4ace43dd7ee327cf02d47d803107db5d0d86c",
+      "source_sha256": "09f132e1ba9dbcec04b0e04b7d152a6bc2d9c1805526dfc98cbbceb840000e46",
+      "translation_sha256": "c71c55c0b0cd328d09fb256800bf1bed73f9254f53e6fd648b91ed577c4c8414",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-11-16"
     },
     "05-inference.md": {
       "source_path": "docs/05-inference.md",
@@ -64,18 +64,18 @@
     "07-multimodal.md": {
       "source_path": "docs/07-multimodal.md",
       "translation_path": "docs/en/07-multimodal.md",
-      "source_sha256": "31e334dd139a6df6fc67c45231351db41869b3db756f0202c7a2ed931c3d42fa",
-      "translation_sha256": "8cae3a8eef586b489c445d7d616e31c19181ea6ea7dbf6979ff3c01087bb3e65",
+      "source_sha256": "65f3628a30c190fdc8eb452d260e8fd4556104598d07387972a6c1c4b4ba4a69",
+      "translation_sha256": "488bb9fae0e71dacb32a6f266facadd50df175d690e49335ce0cdb5b07657068",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-11-16"
     },
     "04-community-radar.md": {
       "source_path": "docs/04-community-radar.md",
       "translation_path": "docs/en/04-community-radar.md",
-      "source_sha256": "2cbb6ffe9eb2183332629c24f7b55159eefec3768207bd9857780fa375fd9147",
-      "translation_sha256": "d1bbda3e5912bf1d2b2489befb607b7282a5f0a51882aa93567cc6996f0fb2e0",
+      "source_sha256": "50a36ed416ee184ef5b5f0aee5bf3857c2685d16d6be9b356b1206e1418a78ae",
+      "translation_sha256": "3bb533784c856eacd4b380c59616a649dc5f1fea3dbecfdfc9b721487711c5a4",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-11-16"
     },
     "conclusion.md": {
       "source_path": "docs/conclusion.md",
@@ -101,17 +101,14 @@
     }
   },
   "latest_incremental_review": {
-    "date": "2026-11-09",
+    "date": "2026-11-16",
     "chapters": [
       "introduction.md",
       "02-data.md",
       "04-posttraining.md",
-      "05-inference.md",
-      "06-theory-evaluation.md",
       "07-multimodal.md",
-      "04-community-radar.md",
-      "conclusion.md"
+      "04-community-radar.md"
     ],
-    "scope": "Root reviewed changed paired arguments, quantities, inline mathematics, citations and limitations. Cross-reviews covered both T2 and both T5 additions and Hinted Scaling Laws. Clarified independent ensembles versus snapshots, defined U/R/M/N, made the perfect unpriced verifier explicit, separated AIME/HLE reference leakage from Delphi forecasting and labeled AppendixF answer mixing as constructed. Three version updates were targeted current-claim checks, not complete semantic diffs. Radar dates/metrics are labeled indexed snapshots; AECI interval excludes model-selection uncertainty. Unchanged chapter fingerprints retained. No experiments independently rerun. Final paired radar edit explicitly attaches the model-selection uncertainty limitation to the95% interval, not the link-function sensitivity range. Final PDF copyedit compresses Chinese Min, Roberts, emergence and conclusion wording without changing claims; checked against English. English introduction date corrected toNovember9 to match Chinese. Conclusion is the eighth changed pair, with unchanged English. One final Chinese connective deletion leaves the Schaeffer caveat unchanged and keeps the semicolon with its preceding clause."
+    "scope": "Root reviewed all five changed chapter pairs paragraph by paragraph: arguments, quantities, conditions, links and limitations. Independent cross-reviews checked T2 diagnostic, NOPO and Unbundling against primary methods/appendices. Clarified TANDEM–Uniform-only scale check, finite versus asymptotic gains, negative-update checkpoint rule, pass@1 tradeoff, and recaptioning accounting as an inference. Goodfire local/high-tail evidence remains index/radar only. Unchanged chapter hashes and historical social counters retained. No experiments independently rerun. Final Chinese copyedit shortens clauses without changing the paired English meanings, to avoid line-leading punctuation and a detached opening quote in PDF. Final feedback-design sentence shortened again with the same trust-and-independent-evaluation meaning."
   }
 }
