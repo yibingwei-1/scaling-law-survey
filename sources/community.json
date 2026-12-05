@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "observed_at": "2026-11-09",
-  "coverage": "Purposeful cumulative sample, not exhaustive ranking: X4,YouTube6,Reddit14. November9 adds2 observations; historical entries and metric timestamps preserved.",
+  "observed_at": "2026-12-02",
+  "coverage": "Purposeful cumulative sample, not exhaustive ranking: X4,YouTube7,Reddit16. December2 adds3 observations for2 research events; historical entries and metric timestamps preserved.",
   "metric_policy": {
     "null_means": "Not observable, not zero",
     "time": "observed_at is retrieval date; platform counter snapshot time is unknown unless explicitly provided",
@@ -13,7 +13,7 @@
       "x": "100000 explicitly labeled views; unavailable counters remain null"
     },
     "threshold_status": "Editorial screening heuristics, not statistically calibrated popularity criteria",
-    "high_attention_proxy_count": 13
+    "high_attention_proxy_count": 16
   },
   "entries": [
     {
@@ -1119,6 +1119,213 @@
             "score": null
           },
           "note": "Unknown reference time; not converted into a date or combined with index counts into a growth estimate."
+        }
+      ]
+    },
+    {
+      "id": "RD-15",
+      "platform": "Reddit",
+      "community": "r/LocalLLaMA",
+      "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/",
+      "author": "u/Powerful_Evening5495",
+      "published_at": "2026-11-25",
+      "publication_date_evidence": "Absolute calendar date in original-platform search-index metadata; direct reader does not confirm it.",
+      "topics": [
+        "latent recurrence",
+        "test-time compute",
+        "finetuning"
+      ],
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": 138
+      },
+      "metric_evidence": "[Wednesday November 25 2026] [+138 votes]",
+      "primary_sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.31094v2",
+          "kind": "paper",
+          "verification": "Abstract and submission history read; v1 November23, v2 November24."
+        },
+        {
+          "url": "https://oahzxl.github.io/LoopRes/",
+          "kind": "author_project",
+          "verification": "Selected methods and result text read; no full paper/code audit."
+        }
+      ],
+      "access_status": "Direct post text readable, numeric metrics absent; relative timestamp unanchored.",
+      "attention_status": "high_attention_proxy",
+      "discussion_focus": "LoopRes asks whether pretrained models can gain from repeated computation without starting pretraining again.",
+      "evidence_limit": "138 is an indexed net/visible score with unknown snapshot time. No independent replication verified; the post does not establish a universal compute law.",
+      "observed_at": "2026-12-02",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "comments_complete": false,
+      "scientific_event_id": "loopres-2611.31094",
+      "observations": [
+        {
+          "observed_at": "2026-12-02",
+          "source_kind": "search_index_snapshot",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/",
+          "published_at": "2026-11-25",
+          "score": 138,
+          "views": null,
+          "likes": null,
+          "metric_measurement_time": null
+        },
+        {
+          "observed_at": "2026-12-02",
+          "source_kind": "direct_reader",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/",
+          "published_at": null,
+          "relative_time_text": "4m ago",
+          "metrics": {
+            "likes": null,
+            "comments": null,
+            "views": null,
+            "reposts": null,
+            "score": null
+          },
+          "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
+        }
+      ]
+    },
+    {
+      "id": "RD-16",
+      "platform": "Reddit",
+      "community": "r/Futurology",
+      "title": "[2611.21885] Language Models Can Rewrite Their Own Weights",
+      "url": "https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/",
+      "author": "u/Gari_305",
+      "published_at": "2026-11-21",
+      "publication_date_evidence": "Absolute calendar date in original-platform search-index metadata; direct reader does not confirm it.",
+      "topics": [
+        "weight-space programming",
+        "self-editing",
+        "budget control"
+      ],
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": 377
+      },
+      "metric_evidence": "[Saturday November 21 2026] [+377 votes]",
+      "primary_sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.21885v2",
+          "kind": "paper",
+          "verification": "Abstract, authors and submission history read; v1 November16, v2 November18."
+        },
+        {
+          "url": "https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/",
+          "kind": "independent_experimental_blog",
+          "verification": "Selected methods/results read; urgent further audit, not an exact replay or independently rerun here."
+        }
+      ],
+      "access_status": "Direct post text readable, numeric metrics absent; relative timestamp unanchored.",
+      "attention_status": "high_attention_proxy",
+      "discussion_focus": "Distinguish persistent weight edits from budget-dependent answer completion and open-ended recursive self-improvement.",
+      "evidence_limit": "377 is an indexed net/visible score. Selected replies are not community consensus. Primary full-text review remains pending; a November29 independent experiment raises decoding/budget controls.",
+      "observed_at": "2026-12-02",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "comments_complete": false,
+      "scientific_event_id": "selfrewriting-2611.21885",
+      "observations": [
+        {
+          "observed_at": "2026-12-02",
+          "source_kind": "search_index_snapshot",
+          "url": "https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/",
+          "published_at": "2026-11-21",
+          "score": 377,
+          "views": null,
+          "likes": null,
+          "metric_measurement_time": null
+        },
+        {
+          "observed_at": "2026-12-02",
+          "source_kind": "direct_reader",
+          "url": "https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/",
+          "published_at": null,
+          "relative_time_text": "18h ago",
+          "metrics": {
+            "likes": null,
+            "comments": null,
+            "views": null,
+            "reposts": null,
+            "score": null
+          },
+          "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
+        }
+      ]
+    },
+    {
+      "id": "YT-07",
+      "platform": "YouTube",
+      "title": "AI Just Made Itself Smarter By Changing Its Own Weights! #ai #research #tech",
+      "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+      "author": "Better Stack",
+      "published_at": "2026-11-20",
+      "publication_date_evidence": "Absolute calendar date in original-platform search-index metadata; direct reader does not confirm it.",
+      "topics": [
+        "weight-space programming",
+        "self-editing",
+        "research communication"
+      ],
+      "metrics": {
+        "likes": 7700,
+        "comments": null,
+        "views": 169258,
+        "reposts": null,
+        "score": null
+      },
+      "metric_evidence": "Published: 2026-11-20, 169258 views, 7700 likes",
+      "primary_sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.21885v2",
+          "kind": "paper",
+          "verification": "Same primary paper as RD-16; abstract and metadata only."
+        }
+      ],
+      "access_status": "Original video URL identified; direct watch and shorts pages inaccessible via web tool. Search-index metadata and short description readable; video not watched.",
+      "attention_status": "high_attention_proxy",
+      "discussion_focus": "An additional dissemination channel for the same self-rewriting experiment as RD-16.",
+      "evidence_limit": "Original-platform indexed metrics meet the editorial threshold, but neither the full video nor comments were read. This is one scientific event with RD-16, not corroborating experimental evidence. Author press-page counts are separately observed and not merged.",
+      "observed_at": "2026-12-02",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "comments_complete": false,
+      "scientific_event_id": "selfrewriting-2611.21885",
+      "observations": [
+        {
+          "observed_at": "2026-12-02",
+          "source_kind": "search_index_snapshot",
+          "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+          "published_at": "2026-11-20",
+          "score": null,
+          "views": 169258,
+          "likes": 7700,
+          "metric_measurement_time": null
+        },
+        {
+          "observed_at": "2026-12-02",
+          "source_kind": "direct_reader",
+          "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+          "published_at": null,
+          "relative_time_text": null,
+          "metrics": {
+            "likes": null,
+            "comments": null,
+            "views": null,
+            "reposts": null,
+            "score": null
+          },
+          "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
         }
       ]
     }

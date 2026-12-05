@@ -1,0 +1,113 @@
+{
+  "scheduled_date": "2026-12-02",
+  "window_start": "2026-11-02",
+  "window_end": "2026-12-02",
+  "review_date": "2026-12-03",
+  "queries": [
+    "site:arxiv.org \"scaling laws\" after:2026-11-16 before:2026-12-03",
+    "site:arxiv.org \"multimodal\" \"scaling\" after:2026-11-16 before:2026-12-03",
+    "site:arxiv.org \"scaling\" \"theory\" \"2026\" after:2026-11-16 before:2026-12-03",
+    "site:arxiv.org \"scaling\" \"evaluation\" after:2026-11-02 before:2026-12-03",
+    "site:arxiv.org \"scaling\" \"theory\" after:2026-11-16 before:2026-12-03",
+    "\"Scaling Laws for Vision-Language Fusion\" replication code"
+  ],
+  "query_limit": "Representative discovery; batched theory queries produced mostly irrelevant or duplicate hits. No claim of exhaustive coverage.",
+  "adoptions": [
+    {
+      "source_record": {
+        "id": "liew2026fusion",
+        "title": "Scaling Laws for Vision-Language Fusion",
+        "authors": [
+          "Seng Pei Liew",
+          "Teppei Suzuki",
+          "Seiya Tokui"
+        ],
+        "year": 2026,
+        "date": "2026-11-17",
+        "first_published": "2026-11-17",
+        "first_published_date": "2026-11-17",
+        "first_published_utc": "2026-11-17T08:01:10Z",
+        "last_revised_date": null,
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "url": "https://arxiv.org/abs/2611.22351",
+        "full_text_url": "https://arxiv.org/html/2611.22351v1",
+        "type": "paper",
+        "branch": [
+          "T7",
+          "T1",
+          "T2"
+        ],
+        "problem": "Equal modality totals do not identify when multimodal training should begin.",
+        "insight": "Separate exchange-rate-weighted learning progress from an additive transient distribution shift.",
+        "method": "Gemma-3-style dense ladder with pretrained SigLIP2; total VLM189.3M–3523.9M; flat-learning-rate fits, held-out fusion/continuation settings and3.5B shift-amplitude endpoint.",
+        "result": "At fixed modality budgets, timing alters the shift; late fusion improves caption loss while harming text, with shrinking caption advantage at larger size. Vision benchmark gains do not reliably follow caption loss.",
+        "limitation": "Main flatLR recipe, omitted transient, caption-only text collapse excluded from fit; nominal56B-token timing controls include slight S5 overbudget and missing1B S2; filtered likelihood benchmarks, not generated VQA success; no full lifecycle cost or independent rerun.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-12-03",
+        "sections_read": "Primary metadata/history; HTML §§3–7, Tables1–4, AppendixA setup/fitting, B heldouts, C annealing, E benchmark construction, F timing-budget caveats. Formula text inspected, not every figure pixel or proof.",
+        "synthesis_status": "incorporated",
+        "changes_existing_conclusion": "Adds timing to modality resource allocation and narrows any claim that caption loss gains imply VQA improvement.",
+        "independent_replication": false,
+        "evidence_notes": [
+          "Table4 total VLM includes encoder/projector; abstract/main prose189M–3.5B backbone wording is not used for counts.",
+          "Heldout RMSE interleaved/text0.0031/0.0015, caption/text0.0084/0.0036; from selected heldout settings, not independent replication.",
+          "Caption text-loss fit R<=0.82; collapse atR1 outsidefit. Fitted gamma_cap0.5, gamma_txt fixed0 after0.02fit, not universal constants.",
+          "S5 author AppendixF says text +3.3% and57,000 vs56,000 totalsteps; avoid equating this with exact total-budget percentage.",
+          "MME1158pairs, GQA6405sets after rule-based filtering; no general generative VQA claim.",
+          "No paper-specific code or independent replication verified in bounded query; unrelated automated summaries not used as scientific evidence."
+        ]
+      },
+      "proposal_en": "### Fusion timing: equal modality totals need not give equal training trajectories\n\nMixture and capacity studies leave the timing of multimodal exposure unresolved. [Liew, Suzuki and Tokui, 2026, §§3–6 and Appendices A–F](https://arxiv.org/html/2611.22351v1) separate effective learning progress, with modality-specific token exchange rates, from an additive distribution shift that builds and saturates after fusion. This connects early and late fusion within one empirical model. Under fixed text and caption totals, the effective-data term stays constant; timing changes the shift term. Early fusion protects text loss, while later fusion favors caption loss in the tested recipes.\n\nThe total VLM ladder spans about 189M–3.52B parameters, using a Gemma-3-style backbone and a pretrained SigLIP2 encoder. Held-out checks vary fusion points and continuation lengths; the model-size shift fit also leaves out the 3.5B endpoint. The fitted caption advantage of late fusion shrinks with size, while the text penalty is approximately size-invariant. These are conditional loss relationships, not universal exponents or architectural comparisons: the principal recipe uses a flat learning rate, omits the initial transient, and excludes caption-only text collapse from the text-loss fit.\n\nA separate nominal 56B-token timing comparison uses 300M and 1B labels; the latest-fusion control slightly exceeds the nominal budget, and one intermediate 1B setting is omitted. Lower caption loss does not consistently improve the rewritten vision benchmarks. Those tests rank byte-normalized likelihoods of filtered declarative candidates; DocVQA measures reference-answer perplexity rather than generated-answer accuracy. Thus the result supports auditing modality timing and loss-to-task transfer together, while leaving end-to-end compute optimality, seed uncertainty and transfer beyond this data/encoder recipe unresolved.\n",
+      "proposal_zh": "### 融合时机：模态总量相同，训练轨迹仍可能不同\n\n混合比例与容量研究还留下多模态数据何时进入训练的问题。[Liew、Suzuki 与 Tokui，2026，§§3–6、附录 A–F](https://arxiv.org/html/2611.22351v1)把有效学习进展与分布偏移分开：前者用各模态不同的 token 兑换率描述，后者在融合后逐步形成并饱和。这使早融合和晚融合可以放进同一经验模型。固定文本与图像描述总量时，有效数据项保持不变，时机改变偏移项。在所测配方中，早融合保护文本损失，较晚融合则有利于图像描述损失。\n\n总 VLM 参数阶梯约为 189M–3.52B，采用 Gemma-3 风格骨干和预训练 SigLIP2 编码器。留出检查改变融合点与继续训练长度；模型规模的偏移拟合还留出 3.5B 端点。拟合中，晚融合的图像描述优势随规模缩小，文本代价则近似不随规模改变。这是有条件的损失关系，不是通用指数或架构排名：主要配方使用恒定学习率，拟合略去初始过渡期，并把纯图像描述训练造成的文本崩塌排除在文本损失拟合之外。\n\n另一组名义 56B token 的时机比较采用 300M 和 1B 标签；最晚融合对照略超名义预算，1B 还省略了一个中间设置。更低的图像描述损失没有稳定改善改写后的视觉基准。这些测试对筛选后的陈述式候选按字节归一化似然排序；DocVQA 测量参考答案困惑度，而非生成答案正确率。因此，该工作支持同时审计模态时机与损失到任务的迁移，端到端计算最优、随机种子不确定性和跨数据／编码器配方迁移仍未解决。\n",
+      "placement": "T7 before Vision capacity subsection"
+    }
+  ],
+  "version_checks": [
+    {
+      "arxiv_id": "2611.17334",
+      "latest_version": "v1",
+      "decision": "History checked; no full revision audit this run"
+    },
+    {
+      "arxiv_id": "2611.02270",
+      "latest_version": "v1",
+      "decision": "History checked; no full revision audit this run"
+    },
+    {
+      "arxiv_id": "2610.14423",
+      "latest_version": "v3",
+      "decision": "History checked; no full revision audit this run"
+    },
+    {
+      "arxiv_id": "2610.41970",
+      "latest_version": "v3",
+      "decision": "Newv3Nov30; targeted audit delegated"
+    },
+    {
+      "arxiv_id": "2611.06817",
+      "latest_version": "v3",
+      "decision": "History checked; no full revision audit this run"
+    },
+    {
+      "arxiv_id": "2605.07546",
+      "latest_version": "v3",
+      "decision": "History checked; no full revision audit this run"
+    }
+  ],
+  "candidates": [
+    {
+      "arxiv_id": "2611.36740",
+      "title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+      "reading_depth": "search_abstract",
+      "decision": "Peripheral neuroscience; not promoted to LLM narrative without methods audit."
+    },
+    {
+      "arxiv_id": "2611.34575",
+      "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+      "reading_depth": "search_abstract",
+      "decision": "Domain model report, no audited resource law; queue only."
+    }
+  ]
+}

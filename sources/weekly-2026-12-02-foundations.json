@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "scheduled_check_date": "2026-12-02",
+  "checked_on": "2026-12-03",
+  "observed_at_utc": "2026-12-04T06:26:34Z",
+  "observation_note": "Scheduled Dec2 maintenance continued after local midnight. This timestamp was read from clock; window cutoff remains Dec2. Environment date changed during the run; no later publication is treated as inside the scheduled search window.",
+  "window": {
+    "start": "2026-11-02",
+    "end": "2026-12-02",
+    "priority_after": "2026-11-16"
+  },
+  "scope": "T1 predictive budgets/optimization, T2 effective data, T3 architecture/deployment. Targeted incremental search, not exhaustive.",
+  "baseline": {
+    "edition": "v0.3.9",
+    "previous_successful_search": "2026-11-16",
+    "source_count": 202
+  },
+  "local_context_read": [
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-11-16-foundations.json",
+    "docs/01-predictability-budget.md",
+    "docs/02-data.md headings and curation passage",
+    "docs/03-architecture-deployment.md headings",
+    "docs/en/01-predictability-budget.md AIR passage",
+    "docs/en/02-data.md curation passage",
+    "data/papers.json title/ID and source-record deduplication"
+  ],
+  "queries": [
+    {
+      "queries": [
+        "\"scaling laws\" \"pretraining\" after:2026-11-16 before:2026-12-03",
+        "\"compute-optimal\" after:2026-11-16 before:2026-12-03",
+        "\"scaling\" \"data-constrained\" after:2026-11-16 before:2026-12-03",
+        "\"scaling laws\" \"MoE\" after:2026-11-16 before:2026-12-03"
+      ],
+      "result": "Mostly older primary materials/proceedings and tutorials despite date limits; Universal scaling law primary candidate independently flagged by parent."
+    },
+    {
+      "queries": [
+        "site:arxiv.org/abs/2611 \"scaling\" \"pretraining\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"data mixture\"",
+        "site:arxiv.org/abs/2611 \"scaling\" \"inference-optimal\"",
+        "\"scaling law\" \"November\" \"2026\" \"compute\" \"blog\""
+      ],
+      "result": "METRNov24 with Nov30 correction handed to parent/community; MarinNov4 primary transcript; older theory candidates and secondary ScAn-Bench lead."
+    },
+    {
+      "queries": [
+        "\"ScAn-Bench\" scaling",
+        "site:arxiv.org/abs/2611 \"scaling laws\" \"data\"",
+        "site:arxiv.org/abs/2611 \"scaling laws\" \"MoE\"",
+        "site:arxiv.org/abs/2611 \"deployment\" \"compute-optimal\""
+      ],
+      "result": "ScAn-Bench resolves to Sep28 first publication with Nov17v3, queued. MoE hits mostly existing/older sources; no absence inference for T3."
+    },
+    {
+      "queries": [
+        "\"Universal scaling law\" \"Zhiqi Bu\" github replication",
+        "\"Advancement or Acceleration\" \"Data Curation\" github",
+        "\"Your LR Schedule May Not Be Principled\" github replication",
+        "\"Universal scaling law\" \"Bu\" \"November\" blog"
+      ],
+      "result": "Originals, mirrors, secondary critiques and a synthetic CPU diagnostic surfaced. No verified author-method implementation/independent model-training replication established in this bounded check; external DataDecide is not Universal method code."
+    }
+  ],
+  "previous_items_rechecked": [
+    {
+      "id": "baron2026dataconstrainedensemble",
+      "url": "https://arxiv.org/abs/2610.37842",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-27T18:52:54Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/history",
+      "decision": "Unchanged version; no fresh fulltext diff claimed."
+    },
+    {
+      "id": "roberts2026rewritingscaling",
+      "url": "https://arxiv.org/abs/2610.31867",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-22T19:56:45Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/history",
+      "decision": "Unchanged version; no fresh fulltext diff claimed."
+    },
+    {
+      "id": "mlodozeniec2026ambiguousfits",
+      "url": "https://arxiv.org/abs/2610.34514",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-25T19:16:53Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract/metadata/history",
+      "decision": "Unchanged version; no fresh fulltext diff claimed."
+    },
+    {
+      "id": "yu2026effectivelrschedule",
+      "url": "https://arxiv.org/abs/2610.40362",
+      "latest_version_verified": "v2",
+      "revision_utc": "2026-11-18T17:03:49Z",
+      "decision": "Targeted revision audit and paired correction below."
+    },
+    {
+      "id": "wang2026curationgap",
+      "url": "https://arxiv.org/abs/2610.36983",
+      "latest_version_verified": "v2",
+      "revision_utc": "2026-11-23T15:38:17Z",
+      "decision": "Material diagnostic-definition correction; paired replacement below."
+    }
+  ],
+  "decisions": [
+    {
+      "source_record": {
+        "id": "bu2026universalscaling",
+        "title": "Universal scaling law",
+        "authors": [
+          "Zhiqi Bu",
+          "Junlin Han",
+          "Zeyuan Allen-Zhu",
+          "Ashok Cutkosky",
+          "Aaron Defazio",
+          "Mike Lewis",
+          "Lin Xiao"
+        ],
+        "year": 2026,
+        "date": "2026-11-26",
+        "first_published_date": "2026-11-26",
+        "first_published_utc": "2026-11-26T04:15:45Z",
+        "last_revised_date": null,
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "url": "https://arxiv.org/abs/2611.35517",
+        "full_text_url": "https://arxiv.org/html/2611.35517v1",
+        "type": "paper",
+        "branch": "predictability-training-trajectories-and-observables",
+        "problem": "An endpoint scaling law does not determine an unseen model's intermediate trajectory; normalized collapse alone lacks an absolute forecast.",
+        "insight": "Combine the endpoint scale with a common progress-normalized trajectory, fitting separate time and observable offsets; keep the scale-family recipe explicit.",
+        "method": "Fixed-TPP ladders; joint offset/collapse and power-law fitting; convex-SGD motivation for learning-rate/weight-decay scaling; Qwen3-MoE, LLaMA, Transfusion and retrospective open-ladder analyses.",
+        "result": "A reported 1.18B–4.16B fitting ladder forecasts a held-out 7B validation-loss trajectory with <0.5% relative error. MAI-Base-2 continuation uses three target-model checkpoints plus an externally supplied endpoint law; DataDecide supplies broad retrospective collapse fits.",
+        "limitation": "Convex bounded-SGD theorem does not prove nonconvex LM universality; common-curve coefficients require an additional scale-family assumption. Fixed TPP/recipe and suitable scale, with metric-specific transforms and router/benchmark outliers. MAI is not a small-model-only forecast; 2,750 DataDecide trajectories are not independent forecast trials. No new independent replication, seed uncertainty, end-to-end tuning/evaluation cost optimum or runtime saving established.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-12-03",
+        "sections_read": "Primary history; HTML/PDF §§1–7, Appendix A recipe, Theorem1 assumptions, B.3 scale-family assumption, C fitting derivation, D settings, E metric transforms, F setup and G selection/procedure. Figures4/11 inspected through original PDF text and captions; no pixel-level plot audit, full proof validation, code execution or model rerun.",
+        "synthesis_status": "proposed",
+        "changes_existing_conclusion": "Adds a distinct T1 branch from endpoint prediction to training-trajectory prediction, while separating unseen-model forecasts, continuation forecasts and in-sample collapse.",
+        "evidence_status": "Primary v1 verified; targeted methodological audit. Bounded code/replication search returned originals, external DataDecide and synthetic diagnostic summaries; no verified independent model-training reproduction.",
+        "independent_replication": false
+      },
+      "decision": "Recommend one new T1 subsection after recipe/optimization controls or at endpoint-forecasting transition.",
+      "evidence_audit": [
+        "Eq3.1: L(T0+x(T−T0))=(1−Phi(x))Loffset+Phi(x)(Lstar+alpha C^beta). For a fixed recipe/TPP family, intermediate progress slices share beta; this is conditional on shared Phi, not all architectures/datasets.",
+        "Eq2.4 fits time/loss offsets by intercurve discrepancy; Eq3.2 fits endpoint coefficients jointly from projected checkpoints. AppendixC profiles the common curve by a pointwise mean. The schedule-based closed form has additional fitted A,R,Q.",
+        "Figure4 explicitly labels 7B train/validation loss held out. Five fitting sizes are1.18,1.58,2.06,2.64,4.16B. Reported validation relative error<0.5%, mean0.16%; dropping offsets raises mean0.71/1.06%. Paper size labels should not be silently recast as activated parameters.",
+        "Default Qwen3-MoE16experts/top2, aspect128, FineWeb-Edu,1Mtokens/step, validationCE vs trainCE+.001auxiliary, Muon-NSGD. LR/WD scale with T^−1/2; cosine tozero, warmup min500or2%T. Dense/MoE/multimodal families are separate fits, not one universal coefficient set.",
+        "Theorem1 assumes convex loss, bounded gradients/parameters and SGD. AppendixB.3 explicitly calls coefficient scale invariance a scale-family assumption rather than consequence of convexity.",
+        "MAI Figure11: supplied endpoint formula plus ladder and first3/95 MAIcheckpoints, all before23%training. Claimed130xcompute, heldoutremaining92 mean.34% max.68%, endpointwithin.3%. No claim of a target-data-free forecast.",
+        "DataDecide25datasets×10sizes×11metrics=2750trajectories; filter10M–1B,coverage≥88%, offsets fitted and endpointlawfitallcheckpointsx>.5. These are retrospective fitted reconstructions, not independent out-of-sample validation cases.",
+        "Metric fits use logperplexity or floor-adjusted logitaccuracy; parameter groups differ in trajectories and MoErouter isoutlier. Transfusion1.5–8Bactive/upto14BtotalTPP100, DCLM/Shutterstock, frozenSigLIP2encoder; broadpatternnotgeneralcapabilityguarantee."
+      ],
+      "proposed_heading_en": "From Endpoint Forecasts to Training Trajectories",
+      "proposed_heading_zh": "从终点预测到整条训练轨迹",
+      "proposed_en": "A successful endpoint forecast still leaves a practical question: should a larger run follow the expected path before it finishes? Bu et al. combine an endpoint scaling law with a common normalized trajectory, fitting separate time and loss offsets. Under a fixed tokens-per-parameter ratio and controlled recipe, intermediate checkpoints can jointly constrain the forecast. Their Qwen3-MoE experiment fits paper-reported sizes from 1.18B to 4.16B and predicts a held-out 7B validation-loss trajectory with reported relative error below 0.5%. This extends prediction from an endpoint to a path; it does not make every recipe share one curve. [Bu et al., 2026, §§2–4](https://arxiv.org/html/2611.35517v1)\n\nThe evidence has three levels. The 7B experiment holds out the target model, whereas the MAI-Base-2 continuation uses its first three checkpoints and an externally supplied endpoint law. The 2,750 DataDecide trajectories are broad retrospective fits. Convex-SGD analysis motivates hyperparameter scaling, but a common curve requires additional scale-family assumptions; it is not proved for general nonconvex training. Metric-specific transformations, outliers and unreported independent-seed uncertainty further limit extrapolation. The next test is a prospective trajectory forecast with coefficients fixed before the target run and complete pilot, tuning and evaluation costs. [Ibid., §§5–7, Appendices A–G](https://arxiv.org/html/2611.35517v1)",
+      "proposed_zh": "即使终点预测成功，实际训练仍有一个问题：更大的运行在结束前，是否沿着预期路径前进？Bu 等将终点规模律与共同的归一化轨迹结合，分别拟合时间和损失偏移。在 token 与参数之比固定、配方受控的条件下，中间检查点也能共同约束预测。其 Qwen3-MoE 实验用论文标记为 1.18B 至 4.16B 的模型拟合，预测未参与拟合的 7B 模型验证损失轨迹，报告相对误差低于 0.5%。这把预测对象从终点扩展为路径，但不意味着所有配方共用一条曲线。[Bu 等，2026，§§2–4](https://arxiv.org/html/2611.35517v1)\n\n证据需要分成三个层次：7B 实验留出了整个目标模型；MAI-Base-2 的后续轨迹预测则使用其最初三个检查点及外部提供的终点规律；2,750 条 DataDecide 轨迹属于广泛的回顾性拟合。凸 SGD 分析为超参数缩放提供动机，但共同曲线还需要额外的规模族假设，并非一般非凸训练的定理。指标专属变换、离群现象及未报告的独立种子不确定性也限制外推。下一步应在目标运行开始前固定系数，并完整计入预实验、调参和评估成本，检验前瞻性的轨迹预测。[同上，§§5–7、附录 A–G](https://arxiv.org/html/2611.35517v1)"
+    },
+    {
+      "source_record": {
+        "id": "wang2026curationgap",
+        "title": "Advancement or Acceleration? How Data Curation Improves LLM Training",
+        "authors": [
+          "Jiaxing Wang",
+          "Zicheng Zhang",
+          "Deping Xiang",
+          "Jin Xu",
+          "Yong Li",
+          "Chao Liu",
+          "Pengzhang Liu",
+          "Qixia Jiang"
+        ],
+        "year": 2026,
+        "date": "2026-10-27",
+        "first_published_date": "2026-10-27",
+        "first_published_utc": "2026-10-27T10:34:29Z",
+        "last_revised_date": "2026-11-23",
+        "version": "v2",
+        "version_read": "v2",
+        "latest_version_verified": "v2",
+        "url": "https://arxiv.org/abs/2610.36983",
+        "full_text_url": "https://arxiv.org/html/2610.36983v2",
+        "type": "paper",
+        "branch": "data-curation-target-alignment",
+        "problem": "A finite-budget curation gain does not identify whether a recipe changes the attainable target loss or merely reaches the same level sooner.",
+        "insight": "Separate endpoint advancement from acceleration, and examine whether a feasible allocation can correct a train–target mismatch.",
+        "method": "Teacher–student and population bilevel analysis; v2 entropy-corrected baseline diagnostic subtracts a reference-model discrepancy on the same documents; within-family null calibration and early-checkpoint checks; mixture and selection experiments.",
+        "result": "Five independent runs under shared protocols: SlimPajama mixture comparisons at 160M and a TANDEM/Uniform scale check at 1.1B show negligible no-gap versus persistent finite-budget shifted/scarce-data gains; TinyLlama-1.1B selection compares in-distribution and MetaMath–Mammoth targets on a shared OpenWebMath pool.",
+        "limitation": "Population endpoint result assumes global minimization/consistent ERM; static theory omits dynamics and order. Corrected Delta is not a statistical distance or certificate of no mismatch. Reference contamination/difficulty calibration and model/tokenizer dependence remain; three-SD rule is a within-family heuristic based on five mixture/three selection baseline seeds, not a universal test. Finite budgets through1.1B do not establish asymptotic endpoints. Selection3B versus5B full pool has a matched3B Random control; total proxy/reference/selection costs unmatched. Code release promised, not verified; no independent replication.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-12-03",
+        "sections_read": "v1/v2 original HTML text comparison; v2 §§3.2–5.2, A.3 endpoint argument, A.4 corrected measurement/null calibration/early checks, A.5 protocol, tables3/5/6/7 and A.7. A.1–2 derivations not fully rechecked, plots not digitized, no code or training rerun.",
+        "synthesis_status": "incorporated",
+        "changes_existing_conclusion": "Corrects the operational definition of Delta in T2; retains the endpoint-versus-acceleration distinction and tested-budget qualification. Adds reference dependence and null-calibration costs.",
+        "evidence_status": "v2 postedNov23, not a new first publication. Raw discrepancy values in v1 must not be mixed with corrected v2 values. Release wording now promises code without the internal-approval phrase; no implementation independently verified.",
+        "independent_replication": false,
+        "last_revised_utc": "2026-11-23T15:38:17Z"
+      },
+      "decision": "Replace existing T2 curation subsection; correct definition rather than duplicate a new paper.",
+      "evidence_audit": [
+        "v2Eq1 partitions targetcomponentsj withtraininggroupsSj, signed d_j(theta)=w_hat_j Ltar_j(theta)−sum_{k in Sj}w_k Ltrain_k(theta); everytrainingdomainassignedonce. PaireddomaincasevsunpairedJ1bothspecified.",
+        "v2Eq2 Delta=sum_j|d_j(theta_baseline)−d_j(theta_ref)|. Same documents; reference must not have trained on baseline training data. Reference approximates intrinsic difficulty, not proven exact entropy removal.",
+        "Corrected halfwayvalues:mixture.076null,.649endogenous,.468exogenous;selection.016null,.158shifted. v1.07/.64/1.26and.549mustnotmixwithv2. GainsinTable3unchanged.",
+        "Null standardizationusesfiveindependentmixturebaselinesandthreeselectionbaselines; thresholdzeta>3 is within-family. Allquantitiesonexistingcheckpoints,notfreebaseline/reference acquisition.",
+        "Table7five-seed40Kstepmixture:5%,10%,15%,50%checkpoints. ReferencePythia160M. Exogenousgapstablefrom5%;authorrecommendsabout10%forthissetting. No guaranteeacrosstasks.",
+        "Table5six targetmixturesp0,.2,.4,.6,.8,1 rerunBLADE; correctedDelta.016→.158andgainBaseCT+.3→+14.1. Spearman1iswithinthisdesignedsweep,notexternalprospectivecalibration.",
+        "v2callsformerpropositionsobservations, retainingpopulationglobalminandconsistentERMendpointconditions. Mainfinitebudgettrainingexperimentsremain160M and1.1B; implementationfuture-releasewordingremovesinternalapproval but suppliesnoverifiednewcode."
+      ],
+      "proposed_en": "A finite-budget gain from selection leaves another question: does it change attainable target performance or accelerate learning? Wang et al. separate these effects. Their population argument assumes that baseline training globally minimizes the same objective as evaluation; under that condition, reallocation cannot produce a better endpoint. A correctable train–target mismatch creates potential headroom, without guaranteeing that a selector exploits it. [Wang et al., first posted 27 October; v2, 23 November 2026](https://arxiv.org/html/2610.36983v2)\n\nVersion 2 materially changes the empirical diagnostic. Raw target-versus-seen-training losses can differ because the datasets have different intrinsic difficulty. The revised Delta subtracts the corresponding discrepancy of a reference model evaluated on the same documents; the reference must not have trained on the baseline's training data. The authors calibrate the result against a no-gap baseline distribution within each experiment family. Five-run 160M mixture experiments, with a 1.1B TANDEM-versus-Uniform scale check, still find small matched-distribution gains and larger shifted/scarce-data gains. Earlier mixture checkpoints support diagnosis at roughly one-tenth of the tested training budget; this timing is task-dependent.\n\nThe diagnostic remains an imperfect observable, not a statistical distance or proof of distribution equality. Its reference choice and within-family three-standard-deviation rule do not establish a universal threshold. Static endpoint theory omits dynamics and order, and finite-budget gains through 1.1B do not measure infinite-budget endpoints. Baseline, reference and curation costs require accounting; code release is promised but not verified here. The revision improves the question asked of a “better data” claim while retaining these limits.",
+      "proposed_zh": "选择数据在有限预算下带来收益之后，还需问：它改变了可达到的目标性能，还是加快了学习？Wang 等区分这两种效果。其总体风险论证假设基线训练已经全局最小化与评测相同的目标；在这一条件下，重新分配数据不能产生更好的终点。可修正的训练—目标错配提供潜在改进空间，但不保证选择器能够利用它。[Wang 等，首次发布于 2026 年 10 月 27 日；v2 修订于 11 月 23 日](https://arxiv.org/html/2610.36983v2)\n\nv2 对经验诊断作了实质修改。目标数据与已见训练样本的原始损失差，可能来自数据本身的难度不同。修订后的 Delta 减去参考模型在同一批文档上测得的对应差异；参考模型必须没有用过基线的训练数据。作者再以各实验族内部的无错配基线分布校准这一指标。160M 混合实验重复五次，并以 1.1B 模型比较 TANDEM 与 Uniform 的尺度迁移：分布匹配时收益仍很小，领域迁移或稀缺数据重复时收益更大。较早的混合训练检查点支持在已测试预算的大约十分之一处诊断，但这个时点依赖任务。\n\n该诊断仍是不完备的可观测指标，并非统计距离或分布相同的证明。参考模型选择与实验族内部的三个标准差规则，不构成通用阈值。静态终点理论没有描述动力学和顺序，最高 1.1B 模型上的有限预算收益也没有测量无限预算终点。还需计入基线、参考模型和数据整理成本；作者承诺发布代码，本次未核实到实现。修订改善了“更好的数据”应当回答的问题，同时保留了这些边界。"
+    },
+    {
+      "source_record": {
+        "id": "yu2026effectivelrschedule",
+        "title": "Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training",
+        "authors": [
+          "Qifan Yu",
+          "Xinyu Ma",
+          "Xingyan Bin",
+          "Di He"
+        ],
+        "year": 2026,
+        "date": "2026-10-29",
+        "first_published_date": "2026-10-29",
+        "first_published_utc": "2026-10-29T16:15:08Z",
+        "last_revised_date": "2026-11-18",
+        "version": "v2",
+        "version_read": "v2",
+        "latest_version_verified": "v2",
+        "url": "https://arxiv.org/abs/2610.40362",
+        "full_text_url": "https://arxiv.org/pdf/2610.40362v2",
+        "type": "paper",
+        "branch": "optimization-effective-learning-rate-scaling-controls",
+        "problem": "Nominal learning-rate controls can hide changing relative updates when weight norms evolve, confounding normalization comparisons.",
+        "insight": "Track blockwise nominal-rate/norm trajectories; compare schedules after matching their relevant controls and distinguish replayed dynamics from prospective scheduling.",
+        "method": "Bidirectional WN/WD blockwise ELR matching, including AIR transfer; directional-alignment ODE with time-varying drift; affine inverse-square-root finite-horizon schedule; two Muon MoE sizes and controlled stage/schedule sweeps.",
+        "result": "Matched effective-rate trajectories largely align WN/WD loss curves; AIR terminal training/evaluation loss about0.01 below cosine at two reported scales under matched cumulative LR.",
+        "limitation": "No independent-seed confidence intervals established; evaluation-selected shape settings and unequal tuning sweeps. Alignment theory keeps a fixed oracle direction, small-relative-step approximation and prescribed coefficients; inverse-square-root approximation uses approximately constant curvature and stable drift/running-RMS ratio, not general LM-loss optimality. Reverse WD transfer also replays recorded WD norms. Stage swaps leave cumulative LR unconstrained although full comparator schedules match it. No independently reproduced total research-cost saving.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-12-03",
+        "sections_read": "Original v1/v2 PDFs; v2 §§2.1–2.3 ELR matching, §3.1–3.3 changed alignment/AIR derivation, §4/Table1 settings, §5 interventions and alignment bounds; Appendix A.3 replay, B.5–B.6 coefficient measurement, C.1–C.8 controls/selection/reporting and D.1–D.3 assumptions. Targeted version audit, not full proof/code or plot-pixel audit.",
+        "synthesis_status": "incorporated",
+        "changes_existing_conclusion": "Updates T1 to v2: constant-drift restriction relaxed; ELR matching includes AIR into WD, but recorded-norm replay and unequal controls prevent claiming a prospective universal schedule.",
+        "evidence_status": "First arXivOct29; v2Nov18 (PDF coverNov19). Preserve canonical first date; v2 is a revision, not independent replication.",
+        "last_revised_utc": "2026-11-18T17:03:49Z"
+      },
+      "decision": "Update existing T1 AIR link/theory scope and add replay/control qualification; do not present v2 as independent validation.",
+      "evidence_audit": [
+        "v2§3replacesconstantdriftwithm_dot=a(t)eta−b(t)eta²m;generaloptimumdependsa,b. Shiftedinversesqrtrequiresbapproximatelyconstantand a/runningRMSapproximatelyconstant. Fixedoracledirection,smallstepexpansionremain;notlossoptimality.",
+        "v2Figure3usesblockwisedrift/curvaturemeasurements;B.6estimatesoracledirectionfromterminalparameters/checkpointhistory. Retrospectivemeasurementmustnotbeprospectiveoracleavailability.",
+        "v2§2.2AIR-to-WDmatching:nominalLRrescalingANDreplayrecordedWDnormsat eachstep. ThusnotordinaryWDwithasimplepreselectedAIRschedule.",
+        "FullAIR/Cycloid(pi) comparatorsmatchpeak/terminal/cumulativeLR. AppendixC.1Table4andC.7explicitlyleavestage-swapfullLRsumunconstrained. Sharedtailcomparisonsrecalibrateprefixandmatchsum. Do not describe all stage interventions as equalcumulativeLR.",
+        "128B/500Btokens110M/790Mactive,4.7B/35.7Btotal. Perfullrun48hx16GPUsand168hx32GPUsreported;researchtuningcostnotmatched. Maintraininglossgap≈.01vsWNcosine;lossreportEMAoverlast100valuesvsrawevalendpoint.",
+        "NoindependentseedCIreported. Familyconfigcountsranges2–5andspansdiffer;AIRtrainLRsensitivitylowestbutCycloidEval.0017vsAIR.0018inTable7,soavoidclaimlowestboth."
+      ],
+      "proposed_en": "Matching nominal learning rates need not match optimization dynamics. Yu et al. track each parameter block's effective rate as nominal rate divided by its norm. Replaying recorded norms or adjusting blockwise rates largely aligns weight-normalized and weight-decayed training. Their AIR schedule affinely adjusts inverse-square-root decay to a finite horizon. Version 2 also transfers AIR's effective-rate trajectory into a weight-decay experiment, but this intervention replays recorded weight-decay norms; it does not establish the same result for an ordinary, prospectively specified weight-decay run. [Yu et al., first posted 29 October; v2, 18 November 2026](https://arxiv.org/pdf/2610.40362v2)\n\nUnder Muon and fixed-norm comparisons, MoEs with 110M and 790M active parameters train on 128B and 500B tokens. Matching warmup duration, terminal rate and cumulative rate sum, while allowing peaks to differ, yields about 0.01 lower terminal loss than cosine. Independent-seed uncertainty and equal tuning budgets remain unestablished. The revised theory allows time-varying drift; its inverse-square-root approximation requires approximately constant curvature and a stable drift-to-running-RMS ratio around a fixed target direction, rather than optimizing language-model loss generally. Moreover, full AIR/Cycloid comparator schedules match cumulative rate, while their single-stage swaps leave that sum unconstrained. These distinctions strengthen the requirement to audit realized updates and each comparison's controls before attributing a scaling-curve shift to normalization or capacity.",
+      "proposed_zh": "名义学习率相同，不代表优化动力学相同。Yu 等用名义学习率除以参数块范数，追踪各块的有效学习率。回放记录的范数或调整各块学习率后，权重归一化与权重衰减训练的轨迹大体接近。其 AIR 调度将平方根倒数衰减作仿射调整，以适应有限训练时域。v2 还把 AIR 的有效学习率轨迹迁移到权重衰减实验，但该干预回放了已记录的权重衰减范数，不能据此断言普通、事先指定的权重衰减运行会得到同样结果。[Yu 等，首次发布于 2026 年 10 月 29 日；v2 修订于 11 月 18 日](https://arxiv.org/pdf/2610.40362v2)\n\n在 Muon 和固定范数的比较中，110M 与 790M 活跃参数的 MoE 分别训练 128B 与 500B token。匹配 warmup 时长、末端学习率及累计学习率之和，同时允许峰值不同，终点损失比 cosine 低约 0.01。独立种子的不确定性与等调参预算仍未建立。修订后的理论允许随时间变化的漂移项；其平方根倒数近似要求曲率大体恒定、漂移与其运行均方根之比稳定，并围绕固定目标方向展开，而非一般性地优化语言模型损失。此外，完整的 AIR/Cycloid 对照匹配了累计学习率，单阶段互换却不约束这个总和。这些区别进一步要求规模实验审查实际相对更新和每项比较的控制条件，才能判断曲线移动来自归一化还是容量。"
+    }
+  ],
+  "queue": [
+    {
+      "title": "ScAn-Bench: Evaluating Scaling Analysis Methodology",
+      "authors": [
+        "Artin Sermaxhaj",
+        "Nastaran Alipour",
+        "Donat Sinani",
+        "Johannes Hog",
+        "Neeratyoy Mallik",
+        "Steven Adriaensen",
+        "Jenia Jitsev",
+        "Danny Stoll"
+      ],
+      "url": "https://arxiv.org/abs/2609.35707",
+      "first_published_utc": "2026-09-28T17:44:11Z",
+      "latest_version_verified": "v3",
+      "last_revised_utc": "2026-11-17T15:41:35Z",
+      "reading_depth": "abstract_metadata",
+      "author_repository": "https://github.com/automl/scan_bench",
+      "decision": "Queue methodology benchmark; paper reports4524LLM/8024VLMcheckpoints, repository now includesTabPFNanddifferentconfigurationcounts. Need version-specific surrogate fidelity, acquisition-cost controls and off-surrogate extrapolation audit. Do not mix checkpoints/configurations or callNovemberfirstpublication."
+    },
+    {
+      "title": "Scaling Marin's Open LLM Pre-Training",
+      "authors": [
+        "Will Held"
+      ],
+      "url": "https://marin.community/blog/2026/11/04/scaling-marins-open-llm-pre-training/",
+      "date": "2026-11-04",
+      "type": "author_blog",
+      "reading_depth": "official_page_sections",
+      "decision": "Queue institutional edited talk transcript within overlap; claims535B-A23BMochipretrainingandrecipelevelFLOP/wall-clockgains. Need linkedoriginal, exactrecipes/hardware/forecastfreeze anddynamicrunadjustments audit before quantitativeT3addition. No independent3.6xruntimeclaim adopted."
+    }
+  ],
+  "access_and_coverage_limits": [
+    "Search date/site constraints returned older, mirrored and irrelevant sources; no exhaustive search or no-new-material assertion.",
+    "AIRv2HTML unavailable via web tool; originalPDF accessible and extracted with installed /opt/homebrew/bin/pdftotext. Initial bundled Poppler path did not exist; bundledPython lackedfitz; these did not block primarytext audit.",
+    "Original fulltexts are research-only copies in ignored tmp/weekly-2026-12-02; none copied to publishedsources.",
+    "No visual plot-pixel audit or model/code reproduction; screenshot calls did not deliver inspectable image blocks in this delegate.",
+    "Social discovery and engagement metrics delegated to community agent; none inferred here.",
+    "T3search produced no sufficiently audited new body addition in this pass; Marin remainsqueue.",
+    "NoUndermindpaid/deepsearchrun.",
+    "Parent owns canonical edits, bilingual cross-review, build validation and publication."
+  ],
+  "editorial_summary": "Recommend one new T1 trajectory-prediction branch, a substantive T2 diagnostic-definition revision, and a precise AIRv2 theory/control update. Preserve all first-publication dates and separate held-out forecasts from retrospective fits."
+}

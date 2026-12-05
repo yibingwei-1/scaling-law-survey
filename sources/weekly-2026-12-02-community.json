@@ -1,0 +1,641 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-02",
+  "window": {
+    "start": "2026-11-02",
+    "end": "2026-12-02",
+    "inclusive": true,
+    "priority_subwindow": {
+      "start": "2026-11-17",
+      "end": "2026-12-02"
+    }
+  },
+  "baseline_head": "d4f4ae3669a6732e87e0b8259c2094215ac848c2",
+  "baseline_edition": "v0.3.9",
+  "baseline_catalog_count": 24,
+  "baseline_files_read": [
+    "UPDATING.md",
+    "METHODOLOGY.md",
+    "data/state.json",
+    "docs/04-community-radar.md",
+    "sources/weekly-2026-11-16-community.json",
+    "sources/community.json",
+    "sources/editorial.json"
+  ],
+  "scope": "Bounded discovery across Reddit,X,YouTube; original primary-source verification where a discussion can alter the research conversation. Historical observations untouched.",
+  "policy": {
+    "thresholds": {
+      "reddit_score": 100,
+      "youtube_views": 100000,
+      "x_explicitly_labeled_views": 100000
+    },
+    "null_means": "Unknown, not zero",
+    "counter_time": "Retrieval date and metric snapshot time differ; do not infer growth.",
+    "event_deduplication": "Three proposed platform records represent two scientific events. Neither virality nor cross-posting is replication.",
+    "original_24": "Preserve all historical entries and counter snapshots."
+  },
+  "search_query_count": 34,
+  "queries": [
+    {
+      "query": "site:reddit.com/r/MachineLearning \"scaling\" after:2026-11-16 before:2026-12-03",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/LocalLLaMA \"scaling laws\" after:2026-11-16 before:2026-12-03",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/singularity \"scaling\" \"paper\" after:2026-11-16 before:2026-12-03",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com \"compute optimal\" after:2026-11-16 before:2026-12-03",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com \"scaling laws\" \"November\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/LocalLLaMA \"scaling\" \"2026\" \"November\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:x.com \"scaling law\" \"2026\" \"November\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:youtube.com/watch \"scaling laws\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:x.com \"scaling\" \"Nov\" \"2026\"",
+      "recency_days": 31,
+      "status": "executed"
+    },
+    {
+      "query": "site:youtube.com \"scaling laws\" \"2026\"",
+      "recency_days": 31,
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/MachineLearning/ \"scaling\"",
+      "recency_days": 31,
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/LocalLLaMA/ \"test time\" \"November\"",
+      "recency_days": 31,
+      "status": "executed"
+    },
+    {
+      "query": "Reddit AI scaling November 2026 paper",
+      "status": "executed"
+    },
+    {
+      "query": "YouTube AI scaling November 2026",
+      "status": "executed"
+    },
+    {
+      "query": "X Twitter scaling laws November 2026",
+      "status": "executed"
+    },
+    {
+      "query": "Reddit compute optimal November 2026 LLM",
+      "status": "executed"
+    },
+    {
+      "query": "\"LoopRes\" Twitter",
+      "status": "executed"
+    },
+    {
+      "query": "\"LoopRes\" YouTube",
+      "status": "executed"
+    },
+    {
+      "query": "\"Language Models Can Rewrite Their Own Weights\" \"youtube\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Language Models Can Rewrite Their Own Weights\" \"x.com\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"AI Just Made Itself Smarter By Changing Its Own Weights\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"METR\" \"OpenAI\" \"pretraining\" \"November\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"LoopRes\" site:x.com",
+      "status": "executed"
+    },
+    {
+      "query": "\"scaling laws\" \"YouTube\" \"November 2026\" research",
+      "status": "executed"
+    },
+    {
+      "query": "\"Interpreting a recent acceleration in pretraining loss\" \"reddit\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"METR_Evals\" \"pretraining loss\" \"x.com\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"ai_database/status/2123256612928323813\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Language Models Can Rewrite Their Own Weights\" \"replication\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"METR_Evals\" \"OpenAI published the pretraining loss\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"OpenAI\" \"perplexity\" \"November 2026\" site:reddit.com/r/singularity",
+      "status": "executed"
+    },
+    {
+      "query": "\"LoopRes\" \"replication\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Can a Model Edit Its Own Weights\" Reddit",
+      "status": "executed"
+    },
+    {
+      "query": "Reddit \"Perplexity and Intelligence\"",
+      "status": "executed"
+    },
+    {
+      "query": "Reddit \"METR\" \"7x\" November 2026",
+      "status": "executed"
+    }
+  ],
+  "proposal": {
+    "status": "new_social_discovery_and_material_primary_version_correction",
+    "recommended_new_community_records": 3,
+    "unique_new_scientific_events": 2,
+    "entries": [
+      {
+        "id": "RD-15",
+        "platform": "Reddit",
+        "community": "r/LocalLLaMA",
+        "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/",
+        "author": "u/Powerful_Evening5495",
+        "published_at": "2026-11-25",
+        "publication_date_evidence": "Absolute calendar date in original-platform search-index metadata; direct reader does not confirm it.",
+        "topics": [
+          "latent recurrence",
+          "test-time compute",
+          "finetuning"
+        ],
+        "metrics": {
+          "likes": null,
+          "comments": null,
+          "views": null,
+          "reposts": null,
+          "score": 138
+        },
+        "metric_evidence": "[Wednesday November 25 2026] [+138 votes]",
+        "primary_sources": [
+          {
+            "url": "https://arxiv.org/abs/2611.31094v2",
+            "kind": "paper",
+            "verification": "Abstract and submission history read; v1 November23, v2 November24."
+          },
+          {
+            "url": "https://oahzxl.github.io/LoopRes/",
+            "kind": "author_project",
+            "verification": "Selected methods and result text read; no full paper/code audit."
+          }
+        ],
+        "access_status": "Direct post text readable, numeric metrics absent; relative timestamp unanchored.",
+        "attention_status": "high_attention_proxy",
+        "discussion_focus": "LoopRes asks whether pretrained models can gain from repeated computation without starting pretraining again.",
+        "evidence_limit": "138 is an indexed net/visible score with unknown snapshot time. No independent replication verified; the post does not establish a universal compute law.",
+        "observed_at": "2026-12-02",
+        "metrics_source_kind": "search_index_snapshot",
+        "metric_measurement_time": null,
+        "comments_complete": false,
+        "scientific_event_id": "loopres-2611.31094",
+        "observations": [
+          {
+            "observed_at": "2026-12-02",
+            "source_kind": "search_index_snapshot",
+            "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/",
+            "published_at": "2026-11-25",
+            "score": 138,
+            "views": null,
+            "likes": null,
+            "metric_measurement_time": null
+          },
+          {
+            "observed_at": "2026-12-02",
+            "source_kind": "direct_reader",
+            "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/",
+            "published_at": null,
+            "relative_time_text": "4m ago",
+            "metrics": {
+              "likes": null,
+              "comments": null,
+              "views": null,
+              "reposts": null,
+              "score": null
+            },
+            "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
+          }
+        ]
+      },
+      {
+        "id": "RD-16",
+        "platform": "Reddit",
+        "community": "r/Futurology",
+        "title": "[2611.21885] Language Models Can Rewrite Their Own Weights",
+        "url": "https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/",
+        "author": "u/Gari_305",
+        "published_at": "2026-11-21",
+        "publication_date_evidence": "Absolute calendar date in original-platform search-index metadata; direct reader does not confirm it.",
+        "topics": [
+          "weight-space programming",
+          "self-editing",
+          "budget control"
+        ],
+        "metrics": {
+          "likes": null,
+          "comments": null,
+          "views": null,
+          "reposts": null,
+          "score": 377
+        },
+        "metric_evidence": "[Saturday November 21 2026] [+377 votes]",
+        "primary_sources": [
+          {
+            "url": "https://arxiv.org/abs/2611.21885v2",
+            "kind": "paper",
+            "verification": "Abstract, authors and submission history read; v1 November16, v2 November18."
+          },
+          {
+            "url": "https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/",
+            "kind": "independent_experimental_blog",
+            "verification": "Selected methods/results read; urgent further audit, not an exact replay or independently rerun here."
+          }
+        ],
+        "access_status": "Direct post text readable, numeric metrics absent; relative timestamp unanchored.",
+        "attention_status": "high_attention_proxy",
+        "discussion_focus": "Distinguish persistent weight edits from budget-dependent answer completion and open-ended recursive self-improvement.",
+        "evidence_limit": "377 is an indexed net/visible score. Selected replies are not community consensus. Primary full-text review remains pending; a November29 independent experiment raises decoding/budget controls.",
+        "observed_at": "2026-12-02",
+        "metrics_source_kind": "search_index_snapshot",
+        "metric_measurement_time": null,
+        "comments_complete": false,
+        "scientific_event_id": "selfrewriting-2611.21885",
+        "observations": [
+          {
+            "observed_at": "2026-12-02",
+            "source_kind": "search_index_snapshot",
+            "url": "https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/",
+            "published_at": "2026-11-21",
+            "score": 377,
+            "views": null,
+            "likes": null,
+            "metric_measurement_time": null
+          },
+          {
+            "observed_at": "2026-12-02",
+            "source_kind": "direct_reader",
+            "url": "https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/",
+            "published_at": null,
+            "relative_time_text": "18h ago",
+            "metrics": {
+              "likes": null,
+              "comments": null,
+              "views": null,
+              "reposts": null,
+              "score": null
+            },
+            "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
+          }
+        ]
+      },
+      {
+        "id": "YT-07",
+        "platform": "YouTube",
+        "title": "AI Just Made Itself Smarter By Changing Its Own Weights! #ai #research #tech",
+        "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+        "author": "Better Stack",
+        "published_at": "2026-11-20",
+        "publication_date_evidence": "Absolute calendar date in original-platform search-index metadata; direct reader does not confirm it.",
+        "topics": [
+          "weight-space programming",
+          "self-editing",
+          "research communication"
+        ],
+        "metrics": {
+          "likes": 7700,
+          "comments": null,
+          "views": 169258,
+          "reposts": null,
+          "score": null
+        },
+        "metric_evidence": "Published: 2026-11-20, 169258 views, 7700 likes",
+        "primary_sources": [
+          {
+            "url": "https://arxiv.org/abs/2611.21885v2",
+            "kind": "paper",
+            "verification": "Same primary paper as RD-16; abstract and metadata only."
+          }
+        ],
+        "access_status": "Original video URL identified; direct watch and shorts pages inaccessible via web tool. Search-index metadata and short description readable; video not watched.",
+        "attention_status": "high_attention_proxy",
+        "discussion_focus": "An additional dissemination channel for the same self-rewriting experiment as RD-16.",
+        "evidence_limit": "Original-platform indexed metrics meet the editorial threshold, but neither the full video nor comments were read. This is one scientific event with RD-16, not corroborating experimental evidence. Author press-page counts are separately observed and not merged.",
+        "observed_at": "2026-12-02",
+        "metrics_source_kind": "search_index_snapshot",
+        "metric_measurement_time": null,
+        "comments_complete": false,
+        "scientific_event_id": "selfrewriting-2611.21885",
+        "observations": [
+          {
+            "observed_at": "2026-12-02",
+            "source_kind": "search_index_snapshot",
+            "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+            "published_at": "2026-11-20",
+            "score": null,
+            "views": 169258,
+            "likes": 7700,
+            "metric_measurement_time": null
+          },
+          {
+            "observed_at": "2026-12-02",
+            "source_kind": "direct_reader",
+            "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+            "published_at": null,
+            "relative_time_text": null,
+            "metrics": {
+              "likes": null,
+              "comments": null,
+              "views": null,
+              "reposts": null,
+              "score": null
+            },
+            "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
+          }
+        ]
+      }
+    ],
+    "primary_source_catalog_records": [
+      {
+        "id": "cotra2026pretraining",
+        "title": "Interpreting a recent acceleration in pretraining loss",
+        "authors": [
+          "Ajeya Cotra",
+          "Jean-Stanislas Denain",
+          "Tom Cunningham"
+        ],
+        "year": 2026,
+        "date": "2026-11-24",
+        "first_published": "2026-11-24",
+        "first_published_date": "2026-11-24",
+        "last_revised_date": "2026-11-30",
+        "type": "official_technical_blog",
+        "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+        "full_text_url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+        "branch": [
+          "T6",
+          "T1"
+        ],
+        "version": "Official web update November30,2026",
+        "version_read": "November30 update retrieved December2",
+        "latest_version_verified": "November30,2026 update log",
+        "reading_depth": "selected_official_sections",
+        "verification_date": "2026-12-02",
+        "synthesis_status": "incorporated",
+        "independent_replication": false,
+        "problem": "Does faster calendar-time pretraining loss improvement predict capabilities?",
+        "insight": "Distinguish loss trends, capability measurements and causal attribution.",
+        "method": "Interpretation of OpenAI's disclosed 13-model fixed-code-corpus series.",
+        "result": "November30 revision replaces about7× with fit-dependent4–10×; adds accumulated research deployment as an explanation.",
+        "limitation": "No independent model/corpus measurement; release timing, recipe changes and resources confound attribution.",
+        "sections_read": "Full article text, named contributors, update log and all six footnotes; chart not digitized or refitted.",
+        "changes_existing_conclusion": "Adds a version-aware caution for public progress curves; does not establish acceleration of general capability or AI-caused productivity."
+      }
+    ],
+    "technical_body_change": "Recommend a concise T6 measurement caveat; social discovery alone does not justify LoopRes/self-rewriting synthesis.",
+    "radar_heading_zh": "12月2日：损失曲线修订与权重编辑的预算对照",
+    "radar_heading_en": "December 2: loss-curve revisions and budget controls for weight editing",
+    "radar_paragraphs_zh": [
+      "新检索保留两个研究事件、三条平台观察：LoopRes 的 Reddit 帖和自改权重研究的 Reddit／YouTube 传播。索引分别显示138分、377分和169,258次观看（7,700个赞）；计数的实际测量时间未知，不能当作12月2日实时热榜。X 原帖访问受限，镜像及作者新闻汇总的数字不升级为平台直接观测；平台访问失败不代表没有新材料。",
+      "OpenAI 11月22日披露内部代码留出集上的预训练损失；METR 11月24日据此讨论进展。其11月30日修订已把“约7倍”改为依赖拟合的约4–10倍，并加入既有研究集中部署的解释。这是随日历时间变化的损失斜率，不能直接解释为能力或AI生产率倍数。仍需其他语料、训练完成日期和资源投入，METR亦未就预测含义形成共识。",
+      "自改权重论文与11月29日独立实验进入待深读队列：后者报告16k预算下可复现局部收益，32k下差异消失；关闭thinking的比较还同时改变采样参数。它使用自己的DeepScaleR样本，不能称为原实验精确重放，也不否定所有权重编辑。正文暂不将摘要或未审完复现提升为普遍结论。"
+    ],
+    "radar_paragraphs_en": [
+      "The new search retains two research events through three platform observations: a Reddit LoopRes post and Reddit/YouTube coverage of self-rewriting. Indexed metrics show scores of138 and377, and169,258 views with7,700 likes; their counter measurement times are unknown, so these are not a live December2 ranking. X originals remain inaccessible; mirror and author press-page counters are not promoted to direct platform measurements. Access failure does not establish absence.",
+      "OpenAI's November22 disclosure reports pretraining loss on held-out internal code. METR's November24 discussion was revised on November30: about7× became a fit-dependent4–10×, with accumulated research deployment added as an explanation. This is a calendar-time loss slope, not a capability or AI-productivity multiplier. Other corpora, training completion dates and resource inputs remain necessary; METR has no consensus forecast interpretation.",
+      "The self-rewriting paper and a November29 independent experiment enter the deep-reading queue. The latter reports a local gain at16k tokens and no difference at32k; the thinking-off comparison also changes sampling parameters. It uses a separate DeepScaleR sample, so it is not an exact replay and does not settle all weight editing. Abstracts and incompletely audited replications do not become general conclusions."
+    ]
+  },
+  "primary_source_checks": [
+    {
+      "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+      "reading_depth": "selected_official_sections",
+      "verified_dates": {
+        "first_published": "2026-11-24",
+        "last_revised": "2026-11-30"
+      },
+      "version_change": "Explicit update log; old indexed headlines remain at7×.",
+      "extra_caution": "The footnote's effective-compute growth comparison assumes a shared fixed scaling curve and irreducible loss0.3–0.6; authors warn these assumptions likely fail. It is not measured physical FLOPs.",
+      "reproduction": "No model execution, loss refit or independent private-corpus access."
+    },
+    {
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "title": "Perplexity and Intelligence",
+      "authors": [
+        "Jakub Pachocki"
+      ],
+      "first_published": "2026-11-22",
+      "last_revised_date": null,
+      "reading_depth": "selected_official_sections",
+      "sections_read": "Article text and five footnotes; no chart digitization.",
+      "finding": "Official fixed-snapshot internal-code disclosure; cross-lab comparison, downstream relevance, post-training and unknown entropy floor are acknowledged limits. Treat forecasts and capability thresholds as the author's perspective; no general threshold law.",
+      "ownership": "Foundations researcher may propose canonical OpenAI record; not duplicated here."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.31094v2",
+      "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+      "authors": [
+        "Xuanlei Zhao",
+        "Hailun Xu",
+        "Kai Wang",
+        "Yang Luo",
+        "Yingxuan Ren",
+        "Zirui Zhu",
+        "Yuxuan Lou",
+        "Kun Xu",
+        "Yan Wang",
+        "Kanchan Sarkar",
+        "Yang You"
+      ],
+      "first_published_utc": "2026-11-23T17:38:43Z",
+      "last_revised_utc": "2026-11-24T17:16:14Z",
+      "reading_depth": "abstract_and_metadata",
+      "status": "queue_for_full_text_and_cost_controls"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.21885v2",
+      "title": "Language Models Can Rewrite Their Own Weights",
+      "authors": [
+        "Jiajun Fan",
+        "Neil He",
+        "Changyi Yang",
+        "Andy Mao",
+        "Xi Zhu",
+        "Chaoran Cheng",
+        "Kaiqu Liang",
+        "Shuaike Shen",
+        "Zetian Li",
+        "Ruihan Guo",
+        "Ge Liu"
+      ],
+      "first_published_utc": "2026-11-16T20:55:08Z",
+      "last_revised_utc": "2026-11-18T08:57:59Z",
+      "reading_depth": "abstract_and_metadata",
+      "status": "queue_with_independent_budget_control_followup"
+    },
+    {
+      "url": "https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/",
+      "title": "Can a Model Edit Its Own Weights? No.",
+      "authors": [
+        "Nishaanth Reddy"
+      ],
+      "first_published": "2026-11-29",
+      "last_revised_date": null,
+      "reading_depth": "targeted_fulltext",
+      "sections_read": "Overview; motivation; Fan27B edit, controls, paired results and token-cutoff analysis. Appendices/artifact files not fully audited.",
+      "finding": "Independent experiment on a separate200-problem DeepScaleR sample, two answers/problem;16k edited gain+4.5pp[+0.5,+8.8],32k+0.0pp[−2.8,+2.8]. Thinking-off comparison changes decoding too. No exact replay of unavailable original problem IDs.",
+      "version_caution": "Search-index title 'A Preliminary Study' differs from current 'No.'; no dated revision history established. Avoid adopting categorical title as a scientific conclusion.",
+      "status": "urgent_queue_for_artifact_and_primary_paper_audit"
+    }
+  ],
+  "context_candidates": [
+    {
+      "url": "https://www.reddit.com/r/mlscaling/comments/1y643ux/openais_pretraining_loss_is_falling_7x_faster/",
+      "published_at": "2026-11-26",
+      "score": 4,
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "status": "below_threshold; supports discovery of correction, not consensus",
+      "direct_reader": "Unanchored1dago; counters unavailable."
+    },
+    {
+      "url": "https://www.reddit.com/r/OpenAI/comments/1y5w2nr/metr_reports_a_7x_speedup_in_ai_since_feb/",
+      "published_at": "2026-11-26",
+      "score": 57,
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "status": "below_threshold; originalURL and primarybloglink indexed"
+    },
+    {
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1y1xn81/hy4mini_is_on_the_way_a_good_alternative_to/",
+      "published_at": "2026-11-21",
+      "score": 60,
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "status": "below_threshold; roadmap/AMA rather than new measured scaling result"
+    },
+    {
+      "url": "https://www.jiajunfan.com/projects/self-rewriting/press/",
+      "observed_at": "2026-12-02",
+      "status": "Author-curated discovery only; not neutral or exhaustive ranking.",
+      "observations": [
+        {
+          "platform": "YouTube",
+          "url": "https://www.youtube.com/watch?v=VyzoltTI_NA",
+          "reported_views": 260251,
+          "date_label": "Nov20",
+          "source_kind": "author_press_page",
+          "metric_measurement_time": null
+        },
+        {
+          "platform": "X",
+          "url": "https://x.com/ai_database/status/2123256612928323813",
+          "reported_views": 129966,
+          "date_label": "Nov19",
+          "source_kind": "author_press_page",
+          "metric_measurement_time": null
+        }
+      ],
+      "note": "Do not replace original-platform indexed169258views with these newer-looking numbers or infer growth."
+    }
+  ],
+  "unverified_candidates": [
+    {
+      "url": "https://x.com/FanJiajun67938/status/2123183386801889776",
+      "status": "Direct inaccessible; author project identity corroborated by links; counters null",
+      "metrics": null
+    },
+    {
+      "url": "https://x.com/ai_database/status/2123256612928323813",
+      "status": "Direct inaccessible; linked from author press page; X metrics null",
+      "metrics": null
+    },
+    {
+      "url": "https://x.com/mustafasuleyman/status/2124663594449318173",
+      "status": "Official METR links Microsoft comparison, but direct original inaccessible; do not independently verify numbers",
+      "metrics": null
+    },
+    {
+      "url": "https://www.instalker.org/oahzxl",
+      "status": "Mirror contains LoopRes announcement and unlabeled counters; no original tweetURL/date/metric-label verification",
+      "metrics": null
+    },
+    {
+      "url": "https://teapawt.org/METR_Evals/with_replies",
+      "status": "Mirror discussions of fit sensitivity; no directly verified original post counters; official Nov30 update used instead",
+      "metrics": null
+    },
+    {
+      "url": "https://teapawt.org/BethMayBarnes/status/2126047518572310984",
+      "status": "Indexed mirror suggests communication correction; no original X verification, not used to establish official correction",
+      "metrics": null
+    }
+  ],
+  "not_selected": [
+    {
+      "event": "QLabs quadrillion-parameter discussion",
+      "reason": "ExistingRD-13; resurfaced indexedscore193 does not replace historical192."
+    },
+    {
+      "event": "METR November5 assessment",
+      "reason": "ExistingRD-14; resurfaced indexed137 does not replace historical132. Distinct from newNovember24pretraining-loss article."
+    },
+    {
+      "event": "Broad date-filter Reddit searches",
+      "reason": "Predominantly irrelevant RedditDeveloper/game/app pages; not eligible scientific signals."
+    },
+    {
+      "event": "Low-view self-rewrite YouTube summaries",
+      "urls": [
+        "https://www.youtube.com/watch?v=gip_Q6BaRdw",
+        "https://www.youtube.com/watch?v=Z6M0WKO6Rog"
+      ],
+      "reason": "Indexed24 and4views; sameevent, belowthreshold."
+    }
+  ],
+  "limitations": [
+    "Search coverage is purposeful and incomplete, not a platform leaderboard or exhaustive review.",
+    "X original pages inaccessible; YouTube watch/shorts direct reads failed. Search-index and author-press material kept distinct.",
+    "Search engine date/site filters returned irrelevant and older pages; eligibility uses explicit item dates, not filter membership.",
+    "No historical counter observation overwritten; unknown snapshot time remains null.",
+    "No full video transcript, complete Reddit comment tree, primary code execution or independent reproduction performed.",
+    "LoopRes/self-rewriting primary papers only abstract+metadata here; evidence depth is not upgraded by viral reach.",
+    "No conclusion of no new X/YouTube research follows from inaccessible originals."
+  ],
+  "maintenance_decision": "Promote the verified METR revision into bilingual measurement/radar caveats. Retain eligible social observations; prioritize original self-editing paper and independent budget-control audit next. Parent decides canonical inclusion and publication."
+}

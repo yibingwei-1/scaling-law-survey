@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-02",
+  "edition": "v0.3.10",
+  "search_window": {
+    "from": "2026-11-02",
+    "through": "2026-12-02"
+  },
+  "status": "completed_with_access_limits",
+  "new_primary_sources": [
+    "bu2026universalscaling",
+    "zavidnyi2026budgetinternalization",
+    "shen2026endogenousforgetting",
+    "liew2026fusion",
+    "cotra2026pretraining"
+  ],
+  "new_body_sources": [
+    "bu2026universalscaling",
+    "zavidnyi2026budgetinternalization",
+    "shen2026endogenousforgetting",
+    "liew2026fusion"
+  ],
+  "catalog_only_sources": [
+    "cotra2026pretraining"
+  ],
+  "revised_sources": [
+    "wang2026curationgap",
+    "yu2026effectivelrschedule",
+    "liu2026worldactionaudit"
+  ],
+  "new_community_records": [
+    "RD-15",
+    "RD-16",
+    "YT-07"
+  ],
+  "new_high_attention_records": 3,
+  "unique_new_community_research_events": 2,
+  "chapters_changed": [
+    "introduction.md",
+    "01-predictability-budget.md",
+    "02-data.md",
+    "04-posttraining.md",
+    "05-inference.md",
+    "07-multimodal.md",
+    "04-community-radar.md"
+  ],
+  "research_logs": [
+    "sources/weekly-2026-12-02-community.json",
+    "sources/weekly-2026-12-02-editor.json",
+    "sources/weekly-2026-12-02-foundations.json",
+    "sources/weekly-2026-12-02-frontier.json",
+    "sources/weekly-2026-12-02-wam-review.json",
+    "sources/weekly-2026-12-02-review.json"
+  ],
+  "review": [
+    "Changed paragraphs across seven chapter pairs reviewed for argument, metrics, assumptions, formulas and link multiplicity. Independent primary-source cross-review checked Universal, curation v2, AIR v2, Budget Internalization, Endogenous Forgetting and Fusion; WAM v3 audit preserved numerical conclusions. Root clarified componentwise signed subtraction before absolute summation in Delta, nonvanishing slow drift in AIR, and the saturating rather than vanishing fusion offset. METR remains index/radar; social counters remain dated snapshots and queued studies are not body synthesis. Unchanged chapter fingerprints and original social observations retained. No scientific experiments independently rerun. Final copyedit preserves meanings: shorten the Chinese T4 connection clause to keep punctuation with text; restore English radar spaces around numbers and dates. Additional same-meaning copyedits adjust Chinese multimodal phrasing/citation punctuation for line breaks and English Table 3 spacing. Final T7 wording explicitly states that the caption advantage shrinks as model size increases; shorter equivalent clauses remove remaining line-leading commas.",
+    "All105 English and75 Chinese pages inspected through16contact sheets. Enlarged EN8–10,16–17,41–42,49–50,67–68,82–83 and ZH7–8,12–13,30–31,35–36,47–48,58–59; root additionally checked EN1/8 andZH2/12/30/47/48. Final copyedits changed only EN41/49/82/83 andZH30/47/48 in full-document raster comparison; all seven final pages rechecked. No remaining observed clipping, overlap, missing glyph blocks, broken tables or flagged punctuation defects. Contact sheets provide layout coverage, not full-size proofreading of every character. No experiments rerun."
+  ],
+  "validation": {
+    "status": "pass",
+    "checked_on": "2026-12-05",
+    "quality_record": "data/quality-check.json",
+    "pdf_pages": {
+      "en": 105,
+      "zh-CN": 75
+    },
+    "checks": [
+      "Bilingual schema/link/formula/fingerprint validation",
+      "BothPDF--check:26displayformulas,zero fallback,412uniqueexternal targets",
+      "All-page contact sheets and enlarged changed-page review",
+      "Historical24communityentries unchanged; only three declared old primary records revised"
+    ]
+  },
+  "access_limits": [
+    "Representative search throughDecember2; review and build continued later.",
+    "X originals inaccessible and YouTube direct playback unavailable; indexed counters are not live measurements.",
+    "No independent experimental reruns; newest self-editing and LoopRes materials remain queued."
+  ],
+  "counts": {
+    "catalog": 207,
+    "technical_sources_cited": 191,
+    "community": 27,
+    "technical_han_characters": 50118
+  },
+  "publication_target": "https://github.com/yibingwei-1/scaling-law-survey",
+  "review_date": "2026-12-05",
+  "date_note": "Scheduled search cutoff remains December2. Individual reading observations retain actual dates; later review/build dates do not extend search coverage.",
+  "completed_on": "2026-12-05"
+}

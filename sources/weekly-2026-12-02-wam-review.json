@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "run_id": "scaling-law-2026-12-02",
+  "discovery_cutoff": "2026-12-02",
+  "review_completed_at": "2026-12-04T19:26:02Z",
+  "review_completed_date": "2026-12-04",
+  "review_date_note": "Root requested December3 but actual clock tool returned December4 19:26:02UTC; do not backdate completion. No post-cutoff paper revision included.",
+  "source_id": "liu2026worldactionaudit",
+  "scope": "Independent read-only audit of current English WAM paragraphs and canonical source metadata against supplied versioned primary-text artifacts; no experiments or PDF render inspection.",
+  "files_read": [
+    "docs/en/07-multimodal.md",
+    "sources/editorial.json",
+    "tmp/research-2026-12-02/wamv2.txt",
+    "tmp/research-2026-12-02/wamv3.txt"
+  ],
+  "primary_url": "https://arxiv.org/abs/2610.41970v3",
+  "full_text_url": "https://arxiv.org/html/2610.41970v3",
+  "metadata": {
+    "title": "When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity",
+    "authors": [
+      "Jun Liu",
+      "Dajie Sun",
+      "Zhenglun Kong",
+      "Zhenjiang Fan",
+      "Peiyan Dong",
+      "Fan Yang",
+      "Wenbin Zhang",
+      "Geng Yuan",
+      "Xue Lin",
+      "Yanzhi Wang",
+      "Dong Huang"
+    ],
+    "first_published_utc": "2026-10-30T16:21:07Z",
+    "v2_utc": "2026-11-03T13:38:31Z",
+    "latest_version": "v3",
+    "latest_version_utc": "2026-11-30T04:49:03Z",
+    "verification": "Official versioned abstract/history opened; local v3 header and author byline agree. Current canonical byline spelling already correct."
+  },
+  "artifact_fingerprints": {
+    "wamv2_txt_sha256": "19a6fb5c4793f065c8aed23895665207ec456a5b4e841164ad39a1f23fdd0114",
+    "wamv3_txt_sha256": "8bdccc5ba13b9d738bd73783459bc520999075abb6be14cfe5290d89cdf38d71"
+  },
+  "version_diff": {
+    "method": "Unified line diff plus SequenceMatcher on supplied extracted texts; selected claim-bearing sections read.",
+    "finding": "51 diff blocks: version header; renumbered citations; added future-work paragraph in§8 with expanded references. No changed text found in current claim-bearing experimental sections or supplements.",
+    "limit": "Extracted-text comparison, not PDF layout/image/LaTeX-source diff; do not claim all visual content identical."
+  },
+  "claims": [
+    {
+      "claim": "Eight candidates,two continuation seeds,single switch,fixed continuation;value selector−1.66pp.",
+      "status": "retained",
+      "evidence": "v3§4.1–4.2. First16steps of32-stepchunk then base replans every16steps;10denoisingsteps,one sample,no valuehead. Value-selector95%CI state[−2.97,−0.31],episode[−2.49,−0.71]."
+    },
+    {
+      "claim": "Hindsight oracle+1.40pp,episode intervalspanszero; not deployable or definitivegeneralceiling.",
+      "status": "retained",
+      "evidence": "v3§4.2 state95%CI[+0.31,+2.60],episode[−0.25,+3.40];replicate-consistencygate missed. §4.3 limits headroom to observedcandidates and single-switchcontinuation."
+    },
+    {
+      "claim": "47.9%per-forwardFLOPs reduction;1.152×testeddeployedcompletequeryspeedup.",
+      "status": "retained",
+      "evidence": "v3Table1 and§5.1;A6000,bf16,eager,N30timedqueries. 1.253×appliesonlytodecode-excludedpath. Droppedfuture/valueframeszeroed;latencyonly,noclaimofpreservedactionquality.",
+      "caution": "Abstract rounds savings to47% and speedup1.15×; use exacttablevalues. Supplement§12 loosely calls15.2%wall-clocksavings although1.152×speedup is about13.2%latencyreduction; current survey uses ratio and does not repeat that ambiguity."
+    },
+    {
+      "claim": "Fulljointallocationfactorialnotlaunched afterfailedpowergate.",
+      "status": "retained",
+      "evidence": "v3§5.2–5.3;estimatedneededstates are extrapolated,notverifiedpower. Inconclusivedoesnotmeanineffective."
+    },
+    {
+      "claim": "Renderingcorruption concentrated innonstandardplanning path;smalldirectpolicyeffect;maintainerconfirmationnot sought.",
+      "status": "retained",
+      "evidence": "v3§6.1footnote and§6.2–6.3. Fouraffectedtasks50episodeseach:8/200corrupted;102→105successes. Full24taskprotocol8/1200corruption and~+0.25ppsuccesschange extrapolation. Planningup65%isnonstandardconfigurationillustration;directbestof8had0/40corruption. No general claim all additional sampling causescorruption.",
+      "caution": "Retain 'small direct-policy impact' instead of abstract's broad 'unaffected'; rootcauseis authorattribution withoutmaintainerconfirmation."
+    }
+  ],
+  "decision": {
+    "material_technical_correction_required": false,
+    "bilingual_replacement_required": false,
+    "replacement_zh": null,
+    "replacement_en": null,
+    "metadata_updates_recommended": {
+      "last_revised_date": "2026-11-30",
+      "last_revised_utc": "2026-11-30T04:49:03Z",
+      "version": "v3",
+      "version_read": "v3",
+      "latest_version_verified": "v3",
+      "full_text_url": "https://arxiv.org/html/2610.41970v3",
+      "verification_date": "2026-12-04"
+    },
+    "citation_update": "Update corresponding English/Chinese WAM links v2→v3 if parent elects current-version citation; no prose rewrite justified.",
+    "conclusion": "The existing two paragraphs remain accurate and appropriately narrower than some primary-paper headlines. Preserve the three prerequisites and configuration limits."
+  },
+  "reading_depth": "full_text_targeted",
+  "sections_read": "Official abstract/history; local v2/v3 diff;v3authorlist/abstract,§4.1–4.3,Table1/§5.1–5.3,§6.1–6.3,Supplement§12–13;timingcaption. No full bibliography audit,figurepixels,codeartifactaudit or reproduction.",
+  "independent_replication": false
+}

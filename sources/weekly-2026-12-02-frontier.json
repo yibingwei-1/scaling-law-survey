@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-02",
+  "window": {
+    "start": "2026-11-02",
+    "end": "2026-12-02",
+    "priority_after": "2026-11-16"
+  },
+  "baseline_edition": "v0.3.9",
+  "scope": "T4 post-training/RL and T5 inference/agents; adjacent T3/T6/T7 leads queued",
+  "method": "Primary-source discovery; current arXiv metadata/history; two targeted HTML full-text audits. No independent training, inference, code execution or full proof verification.",
+  "local_context_read": [
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-11-16-frontier.json",
+    "docs/04-posttraining.md",
+    "docs/05-inference.md",
+    "docs/en/04-posttraining.md headings",
+    "docs/en/05-inference.md headings"
+  ],
+  "query_batches": [
+    {
+      "date": "2026-12-02",
+      "queries": [
+        "site:arxiv.org \"test-time scaling\" after:2026-11-16 before:2026-12-03",
+        "site:arxiv.org \"reinforcement learning\" \"scaling\" after:2026-11-16 before:2026-12-03",
+        "site:arxiv.org \"agents\" \"compute\" \"scaling\" after:2026-11-16 before:2026-12-03"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "queries": [
+        "\"test-time\" \"scaling\" after:2026-11-16 before:2026-12-03 -site:reddit.com -site:youtube.com -site:x.com",
+        "\"agent\" \"scaling\" \"November\" \"2026\" site:research.google",
+        "\"reinforcement learning\" \"scaling\" after:2026-11-16 before:2026-12-03 site:thinkingmachines.ai"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "queries": [
+        "\"Endogenous Forgetting\" \"Shen\"",
+        "\"Budget Internalization\" \"JetBrains\"",
+        "site:arxiv.org \"agent\" \"scaling\" after:2026-11-17 before:2026-12-03 -swarm -controller -forecasting"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "queries": [
+        "site:arxiv.org \"post-training\" \"scaling\" after:2026-11-02 before:2026-12-03",
+        "site:anthropic.com/research \"scaling\" after:2026-11-02 before:2026-12-03",
+        "site:research.google/blog \"reasoning\" after:2026-11-02 before:2026-12-03"
+      ]
+    }
+  ],
+  "existing_source_checks": [
+    {
+      "url": "https://arxiv.org/abs/2611.17287",
+      "title": "Negative-Only Policy Optimization for One-Sided Verifiable Rewards",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-12T18:52:33Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-02",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Current arXiv title/version history checked; no newer version visible. This is not a repeated full-text audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.09798",
+      "title": "Test-Time Compute Scales Better with Parallel Agent Teams",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-06T17:53:07Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-02",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Current arXiv title/version history checked; no newer version visible. This is not a repeated full-text audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.40726",
+      "title": "Li²SAO: Lifting Light Single-Rollout Asynchronous RL Optimization via Group-Relative Actor-Critic Bootstrapping",
+      "latest_version_verified": "v2",
+      "first_published_utc": "2026-10-29T09:02:00Z",
+      "last_revised_utc": "2026-11-02T03:52:43Z",
+      "checked_on": "2026-12-02",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Current arXiv title/version history checked; no newer version visible. This is not a repeated full-text audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.37648",
+      "title": "Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-10-27T17:56:46Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-02",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Current arXiv title/version history checked; no newer version visible. This is not a repeated full-text audit."
+    }
+  ],
+  "recommended_body_additions": [
+    {
+      "source_record": {
+        "id": "zavidnyi2026budgetinternalization",
+        "title": "Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy",
+        "authors": [
+          "Ilia Zavidnyi",
+          "Alexander Kovrigin",
+          "Arina Puchkova",
+          "Kirill Gelvan",
+          "Sergey Titov"
+        ],
+        "year": 2026,
+        "date": "2026-11-19",
+        "first_published": "2026-11-19",
+        "first_published_date": "2026-11-19",
+        "first_published_utc": "2026-11-19T14:20:41Z",
+        "last_revised_date": null,
+        "last_revised_utc": null,
+        "type": "paper",
+        "branch": [
+          "T4",
+          "T5"
+        ],
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "verification_date": "2026-12-02",
+        "reading_depth": "full_text_targeted",
+        "independent_replication": false,
+        "url": "https://arxiv.org/abs/2611.26172",
+        "full_text_url": "https://arxiv.org/html/2611.26172v1",
+        "synthesis_status": "proposed",
+        "problem": "固定 rollout 上限常被当作训练成本控制；但用截断、无最终答案样本产生学习信号，可能同时改变模型在更大推理预算下的行为。",
+        "insight": "低预算准确率与超预算可扩展性是不同目标；自然结束的短轨迹与人为截断的短轨迹也不是同一种监督。",
+        "method": "GRPO on DeepScaleR: Qwen3.5-4B at 4k/8k generated-token caps, Gemma4-E2B and NVIDIA-Nemotron-3-Nano-4B at 1k/2k. Six conditions × seeds 42/43/44 = 18 runs, up to 300 updates, with both validation-selected and final step-300 checkpoints. Reasoning Gym transfer and objective/SFT ablations use one seed. Training uses 32 prompts × eight generations; unfinished no-answer rollouts receive zero reward. Main AIME curves replay a single 65,536-token collection per checkpoint at shorter caps; avg@3 over 60 AIME 2024/2025 questions assigns zero accuracy to unfinished responses.",
+        "result": "All 18 DeepScaleR runs show the low-budget gain/high-budget deficit crossover for both checkpoint choices. Qwen 4k-trained selected-checkpoint seed means: +34.8 percentage points at 4k and −30.2 at 64k relative to the same starting model at those budgets. At 64k its output averages 4.97k tokens versus 27.32k for the starting model. In single-seed Qwen 8k ablations, stronger KL preserves more high-budget accuracy at a low-budget trade-off; changing length normalization alone does not restore scaling. SFT on naturally finished short traces versus forcibly shortened long traces separates concise demonstrations from censoring.",
+        "limitation": "Three model families, mostly mathematics; no universal law or explicit learned internal cap established. Starting models already reason and are not raw pretrained bases. Main curves are avg@3 accuracy under a generated-token cap, not pass@3, FLOPs or equal consumed compute; input tokens excluded. The same long response collection is replayed across caps, so caps are not independent runs. Eighteen training runs cover only main DeepScaleR/AIME; other interventions use one training seed, and avg@16 problem-level confidence intervals do not measure training-seed uncertainty. Dataset difficulty comparisons also change dataset composition. No end-to-end training GPU-hour/FLOPs comparison was established in the targeted audit. No independent replication executed.",
+        "sections_read": "arXiv title/authors/history; HTML §§2–3 and 5, Tables1–6, Appendix A training/evaluation, Appendix I selected/final seed protocol and Tables15–16; selected budget-forcing discussion and truncation table. Not every example trace or figure pixel audited.",
+        "changes_existing_conclusion": "Qualifies the T4→T5 interface: a rollout cap can shape the learned response distribution and trade in-budget accuracy for longer-budget elasticity. This is a distinct limitation beyond GRPO response-length normalization; it does not show RL always reduces capability.",
+        "reproducibility": {
+          "author_checkpoints_url": "https://huggingface.co/collections/JetBrains-Research/budget-internalization",
+          "author_checkpoints_page_accessed": "2026-12-02",
+          "author_checkpoints_claim": "Collection accessible and lists released main and ablation checkpoints; weights and scripts not executed.",
+          "independent_replication_found": false,
+          "independent_replication_scope": "No independent reproduction located in exact-title search; this is not an exhaustive replication search."
+        }
+      },
+      "placement": "T5 §5 after TOPS/length control, before §6; suggested subheading When training caps change the inference frontier / 当训练上限改变推理前沿; T4 cross-reference optional",
+      "proposal_en": "A training cap can also change what “more inference compute” buys after post-training. Dr. GRPO and DAPO expose length weighting and truncation noise, but correcting a loss term does not ensure that the resulting policy retains its starting model’s longer-budget behavior. Zavidnyi et al. call the observed loss of that flexibility budget internalization: accuracy improves near the rollout cap while response length and accuracy subsequently saturate. This describes behavior, not evidence that a model explicitly represents a numerical cap.\n\nThe main experiment trains Qwen3.5-4B at 4k/8k generated-token caps and Gemma4-E2B and Nemotron-3-Nano-4B at 1k/2k on DeepScaleR. Across three training seeds per condition, all eighteen runs show the low-budget/high-budget crossover on AIME for both validation-selected and final step-300 checkpoints. For the 4k Qwen condition, the selected-checkpoint mean improves by 34.8 percentage points at 4k but trails the same starting model by 30.2 points at 64k. These are avg@3 accuracies over sixty AIME questions, obtained by replaying one long response collection at shorter caps and scoring unfinished responses as incorrect. They are not pass@3 or comparisons at equal consumed FLOPs. [§2.1 and Appendix I](https://arxiv.org/html/2611.26172v1)\n\nThe single-seed Qwen ablations narrow the mechanism. Replacing response-length normalization with Dr. GRPO does not restore longer-budget gains. Stronger KL anchoring preserves more of them while sacrificing accuracy near the training cap. Forcing an answer from truncated training rollouts largely removes the high-budget deficit, but also most of the in-budget improvement. SFT on naturally completed short traces preserves longer-budget gains; SFT on forcibly shortened long traces reproduces the contraction. These controls implicate which trajectories supply successful training signals, rather than short text alone or one GRPO-specific term. [§3 and Table3](https://arxiv.org/html/2611.26172v1)\n\nThis adds a training–inference trade-off to budget allocation: a cheap training cap need not leave the later inference frontier intact. The study reports generated-token allowances, excluding input tokens, and does not establish an end-to-end compute-optimal training rule. Its three-seed evidence covers the main mathematics experiment; transfer and ablation results have one training seed, and the reported ablation intervals reflect variation across questions. Smaller deficits on science and coding also warn against universalizing the mathematics result. Whether mixed-budget training can retain both low-budget gains and longer-budget flexibility remains open. [§2.3, §5 and Appendix A](https://arxiv.org/html/2611.26172v1)",
+      "proposal_zh": "训练上限还可能改变后训练之后“更多推理计算”能带来什么。Dr. GRPO 与 DAPO 揭示了长度权重和截断噪声，但修正某个损失项，并不保证训练后的策略保留起始模型在更长预算下的行为。Zavidnyi 等把这种灵活性的损失称为预算内化：准确率在 rollout 上限附近提高，随后回答长度与准确率趋于饱和。这是行为描述，并不证明模型在内部显式表示了一个数值上限。\n\n主实验在 DeepScaleR 上以 4k／8k 生成 token 上限训练 Qwen3.5-4B，以 1k／2k 上限训练 Gemma4-E2B 与 Nemotron-3-Nano-4B。每个条件采用三个训练种子，十八次运行在验证集选出的检查点和固定第 300 步检查点上，都出现 AIME 低预算获益、高预算落后的交叉。Qwen 的 4k 条件中，选出检查点的种子均值在 4k 提高 34.8 个百分点，却在 64k 落后同一起始模型 30.2 个百分点。这些数值是六十道 AIME 题的 avg@3 准确率：将每个检查点一次长回答采集结果按更短上限回放，未完成的回答记为错误。它们既不是 pass@3，也不是实际消耗 FLOPs 相同的比较。[§2.1、附录 I](https://arxiv.org/html/2611.26172v1)\n\n单种子的 Qwen 消融进一步缩小了机制范围。改用 Dr. GRPO 的长度归一化，并未恢复长预算收益；更强的 KL 锚定能保留更多收益，但牺牲训练上限附近的准确率。对截断训练轨迹强制生成答案，大体消除了高预算差距，也消除了大部分低预算增益。用自然结束的短轨迹做 SFT 保留了长预算收益，用人为截短的长轨迹做 SFT 则重现了收缩。这些控制指向“哪些轨迹提供成功训练信号”，而不是短文本本身或 GRPO 独有的某个损失项。[§3、表 3](https://arxiv.org/html/2611.26172v1)\n\n因此，预算分配还要考虑训练与推理之间的权衡：便宜的训练上限未必保留后续的推理前沿。研究报告的是不含输入 token 的生成额度，未建立端到端计算最优的训练规则。三种子证据只覆盖主数学实验；迁移与消融只有一个训练种子，消融区间反映的是题目间差异。科学与代码任务中的差距更小，也提醒我们不能把数学结果普遍化。混合预算训练能否同时保留低预算增益与长预算灵活性，仍是开放问题。[§2.3、§5、附录 A](https://arxiv.org/html/2611.26172v1)",
+      "evidence_locator": [
+        "§2.1, Table1: main family/cap crossover and output length.",
+        "§3, Table3: one-seed Qwen GRPO/Dr.GRPO/KL/masking/forced-answer/SFT controls; avg@16 problem-level intervals.",
+        "Appendix A:32 prompts×8 generations, at most300 steps, generated tokens exclude inputs, unfinished outputs scorezero.",
+        "Appendix I, Tables15–16:18 main runs, two checkpoint policies, avg@3 over60 problems and65,536-token collection replay."
+      ],
+      "translation_review": "Draft paragraph pairs checked against each other for numbers, metrics, condition scope and limitations; root editor must review final insertion before updating canonical translation fingerprints."
+    },
+    {
+      "source_record": {
+        "id": "shen2026endogenousforgetting",
+        "title": "Endogenous Forgetting in RL Post-Training",
+        "authors": [
+          "Jingyan Shen",
+          "Stephanie Milani",
+          "Akshay Krishnamurthy",
+          "Jordan T. Ash"
+        ],
+        "year": 2026,
+        "date": "2026-11-26",
+        "first_published": "2026-11-26",
+        "first_published_date": "2026-11-26",
+        "first_published_utc": "2026-11-26T04:31:05Z",
+        "last_revised_date": null,
+        "last_revised_utc": null,
+        "type": "paper",
+        "branch": [
+          "T4"
+        ],
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "verification_date": "2026-12-02",
+        "reading_depth": "full_text_targeted",
+        "independent_replication": false,
+        "url": "https://arxiv.org/abs/2611.35529",
+        "full_text_url": "https://arxiv.org/html/2611.35529v1",
+        "synthesis_status": "proposed",
+        "problem": "固定 prompt 分布并不保证 RL 的有效学习分布稳定：全对／全错组无相对信号，随着策略变化，能提供更新的题目与回答一起变化。",
+        "insight": "把训练中达到的收益与此后未恢复的损失分开；保存成功轨迹能够保留新学会但随后不再容易采到的行为。",
+        "method": "GRPO without group reward-standard-deviation normalization or KL. Controlled one-epoch SFT presents exactly the same positive-advantage RL trajectories in temporal versus shuffled order across six model-domain settings. RL intervention adds token-normalized supervised log-likelihood of replayed successful trajectories at lambda0.1, prioritizing low stored pass rate with epoch-length cooldown. This is supervised replay, not importance-weighted off-policy policy gradient.",
+        "result": "Table3 covers eight model-domain settings through 8B. Replay reduces unrecovered loss in seven and raises pass@64 in all eight; Llama3.2-3B-Instruct coding pass@1 falls60.5→59.6. Qwen3-8B-Base held-out Polaris math pass@1 is34.4→41.3 and pass@64 is68.8→75.5. Six-setting ordered/shuffled SFT supports temporal ordering as one cause, not a universal proof about all RL optimization.",
+        "limitation": "Matched gradient steps, not matched total compute: for 8B math each step adds a512-trajectory supervised replay batch to existing on-policy training. No complete FLOPs/GPU-hour/latency comparison or training-seed uncertainty established in inspected text. Coverage means finite pass@k, not proof of zero-to-nonzero support. Limited to1.7B–8B models, four verifiable task families; stored pass rates can be stale. Main table narrative says comparable or higher pass@1, but one setting actually falls0.9pp, so do not claim universal improvement.",
+        "sections_read": "arXiv metadata/history; HTML §§2–4.5, Tables1–4 and6, Appendix A, D, selected E/F including cross-fitted historical-maximum estimator. No code/training rerun, no complete proof audit.",
+        "changes_existing_conclusion": "Adds a temporal-retention condition to the existing support/probability debate: a higher final average can conceal loss of newly acquired behaviors. Successful-trajectory replay is one tested mitigation, not a new compute-optimal law.",
+        "reproducibility": {
+          "independent_replication_found": false,
+          "code_status": "No author implementation URL established in bounded metadata and HTML-link search; do not infer that no implementation exists."
+        }
+      },
+      "placement": "T4 §10 after the base-versus-RL pass@k discussion; two paragraphs before the chapter connection list.",
+      "proposal_en": "A base-versus-final comparison can also miss behavior acquired and then lost during RL. Shen et al. hold the successful training traces fixed and compare one epoch of SFT in their original RL-generated order with shuffled order. The temporal order produces greater unrecovered loss across six model–domain settings, even though the prompt pool is fixed: as the policy changes, different prompts and responses supply useful gradients. Their subsequent RL intervention preserves successful historical trajectories through an additional supervised likelihood objective, with priority for prompts whose last observed success rate is low and a cooldown to limit repeated replay. This targets retention of acquired behaviors, rather than merely anchoring the final policy to its initialization. [§2–4](https://arxiv.org/html/2611.35529v1)\n\nFor Qwen3-8B-Base on held-out Polaris mathematics, replay raises pass@1 from 34.4% to 41.3% and pass@64 from 68.8% to 75.5%. Across eight model–domain settings, pass@64 improves in all eight and unrecovered loss falls in seven; Llama coding pass@1 nonetheless falls by 0.9 percentage points. These comparisons match update counts, while the 8B math condition adds 512 replayed trajectories per update. They therefore do not establish equal total compute or a cheaper end-to-end training frontier. Historical-maximum estimates also require care: the paper uses split-sample cross-fitting to reduce selection bias, rather than treating noisy checkpoint maxima as exact capabilities. Results cover models through 8B and finite-sample coverage, with no independent reproduction established. The implication is to measure retained gains over training, not to assume that replay universally improves every metric. [Table3, Appendix A, D and F](https://arxiv.org/html/2611.35529v1)",
+      "proposal_zh": "只比较起始模型与最终模型，还会漏掉 RL 中途学会、后来又丢失的行为。Shen 等固定成功训练轨迹，比较按 RL 原始生成顺序与打乱顺序进行一轮 SFT。六组模型—任务条件中，时间顺序都会产生更大的未恢复损失；即使题目池固定，策略变化也会改变哪些题目和回答提供有效梯度。随后，他们在 RL 中增加成功历史轨迹的监督似然目标，优先重放最近观测成功率较低的题目，并用冷却机制减少重复重放。这针对的是训练中新获得行为的保留，而不只是让最终策略接近初始化。[§2–4](https://arxiv.org/html/2611.35529v1)\n\n在留出的 Polaris 数学题上，Qwen3-8B-Base 的 pass@1 从 34.4% 提高到 41.3%，pass@64 从 68.8% 提高到 75.5%。八组模型—任务条件的 pass@64 全部提高，七组的未恢复损失降低；但 Llama 代码条件的 pass@1 仍下降 0.9 个百分点。比较对齐更新次数，8B 数学条件却每次额外重放 512 条轨迹，因此未证明总计算量相同或端到端训练前沿更便宜。历史最大值的估计也需谨慎：论文用拆分样本的交叉拟合减轻选择偏差，并未把含噪检查点最大值当作精确能力。证据覆盖至 8B 模型及有限采样覆盖率，尚未确立独立复现。它要求衡量训练中保留下来的增益，不能据此假定重放会普遍改善每项指标。[表 3、附录 A、D、F](https://arxiv.org/html/2611.35529v1)",
+      "evidence_locator": [
+        "§3.1: identical positive-advantage trajectories, one epoch ordered/shuffled SFT; same hyperparameters.",
+        "§4.1: supervised token-normalized replay likelihood, lambda0.1, priority and cooldown.",
+        "Table3/6: Qwen3-8B math values and Llama coding counterexample; eight settings.",
+        "Appendix D Table4: math8B group16, batch64, replay512; no measured matched-FLOPs comparison.",
+        "Appendix F: historical-max winner bias and twofold cross-fit estimator."
+      ],
+      "translation_review": "Two draft paragraph pairs checked for metrics, costs, scope and counterexample; root must review final inserted text."
+    }
+  ],
+  "recommended_index_only": [],
+  "candidates_not_promoted": [
+    {
+      "id": "tahmasebi2026symmetrization",
+      "title": "Test-Time Symmetrization: Scaling Laws for Model-Agnostic Learning under Structure",
+      "authors": [
+        "Behrooz Tahmasebi",
+        "Melanie Weber"
+      ],
+      "year": 2026,
+      "date": "2026-11-18",
+      "first_published": "2026-11-18",
+      "first_published_date": "2026-11-18",
+      "first_published_utc": "2026-11-18T08:20:34Z",
+      "last_revised_date": null,
+      "last_revised_utc": null,
+      "type": "paper",
+      "branch": [
+        "T5",
+        "T6"
+      ],
+      "version": "v1",
+      "version_read": "v1",
+      "latest_version_verified": "v1",
+      "verification_date": "2026-12-02",
+      "reading_depth": "abstract_metadata",
+      "independent_replication": false,
+      "url": "https://arxiv.org/abs/2611.24032",
+      "synthesis_status": "candidate",
+      "problem": "Repeated decoding from one input representation can preserve representation-sensitive errors.",
+      "insight": "Abstract proposes sampling equivalent input rewritings and aggregating, with a logarithmic-in-group-size theoretical claim.",
+      "limitation": "Theorem assumptions, output aggregation, rewriting validity, exact cost and confidence remain unaudited; do not promote a generic O(log|G|) accuracy law.",
+      "sections_read": "arXiv metadata, abstract and version history only; no methods/results/proof audit.",
+      "changes_existing_conclusion": false,
+      "body_change": false
+    },
+    {
+      "id": "li2026anytimepacbayes",
+      "title": "Anytime-Valid PAC-Bayes Certificates for Adaptive Test-Time Scaling",
+      "authors": [
+        "Xiaoyu Li",
+        "Jiangxuan Long"
+      ],
+      "year": 2026,
+      "date": "2026-11-16",
+      "first_published": "2026-11-16",
+      "first_published_date": "2026-11-16",
+      "first_published_utc": "2026-11-16T15:23:44Z",
+      "last_revised_date": "2026-11-30",
+      "last_revised_utc": "2026-11-30T16:02:07Z",
+      "type": "paper",
+      "branch": [
+        "T5",
+        "T6"
+      ],
+      "version": "v2",
+      "version_read": "v2",
+      "latest_version_verified": "v2",
+      "verification_date": "2026-12-02",
+      "reading_depth": "abstract_metadata",
+      "independent_replication": false,
+      "url": "https://arxiv.org/abs/2611.21241",
+      "synthesis_status": "candidate",
+      "problem": "Selecting budgets, prompts and verifiers on one calibration set invalidates a fixed-recipe uncertainty interval.",
+      "insight": "Abstract offers time-uniform PAC-Bayes certificates relative to an independently declared prior and a KL selection penalty.",
+      "limitation": "v2 datedNov30 verified, but v1–v2 scientific delta and theorem assumptions not audited; resplit counts are not independent training replications.",
+      "sections_read": "arXiv metadata, abstract and version history only; no methods/results/proof audit.",
+      "changes_existing_conclusion": false,
+      "body_change": false
+    },
+    {
+      "id": "gao2026hiccr",
+      "title": "Not All Tokens Should Be Treated Equally: Context Credits Reassignment",
+      "authors": [
+        "Shujian Gao",
+        "Yuan Wang",
+        "Jiamei Yan",
+        "Penghao Zhou",
+        "Qinglei Wang",
+        "Jiangtao Yan",
+        "Zuxuan Wu",
+        "Yu-Gang Jiang"
+      ],
+      "year": 2026,
+      "date": "2026-11-27",
+      "first_published": "2026-11-27",
+      "first_published_date": "2026-11-27",
+      "first_published_utc": "2026-11-27T12:42:13Z",
+      "last_revised_date": null,
+      "last_revised_utc": null,
+      "type": "paper",
+      "branch": [
+        "T4",
+        "T7"
+      ],
+      "version": "v1",
+      "version_read": "v1",
+      "latest_version_verified": "v1",
+      "verification_date": "2026-12-02",
+      "reading_depth": "abstract_metadata",
+      "independent_replication": false,
+      "url": "https://arxiv.org/abs/2611.37368",
+      "synthesis_status": "candidate",
+      "problem": "Uniform sequence advantage may reinforce language-dominant rather than visually grounded tokens.",
+      "insight": "Abstract proposes token-level and trajectory-level weights based on visual engagement.",
+      "limitation": "Less-than3% wall-clock overhead is an unaudited author claim here; hardware, matched budgets, grounding measurement and theory conditions need full-text review.",
+      "sections_read": "arXiv metadata, abstract and version history only; no methods/results/proof audit.",
+      "changes_existing_conclusion": false,
+      "body_change": false
+    },
+    {
+      "id": "farr2026boonta",
+      "title": "Abstractions for Scaling Reinforcement Learning in JAX",
+      "authors": [
+        "Noah Farr"
+      ],
+      "year": 2026,
+      "date": "2026-11-30",
+      "first_published": "2026-11-30",
+      "first_published_date": "2026-11-30",
+      "first_published_utc": "2026-11-30T12:07:59Z",
+      "last_revised_date": null,
+      "last_revised_utc": null,
+      "type": "paper",
+      "branch": [
+        "T3",
+        "T4"
+      ],
+      "version": "v1",
+      "version_read": "v1",
+      "latest_version_verified": "v1",
+      "verification_date": "2026-12-02",
+      "reading_depth": "abstract_metadata",
+      "independent_replication": false,
+      "url": "https://arxiv.org/abs/2611.41000",
+      "synthesis_status": "candidate",
+      "problem": "RL scaling techniques are often entangled with algorithms and environments.",
+      "insight": "boonta abstracts loops, networks and data sources for multi-GPU/asynchronous RL with LLM tool-call demonstrations.",
+      "limitation": "Systems library/throughput report; no audited LLM capability-versus-compute law. Author links https://github.com/noahfarr/boonta but code not run.",
+      "sections_read": "arXiv metadata, abstract and version history only; no methods/results/proof audit.",
+      "changes_existing_conclusion": false,
+      "body_change": false
+    }
+  ],
+  "other_discovery_leads": [
+    {
+      "title": "A Survey of Test Time Scaling for Reasoning",
+      "url": "https://arxiv.org/abs/2504.13828",
+      "status": "secondary survey lead only",
+      "note": "Search returned mirrored v4 claim datedNov29; canonical metadata/version not opened this turn, so no version update asserted or scientific claim imported."
+    }
+  ],
+  "access_and_reading_limits": [
+    "Search filters returned older material and irrelevant multi-agent-control papers; publication dates checked on arXiv rather than inferred from crawl dates.",
+    "NOPO, parallel teams, Li²SAO and SynthAPI metadata accessible; no new version shown. Their old full-text claims were not re-audited.",
+    "Both new targeted papers accessible as arXiv HTML. Temporary third-party HTML/text stored only under ignored tmp/research-2026-12-02/frontier, not intended for publication.",
+    "Official-blog queries were attempted; no newly verified narrative-changing institution blog identified by this bounded pass. This is not proof that none exists.",
+    "Community X/YouTube/Reddit discovery delegated to the parent/community worker; no platform popularity observations or current ranking claimed in this file.",
+    "No independent reproduction located or executed. Methods and selected result tables read; not all examples, figures, appendices or code audited."
+  ],
+  "editorial_summary": "Two bounded narrative proposals: training-time length censoring reshapes the inference frontier; temporal retention of acquired RL behaviors requires measurement and can benefit from supervised replay. Both retain cost, evaluation and scale limitations. Four abstract/metadata queue leads remain shallow."
+}

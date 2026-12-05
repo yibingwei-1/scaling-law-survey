@@ -2,32 +2,32 @@
   "schema_version": "1.0",
   "source_language": "zh-CN",
   "target_language": "en",
-  "reviewed_on": "2026-11-16",
+  "reviewed_on": "2026-12-05",
   "review_scope": "Complete chapter translations reviewed for argument, conditions, limitations, source-link multiplicity, and exact mathematics. Hashes detect later drift; they do not establish translation quality or independently revalidate the science.",
   "chapters": {
     "introduction.md": {
       "source_path": "docs/introduction.md",
       "translation_path": "docs/en/introduction.md",
-      "source_sha256": "1be7497c499d89f3dc1982e96a59df0be576f3104b1d60e694633f150589d5f9",
-      "translation_sha256": "99d42ff151a57bd7c7e77b3b7d15708e79cceee47ee0aad3d6b9ba53be36c106",
+      "source_sha256": "77d3b8e899a6a8ef947d52c65814b0c0c4f28385f24fbc23ab57a4534f0fbe9b",
+      "translation_sha256": "a4324531f52189604526f631aaf4318381e085b783d22650622f5b20bce451b9",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-16"
+      "reviewed_on": "2026-12-05"
     },
     "01-predictability-budget.md": {
       "source_path": "docs/01-predictability-budget.md",
       "translation_path": "docs/en/01-predictability-budget.md",
-      "source_sha256": "7172fef87251f97ff5633e8496beb6372367885012393c502389a183d3d8a007",
-      "translation_sha256": "a1bb1691c8b22b0d906d973f7c2cb7f0178d8143256986fc584588e984310b7e",
+      "source_sha256": "20e59018e373455b46ba434511a552853f4236e9b724b443e6cbf961b044c99b",
+      "translation_sha256": "14a16807098da8808bd5ba4d9e1c49ba648492fe23f01166c08fc10861760ad9",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-02"
+      "reviewed_on": "2026-12-05"
     },
     "02-data.md": {
       "source_path": "docs/02-data.md",
       "translation_path": "docs/en/02-data.md",
-      "source_sha256": "9c5314a1dd443a0727c4056f208512c2b7f14f71c326ca09a16932cf9674cb13",
-      "translation_sha256": "a0103c8da117a641c3b75aa830ed9af1c4da3cb1a14cb21dccb24d818f12c0a3",
+      "source_sha256": "b1db823201b89ed00df70039d972cfa690a28073c3b2e792fc8132458974f81a",
+      "translation_sha256": "41a6bc74a34151b4679ee0c83bab548d1b4cd697cf4b75325235ab41339ec585",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-16"
+      "reviewed_on": "2026-12-05"
     },
     "03-architecture-deployment.md": {
       "source_path": "docs/03-architecture-deployment.md",
@@ -40,18 +40,18 @@
     "04-posttraining.md": {
       "source_path": "docs/04-posttraining.md",
       "translation_path": "docs/en/04-posttraining.md",
-      "source_sha256": "09f132e1ba9dbcec04b0e04b7d152a6bc2d9c1805526dfc98cbbceb840000e46",
-      "translation_sha256": "c71c55c0b0cd328d09fb256800bf1bed73f9254f53e6fd648b91ed577c4c8414",
+      "source_sha256": "6036081421d7027e3736164d3da8286f4e01fd9e436dc6c8168083c97fceab56",
+      "translation_sha256": "8e0b40b99ccc0ef2e11d251e0807c0a96e1464724f410c1d2011a0abec1202fd",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-16"
+      "reviewed_on": "2026-12-05"
     },
     "05-inference.md": {
       "source_path": "docs/05-inference.md",
       "translation_path": "docs/en/05-inference.md",
-      "source_sha256": "e447b40923633545c7dfa3d618b94a732fa1bf7872bfd16565032e2a53e511b2",
-      "translation_sha256": "b18024c3f4e79c295d4a1e4c418209eac8364e5857f71c898091df1704fb7c2c",
+      "source_sha256": "8a6c2e71ccd88b0cfefe99924f766ed503df1076e4b28013d8889a8e94dfa909",
+      "translation_sha256": "e4dd72ef49eb3f1682734a74a55ca38bfdb7da9d75bfdfc397425462e1d19b5d",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-12-05"
     },
     "06-theory-evaluation.md": {
       "source_path": "docs/06-theory-evaluation.md",
@@ -64,18 +64,18 @@
     "07-multimodal.md": {
       "source_path": "docs/07-multimodal.md",
       "translation_path": "docs/en/07-multimodal.md",
-      "source_sha256": "65f3628a30c190fdc8eb452d260e8fd4556104598d07387972a6c1c4b4ba4a69",
-      "translation_sha256": "488bb9fae0e71dacb32a6f266facadd50df175d690e49335ce0cdb5b07657068",
+      "source_sha256": "a1025da3ed2cb90665739761143aee7f1765bd0fa42f771f2a5ad322bbd80e21",
+      "translation_sha256": "9aeeeca36c5787758d4b93af66c9ac9f1e02b1864db5d33100f326f0cc1e9677",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-16"
+      "reviewed_on": "2026-12-05"
     },
     "04-community-radar.md": {
       "source_path": "docs/04-community-radar.md",
       "translation_path": "docs/en/04-community-radar.md",
-      "source_sha256": "50a36ed416ee184ef5b5f0aee5bf3857c2685d16d6be9b356b1206e1418a78ae",
-      "translation_sha256": "3bb533784c856eacd4b380c59616a649dc5f1fea3dbecfdfc9b721487711c5a4",
+      "source_sha256": "4b2395be8dbff6707ef569b45a78ae3a7068c842d18313bc34a328b83462dd06",
+      "translation_sha256": "ace9f1af17be29a33e61c60f25d758c5a27597f2b98706274ea36fb366b2c96c",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-16"
+      "reviewed_on": "2026-12-05"
     },
     "conclusion.md": {
       "source_path": "docs/conclusion.md",
@@ -101,14 +101,16 @@
     }
   },
   "latest_incremental_review": {
-    "date": "2026-11-16",
+    "date": "2026-12-05",
     "chapters": [
       "introduction.md",
+      "01-predictability-budget.md",
       "02-data.md",
       "04-posttraining.md",
+      "05-inference.md",
       "07-multimodal.md",
       "04-community-radar.md"
     ],
-    "scope": "Root reviewed all five changed chapter pairs paragraph by paragraph: arguments, quantities, conditions, links and limitations. Independent cross-reviews checked T2 diagnostic, NOPO and Unbundling against primary methods/appendices. Clarified TANDEM–Uniform-only scale check, finite versus asymptotic gains, negative-update checkpoint rule, pass@1 tradeoff, and recaptioning accounting as an inference. Goodfire local/high-tail evidence remains index/radar only. Unchanged chapter hashes and historical social counters retained. No experiments independently rerun. Final Chinese copyedit shortens clauses without changing the paired English meanings, to avoid line-leading punctuation and a detached opening quote in PDF. Final feedback-design sentence shortened again with the same trust-and-independent-evaluation meaning."
+    "scope": "Changed paragraphs across seven chapter pairs reviewed for argument, metrics, assumptions, formulas and link multiplicity. Independent primary-source cross-review checked Universal, curation v2, AIR v2, Budget Internalization, Endogenous Forgetting and Fusion; WAM v3 audit preserved numerical conclusions. Root clarified componentwise signed subtraction before absolute summation in Delta, nonvanishing slow drift in AIR, and the saturating rather than vanishing fusion offset. METR remains index/radar; social counters remain dated snapshots and queued studies are not body synthesis. Unchanged chapter fingerprints and original social observations retained. No scientific experiments independently rerun. Final copyedit preserves meanings: shorten the Chinese T4 connection clause to keep punctuation with text; restore English radar spaces around numbers and dates. Additional same-meaning copyedits adjust Chinese multimodal phrasing/citation punctuation for line breaks and English Table 3 spacing. Final T7 wording explicitly states that the caption advantage shrinks as model size increases; shorter equivalent clauses remove remaining line-leading commas."
   }
 }

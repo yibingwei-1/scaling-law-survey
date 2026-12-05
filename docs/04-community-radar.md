@@ -4,7 +4,7 @@
 
 社区的作用是暴露研究者和使用者尚未解决的问题。技术结论仍需回到论文、作者代码和官方报告：高观看量说明传播广，不能证明方法正确；讨论激烈也不等于结论已被独立复现。完整字段见 [community.json](../sources/community.json)，检索轨迹及未纳入线索见 [community-search-log.md](../sources/community-search-log.md)。
 
-2026-09-21、2026-09-28、2026-10-12 与 2026-10-26 各增补一条，2026-11-09 增补两条，累计 24 条记录；旧计数仍对应各自的原检索日期，新增内容见第 6–8、10–11 节。
+9月至11月增补后共有24条；12月2日新增两个研究事件的三条平台观察，累计27条。旧计数保留原日期，增补内容见第6–8、10–13节。
 
 ## 1. 如何操作化“讨论度高”
 
@@ -151,3 +151,13 @@ Goodfire 的[配套技术报告](https://www.goodfire.com/research/neurons-as-an
 新报告把标签推进到稀疏化和留出替换实验，但推理恢复另用 91M token 的 SFT 与 9M token 的 RL；约 73% 指 486 个神经元极点、固定原路由下的强激活区间模拟，相对于十级 oracle 可恢复损伤上限，不是全模型解释率。
 
 X 发布帖返回 403；[作者访谈](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/)确认节目身份，YouTube 页面返回 Cache miss，观看数保持未知。计数是本轮取得的索引快照，实际采集时间未知；24 条既有观测不变。Unbundling 的作者讨论已找到，但原帖缺绝对日期和计数，保留待查。 [本周检索及阅读范围](../sources/weekly-2026-11-16-community.json)。
+
+## 13. 12月2日：损失曲线修订与权重编辑的预算对照
+
+新检索保留两个研究事件、三条平台观察：LoopRes 的 Reddit 帖和自改权重研究的 Reddit／YouTube 传播。索引分别显示138分、377分和169,258次观看（7,700个赞）；计数的实际测量时间未知，不能当作12月2日实时热榜。X 原帖访问受限，镜像及作者新闻汇总的数字不升级为平台直接观测；平台访问失败不代表没有新材料。 [LoopRes](https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/) · [自改权重](https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/) · [视频](https://www.youtube.com/watch?v=VyzoltTI_NA)
+
+OpenAI 11月22日披露内部代码留出集上的预训练损失；METR 11月24日据此讨论进展。其11月30日修订已把“约7倍”改为依赖拟合的约4–10倍，并加入既有研究集中部署的解释。这是随日历时间变化的损失斜率，不能直接解释为能力或AI生产率倍数。仍需其他语料、训练完成日期和资源投入，METR亦未就预测含义形成共识。 [METR, 11月30日修订](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
+
+自改权重论文与11月29日独立实验进入待深读队列：后者报告16k预算下可复现局部收益，32k下差异消失；关闭thinking的比较还同时改变采样参数。它使用自己的DeepScaleR样本，不能称为原实验精确重放，也不否定所有权重编辑。正文暂不将摘要或未审完复现提升为普遍结论。 [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [独立实验](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
+
+检索截止12月2日；版本与双语复核在此后继续。索引指标保留原始观测日期。

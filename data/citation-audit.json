@@ -1,18 +1,18 @@
 {
-  "catalog_count": 202,
-  "cited_in_technical_chapters": 187,
+  "catalog_count": 207,
+  "cited_in_technical_chapters": 191,
   "chapters": [
     {
       "file": "01-predictability-budget.md",
       "title": "T1　可预测性、预算与训练配方：同一条曲线究竟在比较什么？",
-      "han_characters": 4340,
-      "catalog_sources_cited": 18,
-      "all_external_links": 18
+      "han_characters": 4790,
+      "catalog_sources_cited": 19,
+      "all_external_links": 19
     },
     {
       "file": "02-data.md",
       "title": "T2　数据瓶颈：从 token 数量到有效信息、混合与训练顺序",
-      "han_characters": 7178,
+      "han_characters": 7343,
       "catalog_sources_cited": 23,
       "all_external_links": 24
     },
@@ -26,16 +26,16 @@
     {
       "file": "04-posttraining.md",
       "title": "T4　后训练与强化学习：从反馈目标到可扩展推理策略",
-      "han_characters": 7808,
-      "catalog_sources_cited": 36,
-      "all_external_links": 36
+      "han_characters": 8207,
+      "catalog_sources_cited": 37,
+      "all_external_links": 37
     },
     {
       "file": "05-inference.md",
       "title": "T5　推理预算与搜索：如何把更多计算变成更可靠的答案",
-      "han_characters": 8300,
-      "catalog_sources_cited": 36,
-      "all_external_links": 37
+      "han_characters": 8947,
+      "catalog_sources_cited": 37,
+      "all_external_links": 38
     },
     {
       "file": "06-theory-evaluation.md",
@@ -47,9 +47,9 @@
     {
       "file": "07-multimodal.md",
       "title": "第七章　视觉、多模态、扩散与机器人：扩大什么，才能改善目标能力？",
-      "han_characters": 8306,
-      "catalog_sources_cited": 31,
-      "all_external_links": 31
+      "han_characters": 8768,
+      "catalog_sources_cited": 32,
+      "all_external_links": 32
     }
   ],
   "external_links_without_catalog_match": {

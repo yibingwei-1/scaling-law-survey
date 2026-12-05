@@ -1,8 +1,8 @@
 # Scaling Law: A Problem-Driven Review
 
-Edition v0.3.9 · Searches and verification through 2026-11-16 · English living edition
+Edition v0.3.10 · Searches and verification through 2026-12-02 · English living edition
 
-From predicting returns to scale to jointly allocating pretraining, post-training, and inference budgets. This edition contains 202 distinct primary-source records and a separate community radar. It is a representative narrative review, not an exhaustive systematic review; the cited experiments have not been independently reproduced.
+From predicting returns to scale to jointly allocating pretraining, post-training, and inference budgets. This edition contains 207 distinct primary-source records and a separate community radar. It is a representative narrative review, not an exhaustive systematic review; the cited experiments have not been independently reproduced.
 
 ![Research problem evolution map](figures/evolution-map.png)
 
@@ -80,14 +80,14 @@ A more detailed account of paper relationships and branching rationales is avail
 
 For the classical allocation debate, start with the Kaplan–Chinchilla–reanalysis chain in [predictability and budgets](docs/en/01-predictability-budget.md), then read [data](docs/en/02-data.md) and [deployment costs](docs/en/03-architecture-deployment.md). To assess whether test-time scaling is taking over, begin with the proposers, verifiers, and allocation policies in [post-training](docs/en/04-posttraining.md) and [inference-time computation](docs/en/05-inference.md), then examine [capability evaluation](docs/en/06-theory-evaluation.md) and negative results. To follow new work, first identify the question raised in the community radar, return to the primary evidence, and decide which connection in the narrative should change.
 
-This survey prioritizes representative studies that explain turning points rather than mechanically ranking papers by citations or social-media exposure. References to “current” or “latest” are relative to the latest incremental search date, November 16, 2026. Reading scope and unresolved issues are disclosed in the chapters and metadata.
+This survey prioritizes representative studies that explain turning points rather than mechanically ranking papers by citations or social-media exposure. References to “current” or “latest” are relative to the latest incremental search date, December 2, 2026. Reading scope and unresolved issues are disclosed in the chapters and metadata.
 
 
 ---
 
 ## T1 Predictability, Budgets, and Training Recipes: What Is the Same Curve Actually Comparing?
 
-> Verification date: 2026-09-16. Scope: empirical pretraining laws, budget allocation, optimization across scales, overtraining, and capability extrapolation. Evidence comes from the original papers; this chapter does not claim exhaustive coverage through the verification date. Core methods, experiments, and limitations were checked in targeted readings of the full texts; experiments were not rerun, nor were all appendices independently recalculated. See the [foundational sources](sources/foundations.json) and [additional sources](sources/expansion-foundations.json) for sources and reading depth. Direct lines of inheritance are identified in the text; other connections are this survey's synthesis of how the research problems evolved.
+> Verification date: 2026-12-05. Scope: empirical pretraining laws, budget allocation, optimization across scales, overtraining, and capability extrapolation. Evidence comes from the original papers; this chapter does not claim exhaustive coverage through the verification date. Core methods, experiments, and limitations were checked in targeted readings of the full texts; experiments were not rerun, nor were all appendices independently recalculated. See the [foundational sources](sources/foundations.json) and [additional sources](sources/expansion-foundations.json) for sources and reading depth. Direct lines of inheritance are identified in the text; other connections are this survey's synthesis of how the research problems evolved.
 
 ### 1. The Initial Prediction Target Was the Marginal Return on Additional Resources
 
@@ -133,6 +133,12 @@ A better optimized fit need not identify a unique forecast. [Mlodozeniec and Fre
 
 The study reanalyses four published ladders, including digitized Chinchilla and Llama 3 points, alongside synthetic examples. A crucial boundary separates the demonstrations: the real five-parameter prediction bands use local search and are inner approximations, because tight certified envelopes exceeded the available budget. The certified synthetic envelopes therefore should not be generalized into complete certification of every reported real-data forecast. Guarantees are conditional on the chosen power-law family, parameter bounds, fitting objective and tolerance; they neither model run-to-run randomness nor establish statistical confidence or correct functional form. This extends the earlier replication debate: report optimization error and viable forecast variation separately, then test forecasts on new scales.
 
+#### From Endpoint Forecasts to Training Trajectories
+
+A successful endpoint forecast still leaves a practical question: should a larger run follow the expected path before it finishes? Bu et al. combine an endpoint scaling law with a common normalized trajectory, fitting separate time and loss offsets. Under a fixed tokens-per-parameter ratio and controlled recipe, intermediate checkpoints can jointly constrain the forecast. Their Qwen3-MoE experiment fits paper-reported sizes from 1.18B to 4.16B and predicts a held-out 7B validation-loss trajectory with reported relative error below 0.5%. This extends prediction from an endpoint to a path; it does not make every recipe share one curve. [Bu et al., 2026, §§2–4](https://arxiv.org/html/2611.35517v1)
+
+The evidence has three levels. The 7B experiment holds out the target model, whereas the MAI-Base-2 continuation uses its first three checkpoints and an externally supplied endpoint law. The 2,750 DataDecide trajectories are broad retrospective fits. Convex-SGD analysis motivates hyperparameter scaling, but a common curve requires additional scale-family assumptions; it is not proved for general nonconvex training. Metric-specific transformations, outliers and unreported independent-seed uncertainty further limit extrapolation. The next test is a prospective trajectory forecast with coefficients fixed before the target run and complete pilot, tuning and evaluation costs. [Ibid., §§5–7, Appendices A–G](https://arxiv.org/html/2611.35517v1)
+
 ### 3. Optimization Is Also a Scaling Variable: Tensor Programs and μP
 
 These disagreements raise a deeper question. If the best learning rate and update magnitude change with width, a curve connecting models trained with uncalibrated hyperparameters may be measuring the quality of tuning. Yet searching for hyperparameters from scratch for every large model consumes budget that could otherwise support the final training run. **What needs to transfer is not only model capability, but also the training recipe.**
@@ -147,9 +153,10 @@ This survey therefore separates the cost of a scaling experiment into finding a 
 
 #### Effective Learning Rates Add Another Experimental Control
 
-Matching nominal learning rates need not match optimization dynamics. [Yu et al. (29 October 2026)](https://arxiv.org/pdf/2610.40362v1) track each parameter block's effective rate as nominal rate divided by its norm. Replaying recorded norms or adjusting blockwise rates largely aligns weight-normalized and weight-decayed training, suggesting that some apparent normalization gains arise from the induced schedule. Their AIR schedule affinely adjusts inverse-square-root decay to a finite horizon.
+Matching nominal learning rates need not match optimization dynamics. Yu et al. track each parameter block's effective rate as nominal rate divided by its norm. Replaying recorded norms or adjusting blockwise rates largely aligns weight-normalized and weight-decayed training. Their AIR schedule affinely adjusts inverse-square-root decay to a finite horizon. Version 2 also transfers AIR's effective-rate trajectory into a weight-decay experiment, but this intervention replays recorded weight-decay norms; it does not establish the same result for an ordinary, prospectively specified weight-decay run. [Yu et al., first posted 29 October; v2, 18 November 2026](https://arxiv.org/pdf/2610.40362v2)
 
-Under Muon and fixed-norm comparisons, MoEs with 110M and 790M active parameters train on 128B and 500B tokens respectively. Matching warmup duration, terminal rate and the cumulative rate sum, while allowing peaks to differ, yields about 0.01 lower terminal loss than cosine. These are individual trajectories, with schedule shapes selected during evaluation and unequal tuning sweeps. The supporting theory optimizes alignment under fixed-target, constant-coefficient dynamics, not language-model loss generally; transferring recorded trajectories also differs from choosing a deployable schedule beforehand. This adds a control to scaling experiments: inspect realized relative updates and schedule selection, rather than attributing a curve shift to normalization or capacity alone.
+Under Muon and fixed-norm comparisons, MoEs with 110M and 790M active parameters train on 128B and 500B tokens. Matching warmup duration, terminal rate and cumulative rate sum, while allowing peaks to differ, yields about 0.01 lower terminal loss than cosine. Independent-seed uncertainty and equal tuning budgets remain unestablished. The revised theory allows time-varying drift; its inverse-square-root approximation requires approximately constant curvature, non-vanishing slowly varying drift, and a stable drift-to-running-RMS ratio around a fixed target direction, rather than optimizing language-model loss generally. Moreover, full AIR/Cycloid comparator schedules match cumulative rate, while their single-stage swaps leave that sum unconstrained. These distinctions strengthen the requirement to audit realized updates and each comparison's controls before attributing a scaling-curve shift to normalization or capacity.
+
 
 ### 4. Checking a Curve Requires More Than Final Weights
 
@@ -198,7 +205,7 @@ For a model that will provide a long-running service, the objective must also in
 
 ## T2 Data Bottlenecks: From Token Counts to Useful Information, Mixtures, and Training Order
 
-> Latest incremental verification: 2026-11-16. Scope: unique data volume, deduplication, selection, domain mixtures, data curricula, supply forecasts, and synthetic feedback. The chapter distinguishes experimental evidence in the original papers from this survey's synthesis of mechanisms; data processing and training experiments were not independently rerun. See the [foundational sources](sources/foundations.json) and [additional sources](sources/expansion-foundations.json) for reading depth. Works checked only at the abstract level, including TinyStories, Phi-3, and Scaling Laws for Transfer, remain in the source registry but are not used to support this chapter's technical conclusions.
+> Latest incremental verification: 2026-12-05. Scope: unique data volume, deduplication, selection, domain mixtures, data curricula, supply forecasts, and synthetic feedback. The chapter distinguishes experimental evidence in the original papers from this survey's synthesis of mechanisms; data processing and training experiments were not independently rerun. See the [foundational sources](sources/foundations.json) and [additional sources](sources/expansion-foundations.json) for reading depth. Works checked only at the abstract level, including TinyStories, Phi-3, and Scaling Laws for Transfer, remain in the source registry but are not used to support this chapter's technical conclusions.
 
 ### 1. Data Becomes a Bottleneck Because D Carries Too Many Meanings
 
@@ -244,11 +251,11 @@ Its evidence comes primarily from continued pretraining for domain adaptation an
 
 #### Does Curation Change the Endpoint or the Time Needed to Reach It?
 
-A finite-budget gain from selection leaves another question: does it change attainable target performance or accelerate learning? [Wang et al. (27 October 2026)](https://arxiv.org/html/2610.36983v1) separate these effects. Their population argument assumes that baseline training globally minimizes the same objective as evaluation; under that condition, reallocation cannot produce a better endpoint. A correctable train–target mismatch creates potential headroom, without guaranteeing that a selector exploits it.
+A finite-budget gain from selection leaves another question: does it change attainable target performance or accelerate learning? Wang et al. separate these effects. Their population argument assumes that baseline training globally minimizes the same objective as evaluation; under that condition, reallocation cannot produce a better endpoint. A correctable train–target mismatch creates potential headroom, without guaranteeing that a selector exploits it. [Wang et al., first posted 27 October; v2, 23 November 2026](https://arxiv.org/html/2610.36983v2)
 
-Their empirical diagnostic compares target loss with loss on examples already seen by one uncurated baseline, measured halfway through training. Five-run mixture experiments on SlimPajama at 160M parameters, with a 1.1B TANDEM-versus-Uniform scale check, find negligible gains for matched distributions and larger gains under domain shift or scarce-data repetition. These are gains at tested budgets, not measurements of infinite-budget endpoints.
+Version 2 materially changes the empirical diagnostic. Raw target-versus-seen-training losses can differ because the datasets have different intrinsic difficulty. For each matched component, the revised Delta subtracts the reference model's signed target-minus-training discrepancy from the baseline's corresponding signed discrepancy, then sums the absolute residuals. Both models are evaluated on the same documents; the reference must not have trained on the baseline's training data. The authors calibrate the result against a no-gap baseline distribution within each experiment family. Five-run 160M mixture experiments, with a 1.1B TANDEM-versus-Uniform scale check, still find small matched-distribution gains and larger shifted/scarce-data gains. Earlier mixture checkpoints support diagnosis at roughly one-tenth of the tested training budget; this timing is task-dependent.
 
-The diagnostic is not a statistical distance: similar losses can conceal different distributions, and the paper does not establish a universal decision threshold. Static theory omits training dynamics and order; the experiments stop at 1.1B. Baseline and curation costs also require accounting, and implementation release remains pending. The contribution therefore sharpens what a “better data” claim must measure, rather than establishing that near-zero measured gaps make curation useless.
+The diagnostic remains an imperfect observable, not a statistical distance or proof of distribution equality. Its reference choice and within-family three-standard-deviation rule do not establish a universal threshold. Static endpoint theory omits dynamics and order, and finite-budget gains through 1.1B do not measure infinite-budget endpoints. Baseline, reference and curation costs require accounting; code release is promised but not verified here. The revision improves the question asked of a “better data” claim while retaining these limits.
 
 ### 4. FineWeb: Why Is “Educational Quality” Not Quality for Every Task?
 
@@ -501,7 +508,7 @@ The shared conclusion this survey draws from these lines of work is that systems
 
 ## T4　Post-Training and Reinforcement Learning: From Feedback Objectives to Scalable Reasoning Policies
 
-> Latest incremental verification: 2026-11-16. Organized around problems, mechanisms, experimental conditions, and limitations; a logical connection does not automatically establish direct historical influence. Newly added literature is recorded in [expansion-frontier.json](sources/expansion-frontier.json), and earlier turning points and 2026 material in [frontier.json](sources/frontier.json). Reading depth is recorded for each source; this chapter does not claim exhaustive coverage of all papers available by this date.
+> Latest incremental verification: 2026-12-05. Organized around problems, mechanisms, experimental conditions, and limitations; a logical connection does not automatically establish direct historical influence. Newly added literature is recorded in [expansion-frontier.json](sources/expansion-frontier.json), and earlier turning points and 2026 material in [frontier.json](sources/frontier.json). Reading depth is recorded for each source; this chapter does not claim exhaustive coverage of all papers available by this date.
 
 ### 1. The Starting Point Is Misaligned Objectives, Data, and Feedback, Not Insufficient Model Size
 
@@ -680,6 +687,12 @@ Meanwhile, post-training itself is beginning to receive more systematic scaling 
 
 This debate depends on both the definition of capability and the measurement protocol; see [Evaluation and the Limits of Extrapolation](docs/en/06-theory-evaluation.md). A gap remains between failing to discover a solution through sampling and a correct solution having strictly zero probability. Finite experiments cannot eliminate that gap.
 
+#### Acquiring behavior does not guarantee retaining it
+
+A base-versus-final comparison can also miss behavior acquired and then lost during RL. Shen et al. hold the successful training traces fixed and compare one epoch of SFT in their original RL-generated order with shuffled order. The temporal order produces greater unrecovered loss across six model–domain settings, even though the prompt pool is fixed: as the policy changes, different prompts and responses supply useful gradients. Their subsequent RL intervention preserves successful historical trajectories through an additional supervised likelihood objective, with priority for prompts whose last observed success rate is low and a cooldown to limit repeated replay. This targets retention of acquired behaviors, rather than merely anchoring the final policy to its initialization. [§2–4](https://arxiv.org/html/2611.35529v1)
+
+For Qwen3-8B-Base on held-out Polaris mathematics, replay raises pass@1 from 34.4% to 41.3% and pass@64 from 68.8% to 75.5%. Across eight model–domain settings, pass@64 improves in all eight and unrecovered loss falls in seven; Llama coding pass@1 nonetheless falls by 0.9 percentage points. These comparisons match update counts, while the 8B math condition adds 512 replayed trajectories per update. They therefore do not establish equal total compute or a cheaper end-to-end training frontier. Historical-maximum estimates also require care: the paper uses split-sample cross-fitting to reduce selection bias, rather than treating noisy checkpoint maxima as exact capabilities. Results cover models through 8B and finite-sample coverage, with no independent reproduction established. The implication is to measure retained gains over training, not to assume that replay universally improves every metric. [Table 3, Appendix A, D and F](https://arxiv.org/html/2611.35529v1)
+
 ### 11. Connections to Other Chapters
 
 - **Pretraining/data → post-training**: the base model's probability of correct trajectories and its knowledge coverage determine whether self-training has positive examples and how difficult RL exploration will be; relevant works include Llemma, DeepSeekMath, and SimpleRL-Zoo.
@@ -698,7 +711,7 @@ The next chapter turns to [Inference Budgets and Search](docs/en/05-inference.md
 
 ## T5　Inference Budgets and Search: Turning More Compute into More Reliable Answers
 
-> Latest incremental verification: 2026-11-09. Covers representative works that help explain mechanisms; much of the 2026 material remains in preprint form. Experiments have not been independently reproduced. Sources, versions, and reading scope are recorded in [frontier.json](sources/frontier.json) and [expansion-frontier.json](sources/expansion-frontier.json); the Hugging Face authors' blog is recorded in the editorial primary-source collection.
+> Latest incremental verification: 2026-12-05. Covers representative works that help explain mechanisms; much of the 2026 material remains in preprint form. Experiments have not been independently reproduced. Sources, versions, and reading scope are recorded in [frontier.json](sources/frontier.json) and [expansion-frontier.json](sources/expansion-frontier.json); the Hugging Face authors' blog is recorded in the editorial primary-source collection.
 
 Pretraining invests compute in shared parameters, whereas inference allocates compute to a particular problem. Chain-of-Thought changes a single generation process through demonstrations of intermediate steps; Self-Consistency reduces the instability of a single path through multiple-path sampling and answer aggregation. They open serial and parallel directions, respectively, but leave cost and correct selection unresolved. [CoT](https://arxiv.org/abs/2201.11903), [Self-Consistency](https://arxiv.org/abs/2203.11171)
 
@@ -799,6 +812,16 @@ As budget forcing becomes a cheap baseline, new failure modes are easier to obse
 This does not contradict DAPO's effort to avoid blunt penalties for overlong truncation. The former explicitly changes the task to “solve within the budget,” whereas the latter tries to prevent training-system truncation from mislabeling unfinished but reasonable reasoning as failure. One studies deployment constraints, the other feedback noise. The same length phenomenon may require opposite treatments under different objectives. The appropriate comparison plots the accuracy frontier under budget constraints and separately examines easy, difficult, and out-of-distribution problems, instead of reporting only the average token reduction.
 
 More broadly, a reduction in average length may result from abandoning a few long-tail difficult problems early. When a task has a strict latency limit, tail latency may matter more than the mean; when errors are costly, confidence calibration may matter more than saving a few tokens. These reflect changes in the deployment objective. There is no “best thinking length” independent of the task's value function. Fixed and per-problem adaptive budgets should be compared on the same problem set with the same cost accounting.
+
+#### When training caps change the inference frontier
+
+A training cap can also change what “more inference compute” buys after post-training. Dr. GRPO and DAPO expose length weighting and truncation noise, but correcting a loss term does not ensure that the resulting policy retains its starting model’s longer-budget behavior. Zavidnyi et al. call the observed loss of that flexibility budget internalization: accuracy improves near the rollout cap while response length and accuracy subsequently saturate. This describes behavior, not evidence that a model explicitly represents a numerical cap.
+
+The main experiment trains Qwen3.5-4B at 4k/8k generated-token caps and Gemma4-E2B and Nemotron-3-Nano-4B at 1k/2k on DeepScaleR. Across three training seeds per condition, all eighteen runs show the low-budget/high-budget crossover on AIME for both validation-selected and final step-300 checkpoints. For the 4k Qwen condition, the selected-checkpoint mean improves by 34.8 percentage points at 4k but trails the same starting model by 30.2 points at 64k. These are avg@3 accuracies over sixty AIME questions, obtained by replaying one long response collection at shorter caps and scoring unfinished responses as incorrect. They are not pass@3 or comparisons at equal consumed FLOPs. [§2.1 and Appendix I](https://arxiv.org/html/2611.26172v1)
+
+The single-seed Qwen ablations narrow the mechanism. Replacing response-length normalization with Dr. GRPO does not restore longer-budget gains. Stronger KL anchoring preserves more of them while sacrificing accuracy near the training cap. Forcing an answer from truncated training rollouts largely removes the high-budget deficit, but also most of the in-budget improvement. SFT on naturally completed short traces preserves longer-budget gains; SFT on forcibly shortened long traces reproduces the contraction. These controls implicate which trajectories supply successful training signals, rather than short text alone or one GRPO-specific term. [§3 and Table 3](https://arxiv.org/html/2611.26172v1)
+
+This adds a training–inference trade-off to budget allocation: a cheap training cap need not leave the later inference frontier intact. The study reports generated-token allowances, excluding input tokens, and does not establish an end-to-end compute-optimal training rule. Its three-seed evidence covers the main mathematics experiment; transfer and ablation results have one training seed, and the reported ablation intervals reflect variation across questions. Smaller deficits on science and coding also warn against universalizing the mathematics result. Whether mixed-budget training can retain both low-budget gains and longer-budget flexibility remains open. [§2.3, §5 and Appendix A](https://arxiv.org/html/2611.26172v1)
 
 ### 6. From Single-Trajectory Stability to Adaptive Allocation across Problems
 
@@ -1034,7 +1057,7 @@ Reading records are available in the [new primary-source metadata](sources/expan
 
 ## Chapter 7 — Vision, Multimodality, Diffusion, and Robotics: What Should Be Scaled to Improve the Target Capability?
 
-> Updated: 2026-11-16. Problem thread T7. What transfers across domains is the experimental methodology and the resource-allocation question, not an assumed shared exponent. Core sources read in full include mixed-modal scaling, diffusion inference search, and robotic data scaling; frontier or historical additions checked only at the abstract level are marked separately.
+> Updated: 2026-12-05. Problem thread T7. What transfers across domains is the experimental methodology and the resource-allocation question, not an assumed shared exponent. Core sources read in full include mixed-modal scaling, diffusion inference search, and robotic data scaling; frontier or historical additions checked only at the abstract level are marked separately.
 
 Parameter counts and token counts in language models provide a convenient starting point, but they are not naturally shared units across every domain. An image can become hundreds of patches, thousands of discrete codes, or a continuous latent representation; a robotic trajectory also carries correlations involving environments, objects, actions, and time. Plotting different domains on log-log axes therefore does not establish that they follow the same resource relationships.
 
@@ -1094,6 +1117,14 @@ MM1's abstract offers an engineering route to follow: image encoders, resolution
 Equal-ratio interactions leave modality supply and repetition unresolved. [Khandelwal et al., 2026, §§3–6 and Appendices G–H](https://arxiv.org/html/2610.14423v3) use 268 training runs to separate directional transfer, shared-capacity competition, and repetition saturation in effective data and parameter models. The fixed MoE family spans 457M–8.3B total parameters, including inactive experts and embeddings; these counts cannot directly represent active computation per token. Vision and audio validation losses also include associated text, rather than measuring pure perceptual quality.
 
 Three validations without refitting cover larger-model training from scratch and two continued-pretraining mixtures. Eight of nine modality losses have relative prediction errors within 2.51%, but text error reaches 6.73% for the non-text-heavy continuation. Longer training is a proposed explanation for resolving this discrepancy, not a demonstrated fix. Repetition saturates asymptotically rather than becoming worthless after two epochs; optimal repetition still depends on supply and budget. Transfer from audio to text and vision is near zero and unstable across folds; this does not eliminate capacity costs. This extends resource accounting, but fixed tokenizers, mostly single-seed runs, and trade-offs across ablation metrics do not establish universal coefficients or unrestricted extrapolation.
+
+#### Fusion timing: equal modality totals need not give equal training trajectories
+
+Mixture and capacity studies leave the timing of multimodal exposure unresolved. [Liew, Suzuki and Tokui, 2026, §§3–6 and Appendices A–F](https://arxiv.org/html/2611.22351v1) separate effective learning progress, with modality-specific token exchange rates, from an additive distribution shift that builds and saturates after fusion. This connects early and late fusion within one empirical model. Under fixed text and caption totals, the effective-data term stays constant; timing changes the shift term. Early fusion protects text loss, while later fusion favors caption loss in the tested recipes.
+
+The total VLM ladder spans about 189M–3.52B parameters, using a Gemma-3-style backbone and a pretrained SigLIP2 encoder. Held-out checks vary fusion points and continuation lengths; the model-size shift fit also leaves out the 3.5B endpoint. The fitted caption advantage of late fusion shrinks with size, while the text penalty is approximately size-invariant. These are conditional loss relationships, not universal exponents or architectural comparisons: the principal recipe uses a flat learning rate, omits the initial transient, and excludes caption-only text collapse from the text-loss fit.
+
+A separate nominal 56B-token timing comparison uses 300M and 1B labels; the latest-fusion control slightly exceeds the nominal budget, and one intermediate 1B setting is omitted. Lower caption loss does not consistently improve the rewritten vision benchmarks. Those tests rank byte-normalized likelihoods of filtered declarative candidates; DocVQA measures reference-answer perplexity rather than generated-answer accuracy. Thus the result supports auditing modality timing and loss-to-task transfer together, while leaving end-to-end compute optimality, seed uncertainty and transfer beyond this data/encoder recipe unresolved.
 
 #### Vision capacity: separating a pretrained prior from where parameters are used
 
@@ -1178,7 +1209,7 @@ This extends the question of which data to expand, while keeping offline predict
 
 #### Inference-Time Search Also Depends on the Evaluation Path
 
-Closed-loop testing leaves another question: does extra search expose useful choices, and is the measurement itself reliable? [Liu et al., 2026, §§3–6 and Supplement §§9–10](https://arxiv.org/html/2610.41970v2) audit Cosmos Policy on RoboCasa. With eight candidates and two shared continuation seeds, a single candidate switch followed by a fixed base policy yields a value-selector result 1.66 percentage points below random. The hindsight oracle's 1.40-point gain has an episode-bootstrap interval spanning zero; it is neither deployable nor a reliable universal ceiling.
+Closed-loop testing leaves another question: does extra search expose useful choices, and is the measurement itself reliable? [Liu et al., 2026, §§3–6 and Supplement §§9–10](https://arxiv.org/html/2610.41970v3) audit Cosmos Policy on RoboCasa. With eight candidates and two shared continuation seeds, a single candidate switch followed by a fixed base policy yields a value-selector result 1.66 percentage points below random. The hindsight oracle's 1.40-point gain has an episode-bootstrap interval spanning zero; it is neither deployable nor a reliable universal ceiling.
 
 The efficiency audit separates forward-pass savings from complete-query timing: removing 47.9% of forward FLOPs gives at most 1.152× speedup on the tested A6000 eager deployed complete-query path. This latency-only pruning test does not assess action quality. The smoke sample fails its power gate, so the full joint-allocation factorial was not launched; the result remains inconclusive. The authors also report rendering corruption concentrated in a nonstandard planning path, with small direct-policy impact; the authors did not seek maintainer confirmation of the root cause. These results add three prerequisites—candidate separability, realized latency, and evaluation integrity—without establishing that search fails across other models, simulators, or real robots.
 
@@ -1210,7 +1241,7 @@ Initial search date: **September 16, 2026**. This round established **18 traceab
 
 Community discussion exposes unresolved questions among researchers and practitioners. Technical conclusions still require papers, author code, and official reports: high view counts indicate reach, not correctness, and vigorous debate is not independent replication. Full fields appear in [community.json](sources/community.json); searches and leads not included appear in [community-search-log.md](sources/community-search-log.md).
 
-The September 21, September 28, October 12, October 26, and November 9 additions bring the cumulative record count to 24. Earlier counters retain their original observation dates; see Sections 6–8 and 10–11 for the new records.
+The September–November additions brought the count to 24. December 2 adds three platform observations for two research events, bringing the total to 27. Earlier counters retain their original dates; see Sections 6–8 and 10–13.
 
 ### 1. Operationalizing “High Attention”
 
@@ -1356,6 +1387,16 @@ Goodfire’s [technical companion](https://www.goodfire.com/research/neurons-as-
 The report moves from labels to sparsification and held-out replacement experiments, but reasoning recovery adds 91M SFT and 9M RL tokens. Approximately 73% refers to strong-tail simulation across 486 neuron poles with fixed original routing, relative to a ten-level oracle’s recoverable-damage ceiling; it is not a whole-model explanation rate.
 
 The X announcement returned 403. The [author interview’s own site](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/) establishes the episode’s identity; YouTube returned Cache miss, leaving view counts unknown. The counter is an indexed snapshot obtained this round, with unknown measurement time; all 24 existing observations remain unchanged. An author discussion of Unbundling was found, but its original lacked an absolute date and counters and remains queued. [This week’s search and reading scope](sources/weekly-2026-11-16-community.json).
+
+### 13. December 2: loss-curve revisions and budget controls for weight editing
+
+The new search retains two research events through three platform observations: a Reddit LoopRes post and Reddit/YouTube coverage of self-rewriting. Indexed metrics show scores of 138 and 377, and 169,258 views with 7,700 likes; their counter measurement times are unknown, so these are not a live December 2 ranking. X originals remain inaccessible; mirror and author press-page counters are not promoted to direct platform measurements. Access failure does not establish absence. [LoopRes](https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/) · [Self-rewriting](https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/) · [Video](https://www.youtube.com/watch?v=VyzoltTI_NA)
+
+OpenAI's November 22 disclosure reports pretraining loss on held-out internal code. METR's November 24 discussion was revised on November 30: about 7× became a fit-dependent 4–10×, with accumulated research deployment added as an explanation. This is a calendar-time loss slope, not a capability or AI-productivity multiplier. Other corpora, training completion dates and resource inputs remain necessary; METR has no consensus forecast interpretation. [METR, updated November 30](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
+
+The self-rewriting paper and a November 29 independent experiment enter the deep-reading queue. The latter reports a local gain at 16k tokens and no difference at 32k; the thinking-off comparison also changes sampling parameters. It uses a separate DeepScaleR sample, so it is not an exact replay and does not settle all weight editing. Abstracts and incompletely audited replications do not become general conclusions. [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [Independent experiment](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
+
+Search cutoff: December 2; version and bilingual review continued after that date. Indexed metrics retain their original observation dates.
 
 
 ---
@@ -1654,11 +1695,13 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [A study of sequence weighting at scale](https://blog.janestreet.com/a-study-of-sequence-weighting-at-scale) | Full text | Web snapshot / Technical article | [02](docs/en/02-data.md) |
 | 2026 | [AXIS: A Growable Community-Driven Data Engine for Scalable Robot Manipulation](https://arxiv.org/abs/2607.21588) | Abstract / metadata | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Adaptive Test-Time Compute Allocation for Reasoning LLMs via Constrained Policy Optimization](https://arxiv.org/abs/2604.14853) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
-| 2026 | [Advancement or Acceleration? How Data Curation Improves LLM Training](https://arxiv.org/abs/2610.36983) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
+| 2026 | [Advancement or Acceleration? How Data Curation Improves LLM Training](https://arxiv.org/abs/2610.36983) | Selected full-text sections | v2 / Paper / preprint | [02](docs/en/02-data.md) |
 | 2026 | [Ambiguous Fits: The Rashomon Effect and Challenges in Scaling Law Estimation](https://arxiv.org/abs/2610.34514) | Selected full-text sections | v1 / Paper / preprint | [01](docs/en/01-predictability-budget.md) |
+| 2026 | [Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy](https://arxiv.org/abs/2611.26172) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Capability Scaling-Down Laws for LLM Compression](https://arxiv.org/abs/2610.02462) | Selected full-text sections | v1 / Paper / preprint | [03](docs/en/03-architecture-deployment.md) |
 | 2026 | [Curriculum Reinforcement Learning Can Incentivize Reasoning Capacity in LLMs Beyond the Base Model](https://arxiv.org/abs/2606.22317) | Selected full-text sections | v1 / Paper / preprint | [04](docs/en/04-posttraining.md) |
 | 2026 | [Emergent Inverse-Depth Scaling From Nonlinearity In Attention](https://arxiv.org/abs/2610.11063) | Selected full-text sections | v1 / Paper / preprint | [06](docs/en/06-theory-evaluation.md) |
+| 2026 | [Endogenous Forgetting in RL Post-Training](https://arxiv.org/abs/2611.35529) | Selected full-text sections | v1 / Paper / preprint | [04](docs/en/04-posttraining.md) |
 | 2026 | [FrogNano: Training a 4B Coding Agent via Online Task Synthesis](https://arxiv.org/abs/2609.07925) | Selected full-text sections | v5 / Paper / preprint | Catalog only |
 | 2026 | [Frontier Pre-training at Microsoft AI](https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai) | Official report sections | Web snapshot / Report | [01](docs/en/01-predictability-budget.md) |
 | 2026 | [Give Up to Get More: Priors, Not Policies, Govern Test-Time Compute Allocation](https://arxiv.org/abs/2611.06372) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
@@ -1672,6 +1715,7 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [Improving Data-Constrained Scaling with Hyperparameter Transfer and Ensembling](https://arxiv.org/abs/2610.37842) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
 | 2026 | [Independent Assessment of AI R&D Acceleration at Anthropic in October 2026](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment) | Official report sections | See metadata / Report | Catalog only |
 | 2026 | [Inference-Time Scaling in Diffusion Models through Iterative Partial Refinement](https://arxiv.org/abs/2605.19317) | Abstract / metadata | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
+| 2026 | [Interpreting a recent acceleration in pretraining loss](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss) | Official report sections | See metadata / Technical article | Catalog only |
 | 2026 | [IronMind: Scaling Humanoid Dexterous Manipulation via Camera-Space Ego-Centric Pretraining](https://arxiv.org/abs/2609.39403) | Selected full-text sections | v1 / Paper / preprint | Catalog only |
 | 2026 | [Li²SAO: Lifting Light Single-Rollout Asynchronous RL Optimization via Group-Relative Actor-Critic Bootstrapping](https://arxiv.org/abs/2610.40726) | Selected full-text sections | v2 / Paper / preprint | [04](docs/en/04-posttraining.md) |
 | 2026 | [Mixed Precision Scaling Laws for Quantized Pretraining](https://arxiv.org/abs/2610.17637) | Selected full-text sections | v1 / Paper / preprint | [03](docs/en/03-architecture-deployment.md) |
@@ -1689,6 +1733,7 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [Scaling Laws for Generative Reward Models](https://arxiv.org/abs/2610.30765) | Selected full-text sections | v1 / Paper / preprint | [04](docs/en/04-posttraining.md) |
 | 2026 | [Scaling Laws for Multimodal Data Mixtures](https://arxiv.org/abs/2610.14423) | Selected full-text sections | v3 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis](https://arxiv.org/abs/2610.37648) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
+| 2026 | [Scaling Laws for Vision-Language Fusion](https://arxiv.org/abs/2611.22351) | Selected full-text sections | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
 | 2026 | [Scaling Misuse Detection with Self-Assessment](https://safeguards.anthropic.com/2026/self-assessment) | Selected full-text sections | Web snapshot / Technical article | Catalog only |
 | 2026 | [Scaling Multilingual Mixture-of-Experts: How Language Coverage Changes Capacity and Compute Allocation](https://arxiv.org/abs/2610.20247) | Selected full-text sections | v3 / Paper / preprint | [03](docs/en/03-architecture-deployment.md) |
 | 2026 | [Scaling Repeated-Data Pretraining: Batch Size, Regularization, and GPU-Time Tradeoffs](https://arxiv.org/abs/2610.15965) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
@@ -1697,6 +1742,7 @@ Full metadata are available in the [reference index](REFERENCES.en.md), [BibTeX]
 | 2026 | [Test-Time Scaling in Reasoning LLMs: Inference Regimes, Evaluation, and Reproducibility](https://arxiv.org/abs/2608.04001) | Selected full-text sections | v2 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Thinking Long, but Short: Stable Sequential Test-Time Scaling for Large Reasoning Models](https://arxiv.org/abs/2601.09855) | Selected full-text sections | v1 / Paper / preprint | [05](docs/en/05-inference.md) |
 | 2026 | [Unbundling Multimodal Vision Encoding](https://arxiv.org/abs/2611.17334) | Selected full-text sections | v1 / Paper / preprint | [07](docs/en/07-multimodal.md) |
+| 2026 | [Universal scaling law](https://arxiv.org/abs/2611.35517) | Selected full-text sections | v1 / Paper / preprint | [01](docs/en/01-predictability-budget.md) |
 | 2026 | [What Is a Repeated Token Worth? The Scaling Geometry of Multi-Epoch Pretraining](https://arxiv.org/abs/2610.05591) | Selected full-text sections | v1 / Paper / preprint | [02](docs/en/02-data.md) |
-| 2026 | [When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity](https://arxiv.org/abs/2610.41970) | Selected full-text sections | v2 / Paper / preprint | [07](docs/en/07-multimodal.md) |
-| 2026 | [Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training](https://arxiv.org/abs/2610.40362) | Selected full-text sections | v1 / Paper / preprint | [01](docs/en/01-predictability-budget.md) |
+| 2026 | [When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity](https://arxiv.org/abs/2610.41970) | Selected full-text sections | v3 / Paper / preprint | [07](docs/en/07-multimodal.md) |
+| 2026 | [Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training](https://arxiv.org/abs/2610.40362) | Selected full-text sections | v2 / Paper / preprint | [01](docs/en/01-predictability-budget.md) |

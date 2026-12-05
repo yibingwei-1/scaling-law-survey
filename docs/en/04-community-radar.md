@@ -4,7 +4,7 @@ Initial search date: **September 16, 2026**. This round established **18 traceab
 
 Community discussion exposes unresolved questions among researchers and practitioners. Technical conclusions still require papers, author code, and official reports: high view counts indicate reach, not correctness, and vigorous debate is not independent replication. Full fields appear in [community.json](../../sources/community.json); searches and leads not included appear in [community-search-log.md](../../sources/community-search-log.md).
 
-The September 21, September 28, October 12, October 26, and November 9 additions bring the cumulative record count to 24. Earlier counters retain their original observation dates; see Sections 6–8 and 10–11 for the new records.
+The September–November additions brought the count to 24. December 2 adds three platform observations for two research events, bringing the total to 27. Earlier counters retain their original dates; see Sections 6–8 and 10–13.
 
 ## 1. Operationalizing “High Attention”
 
@@ -150,3 +150,13 @@ Goodfire’s [technical companion](https://www.goodfire.com/research/neurons-as-
 The report moves from labels to sparsification and held-out replacement experiments, but reasoning recovery adds 91M SFT and 9M RL tokens. Approximately 73% refers to strong-tail simulation across 486 neuron poles with fixed original routing, relative to a ten-level oracle’s recoverable-damage ceiling; it is not a whole-model explanation rate.
 
 The X announcement returned 403. The [author interview’s own site](https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/) establishes the episode’s identity; YouTube returned Cache miss, leaving view counts unknown. The counter is an indexed snapshot obtained this round, with unknown measurement time; all 24 existing observations remain unchanged. An author discussion of Unbundling was found, but its original lacked an absolute date and counters and remains queued. [This week’s search and reading scope](../../sources/weekly-2026-11-16-community.json).
+
+## 13. December 2: loss-curve revisions and budget controls for weight editing
+
+The new search retains two research events through three platform observations: a Reddit LoopRes post and Reddit/YouTube coverage of self-rewriting. Indexed metrics show scores of 138 and 377, and 169,258 views with 7,700 likes; their counter measurement times are unknown, so these are not a live December 2 ranking. X originals remain inaccessible; mirror and author press-page counters are not promoted to direct platform measurements. Access failure does not establish absence. [LoopRes](https://www.reddit.com/r/LocalLLaMA/comments/1y53dpq/unlocking_the_power_of_loops_in_pretrained_llms/) · [Self-rewriting](https://www.reddit.com/r/Futurology/comments/1y1r33c/261121885_language_models_can_rewrite_their_own/) · [Video](https://www.youtube.com/watch?v=VyzoltTI_NA)
+
+OpenAI's November 22 disclosure reports pretraining loss on held-out internal code. METR's November 24 discussion was revised on November 30: about 7× became a fit-dependent 4–10×, with accumulated research deployment added as an explanation. This is a calendar-time loss slope, not a capability or AI-productivity multiplier. Other corpora, training completion dates and resource inputs remain necessary; METR has no consensus forecast interpretation. [METR, updated November 30](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
+
+The self-rewriting paper and a November 29 independent experiment enter the deep-reading queue. The latter reports a local gain at 16k tokens and no difference at 32k; the thinking-off comparison also changes sampling parameters. It uses a separate DeepScaleR sample, so it is not an exact replay and does not settle all weight editing. Abstracts and incompletely audited replications do not become general conclusions. [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [Independent experiment](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
+
+Search cutoff: December 2; version and bilingual review continued after that date. Indexed metrics retain their original observation dates.
