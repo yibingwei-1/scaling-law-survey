@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "source_language": "zh-CN",
   "target_language": "en",
-  "reviewed_on": "2026-12-05",
+  "reviewed_on": "2026-12-07",
   "review_scope": "Complete chapter translations reviewed for argument, conditions, limitations, source-link multiplicity, and exact mathematics. Hashes detect later drift; they do not establish translation quality or independently revalidate the science.",
   "chapters": {
     "introduction.md": {
       "source_path": "docs/introduction.md",
       "translation_path": "docs/en/introduction.md",
-      "source_sha256": "77d3b8e899a6a8ef947d52c65814b0c0c4f28385f24fbc23ab57a4534f0fbe9b",
-      "translation_sha256": "a4324531f52189604526f631aaf4318381e085b783d22650622f5b20bce451b9",
+      "source_sha256": "41157e6b3a59f553d8bfa03e7d0d086dc69f82e97bdd7da182e13e5319dc2976",
+      "translation_sha256": "c31957be4888c0098ed570d33f1d6c12305948c6e9b7b999e621a327a13826f6",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-05"
+      "reviewed_on": "2026-12-07"
     },
     "01-predictability-budget.md": {
       "source_path": "docs/01-predictability-budget.md",
@@ -48,18 +48,18 @@
     "05-inference.md": {
       "source_path": "docs/05-inference.md",
       "translation_path": "docs/en/05-inference.md",
-      "source_sha256": "8a6c2e71ccd88b0cfefe99924f766ed503df1076e4b28013d8889a8e94dfa909",
-      "translation_sha256": "e4dd72ef49eb3f1682734a74a55ca38bfdb7da9d75bfdfc397425462e1d19b5d",
+      "source_sha256": "d7ea06d394bcd284c1c1068a7615e22644bc1097c0a1470c36cfc8bbe04e168c",
+      "translation_sha256": "095e77bdb1f03d7fdda69c4169c3a4e72763c40f65e540754ba9947aaab7f6cd",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-05"
+      "reviewed_on": "2026-12-07"
     },
     "06-theory-evaluation.md": {
       "source_path": "docs/06-theory-evaluation.md",
       "translation_path": "docs/en/06-theory-evaluation.md",
-      "source_sha256": "e7b8a4f30cb4569d70ecdcc2eb469003438fa004de1a37d614eaea0ca528ed1f",
-      "translation_sha256": "df01cc339cd44d994ab648b31bc50ddc02c7a10a2efcc44bb43cf29cb6acab91",
+      "source_sha256": "eaf0e4dafff8b3829c360f63c1160b99c4a3eff340ab2de7fa7ccd5faa10eea5",
+      "translation_sha256": "af39976c66407ea8edd09a4032f216f03f0a745f53905f23bfdbcad90a2c7312",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-11-09"
+      "reviewed_on": "2026-12-07"
     },
     "07-multimodal.md": {
       "source_path": "docs/07-multimodal.md",
@@ -72,10 +72,10 @@
     "04-community-radar.md": {
       "source_path": "docs/04-community-radar.md",
       "translation_path": "docs/en/04-community-radar.md",
-      "source_sha256": "4b2395be8dbff6707ef569b45a78ae3a7068c842d18313bc34a328b83462dd06",
-      "translation_sha256": "ace9f1af17be29a33e61c60f25d758c5a27597f2b98706274ea36fb366b2c96c",
+      "source_sha256": "1db7022e4d1c27f700ea96d4c31e826fb29545d94395f1cc299934740b3d016e",
+      "translation_sha256": "572523c9e114047e9f9fc1e4aa727ee17e1b900a12031f7a9c174c917cc7df2e",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-05"
+      "reviewed_on": "2026-12-07"
     },
     "conclusion.md": {
       "source_path": "docs/conclusion.md",
@@ -101,16 +101,13 @@
     }
   },
   "latest_incremental_review": {
-    "date": "2026-12-05",
+    "date": "2026-12-07",
     "chapters": [
       "introduction.md",
-      "01-predictability-budget.md",
-      "02-data.md",
-      "04-posttraining.md",
       "05-inference.md",
-      "07-multimodal.md",
+      "06-theory-evaluation.md",
       "04-community-radar.md"
     ],
-    "scope": "Changed paragraphs across seven chapter pairs reviewed for argument, metrics, assumptions, formulas and link multiplicity. Independent primary-source cross-review checked Universal, curation v2, AIR v2, Budget Internalization, Endogenous Forgetting and Fusion; WAM v3 audit preserved numerical conclusions. Root clarified componentwise signed subtraction before absolute summation in Delta, nonvanishing slow drift in AIR, and the saturating rather than vanishing fusion offset. METR remains index/radar; social counters remain dated snapshots and queued studies are not body synthesis. Unchanged chapter fingerprints and original social observations retained. No scientific experiments independently rerun. Final copyedit preserves meanings: shorten the Chinese T4 connection clause to keep punctuation with text; restore English radar spaces around numbers and dates. Additional same-meaning copyedits adjust Chinese multimodal phrasing/citation punctuation for line breaks and English Table 3 spacing. Final T7 wording explicitly states that the caption advantage shrinks as model size increases; shorter equivalent clauses remove remaining line-leading commas."
+    "scope": "Four changed chapter pairs reviewed paragraph by paragraph for argument, formulas, numeric conditions, reference multiplicity and limits. Independent cross-review checked LoopRes full-reply versus forced-thinking evaluation and nominal compute, Cross-Entropy Gap high-accuracy and residual assumptions, Anthropic nonmatched settings, METR retrospective target-proxy holdout, and self-editing distinct gate/final samples. Root verified final paired prose. Historical27community records and all unchanged chapter fingerprints retained. No scientific experiments rerun. Copyedit review: express the much-greater-than regime in words to avoid an unsupported inline PDF command; rephrase Chinese T5 lines without changing budget/stability meaning; date the old self-editing queue statement explicitly December2 in both languages and retain its narrow evidence status. Final Chinese copyedit substitutes the equivalent transition 反过来看 for 反之 to keep its comma with the text."
   }
 }

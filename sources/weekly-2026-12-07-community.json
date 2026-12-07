@@ -1,0 +1,614 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-07",
+  "window": {
+    "start": "2026-11-18",
+    "end": "2026-12-07",
+    "inclusive": true,
+    "priority_subwindow": {
+      "start": "2026-12-03",
+      "end": "2026-12-07"
+    }
+  },
+  "baseline_head": "85c12fb",
+  "baseline_edition": "v0.3.10",
+  "baseline_catalog_count": 27,
+  "baseline_files_read": [
+    "README.md",
+    "README-zh.md",
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "docs/04-community-radar.md",
+    "sources/weekly-2026-12-02-community.json",
+    "sources/community.json",
+    "sources/editorial.json"
+  ],
+  "scope": "Bounded discovery across X, YouTube and Reddit, plus targeted official-source review of the loss/capability measurement debate. Root separately audits self-rewriting.",
+  "policy": {
+    "old_observations_preserved": true,
+    "thresholds": {
+      "reddit_score": 100,
+      "youtube_views": 100000,
+      "x_views": 100000
+    },
+    "unknown_metrics": null,
+    "metric_measurement_time": "Unknown unless explicitly established; observation date is not counter generation time.",
+    "no_cross_platform_ranking": true
+  },
+  "search_query_count": 27,
+  "queries": [
+    {
+      "query": "site:reddit.com/r/LocalLLaMA (\"scaling\" OR \"test-time\" OR \"compute\") after:2026-12-02 before:2026-12-08",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/MachineLearning (\"scaling\" OR \"compute\" OR \"reinforcement\") after:2026-12-02 before:2026-12-08",
+      "status": "executed"
+    },
+    {
+      "query": "site:youtube.com \"scaling\" \"December\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:x.com (\"scaling laws\" OR \"test-time compute\") after:2026-12-02 before:2026-12-08",
+      "status": "executed"
+    },
+    {
+      "query": "\"scaling laws\" \"December 2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:youtube.com/watch \"AI\" \"scaling\" \"2026-12\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:x.com \"scaling\" \"Dec\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com \"scaling\" \"2026\" \"December\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com \"scaling laws\" after:2026-11-17 before:2026-12-08",
+      "status": "executed"
+    },
+    {
+      "query": "site:youtube.com \"scaling laws\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:x.com \"test-time\" \"December\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"METR\" \"pretraining loss\" \"December\"",
+      "status": "executed"
+    },
+    {
+      "query": "site:anthropic.com \"Measuring model capabilities for pacing the frontier\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Anthropic\" \"pretraining\" site:reddit.com",
+      "status": "executed"
+    },
+    {
+      "query": "\"Anthropic\" \"loss curve\" site:youtube.com",
+      "status": "executed"
+    },
+    {
+      "query": "\"METR\" \"December 5\" \"reasoning\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Anthropic\" \"pretraining\" site:reddit.com after:2026-12-01",
+      "status": "executed"
+    },
+    {
+      "query": "\"Anthropic\" \"loss curve\" site:youtube.com",
+      "status": "executed"
+    },
+    {
+      "query": "\"METR\" \"December 5\" \"reasoning\" site:metr.org",
+      "status": "executed"
+    },
+    {
+      "query": "\"Measuring model capabilities for pacing the frontier\" site:x.com",
+      "status": "executed"
+    },
+    {
+      "query": "\"AnthropicAI\" \"pretraining\" \"December 4\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Measuring model capabilities\" \"youtube\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"possible explanation\" \"METR\" \"reddit\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"LoopRes\" \"December\" \"2026\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"2128932614069444731\"",
+      "status": "executed"
+    },
+    {
+      "query": "\"Anthropic\" \"pretraining loss\" \"YouTube\" December 2026",
+      "status": "executed"
+    },
+    {
+      "query": "site:reddit.com/r/LocalLLaMA \"scaling\" after:2026-11-17 before:2026-12-08",
+      "status": "executed"
+    }
+  ],
+  "proposal": {
+    "community_entries": [
+      {
+        "id": "RD-17",
+        "platform": "Reddit",
+        "community": "r/Anthropic",
+        "title": "Anthropic publishes its pretraining loss curve and warns against using it as a lone frontier limit",
+        "url": "https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/",
+        "author": "u/ryanmerket",
+        "published_at": "2026-12-04",
+        "publication_date_evidence": "Absolute date in original-platform search-index metadata; direct reader supplies only an unanchored relative time.",
+        "topics": [
+          "pretraining loss",
+          "capability measurement",
+          "post-training"
+        ],
+        "metrics": {
+          "likes": null,
+          "comments": null,
+          "views": null,
+          "reposts": null,
+          "score": 385
+        },
+        "metric_evidence": "[Friday December 04 2026] [+385 votes]",
+        "primary_sources": [
+          {
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+            "kind": "official_technical_blog",
+            "verification": "Original article text and figure captions read; supplied loss/AECI claims not independently reproduced."
+          }
+        ],
+        "access_status": "Direct original post readable; numeric counters absent. Selected indexed replies read; not the complete comment tree.",
+        "attention_status": "high_attention_proxy",
+        "discussion_focus": "Readers ask whether differently scaled loss panels can be compared; primary text says separate datasets and units prevent that comparison.",
+        "evidence_limit": "Indexed score is an attention proxy, not a live December 7 measurement or scientific corroboration. Two posts refer to the same primary disclosure; no consensus inferred.",
+        "observed_at": "2026-12-07",
+        "metrics_source_kind": "search_index_snapshot",
+        "metric_measurement_time": null,
+        "comments_complete": false,
+        "scientific_event_id": "anthropic-loss-pacing-2026-12-04",
+        "observations": [
+          {
+            "observed_at": "2026-12-07",
+            "source_kind": "search_index_snapshot",
+            "url": "https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/",
+            "published_at": "2026-12-04",
+            "score": 385,
+            "views": null,
+            "likes": null,
+            "metric_measurement_time": null
+          },
+          {
+            "observed_at": "2026-12-07",
+            "source_kind": "direct_reader",
+            "url": "https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/",
+            "published_at": null,
+            "relative_time_text": "27m ago",
+            "metrics": {
+              "likes": null,
+              "comments": null,
+              "views": null,
+              "reposts": null,
+              "score": null
+            },
+            "note": "Relative timestamp is not converted into a calendar date. No live engagement counter."
+          }
+        ]
+      },
+      {
+        "id": "RD-18",
+        "platform": "Reddit",
+        "community": "r/ClaudeCode",
+        "title": "Anthropic reveals their training loss showing how openAI screwed up with gpt 4.5 and also includes sonnet-next, opus-next and fable-next in chart",
+        "url": "https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/",
+        "author": "u/KeyGlove47",
+        "published_at": "2026-12-04",
+        "publication_date_evidence": "Absolute date in original-platform search-index metadata; direct reader supplies only an unanchored relative time.",
+        "topics": [
+          "pretraining loss",
+          "capability measurement",
+          "post-training"
+        ],
+        "metrics": {
+          "likes": null,
+          "comments": null,
+          "views": null,
+          "reposts": null,
+          "score": 284
+        },
+        "metric_evidence": "[Friday December 04 2026] [+284 votes]",
+        "primary_sources": [
+          {
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+            "kind": "official_technical_blog",
+            "verification": "Original article text and figure captions read; supplied loss/AECI claims not independently reproduced."
+          }
+        ],
+        "access_status": "Direct original post readable; numeric counters absent. Selected indexed replies read; not the complete comment tree.",
+        "attention_status": "high_attention_proxy",
+        "discussion_focus": "An interpretive headline and replies expose confusion between base loss, post-training capability and identities of unreleased checkpoints. The survey does not adopt the headline's claims.",
+        "evidence_limit": "Indexed score is an attention proxy, not a live December 7 measurement or scientific corroboration. Two posts refer to the same primary disclosure; no consensus inferred.",
+        "observed_at": "2026-12-07",
+        "metrics_source_kind": "search_index_snapshot",
+        "metric_measurement_time": null,
+        "comments_complete": false,
+        "scientific_event_id": "anthropic-loss-pacing-2026-12-04",
+        "observations": [
+          {
+            "observed_at": "2026-12-07",
+            "source_kind": "search_index_snapshot",
+            "url": "https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/",
+            "published_at": "2026-12-04",
+            "score": 284,
+            "views": null,
+            "likes": null,
+            "metric_measurement_time": null
+          },
+          {
+            "observed_at": "2026-12-07",
+            "source_kind": "direct_reader",
+            "url": "https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/",
+            "published_at": null,
+            "relative_time_text": "34m ago",
+            "metrics": {
+              "likes": null,
+              "comments": null,
+              "views": null,
+              "reposts": null,
+              "score": null
+            },
+            "note": "Relative timestamp is not converted into a calendar date. No live engagement counter."
+          }
+        ]
+      }
+    ],
+    "primary_source_catalog_records": [
+      {
+        "id": "kaplan2026pacing",
+        "title": "Measuring model capabilities for pacing the frontier",
+        "authors": [
+          "Jared Kaplan"
+        ],
+        "year": 2026,
+        "date": "2026-12-04",
+        "first_published": "2026-12-04",
+        "first_published_date": "2026-12-04",
+        "last_revised_date": null,
+        "type": "official_technical_blog",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "full_text_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "branch": [
+          "T6",
+          "T1",
+          "T4"
+        ],
+        "version": "Official article, December 4, 2026",
+        "version_read": "Article retrieved December 7, 2026",
+        "latest_version_verified": "Publication date verified; no separate dated revision history observed",
+        "reading_depth": "official_report_sections",
+        "verification_date": "2026-12-07",
+        "synthesis_status": "proposed_for_synthesis",
+        "independent_replication": false,
+        "problem": "Can a base-model loss forecast bound capability after post-training?",
+        "insight": "Forecasting within a recipe and bounding final capability are different measurement tasks.",
+        "method": "Internal loss and AECI comparisons plus arguments about recipe and metric incentives.",
+        "result": "Near-identical Sonnet base losses coexist with different reported AECI scores.",
+        "limitation": "Private data; mismatched evaluation settings and dates; no controlled causal comparison.",
+        "sections_read": "Article text through proposal and captions to Figures 1–4; charts not digitized, raw evaluation data and system-card audits not rerun.",
+        "changes_existing_conclusion": "Extends the measurement branch with an explicit response to OpenAI; does not invalidate within-recipe loss forecasting or prove a safety ordering between pretraining and RL."
+      },
+      {
+        "id": "kinniment2026trendbreak",
+        "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
+        "authors": [
+          "Megan Kinniment",
+          "Manish Shetty",
+          "Brian Goodrich"
+        ],
+        "year": 2026,
+        "date": "2026-12-05",
+        "first_published": "2026-12-05",
+        "first_published_date": "2026-12-05",
+        "last_revised_date": null,
+        "type": "official_research_note",
+        "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+        "full_text_url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+        "branch": [
+          "T6",
+          "T5"
+        ],
+        "version": "Research note, December 5, 2026",
+        "version_read": "Original article retrieved December 7, 2026",
+        "latest_version_verified": "Publication date verified; no separate dated revision history observed",
+        "reading_depth": "official_report_sections",
+        "verification_date": "2026-12-07",
+        "synthesis_status": "proposed_for_synthesis",
+        "independent_replication": false,
+        "problem": "Why can loss and agentic-capability trends diverge?",
+        "insight": "Base-model prediction and use of multiple output tokens may contribute differently.",
+        "method": "Small observational ECI regression on loss and normalized typical token use, with basic shuffle and temporal checks.",
+        "result": "Two proxies improve a held-out-model fit relative to a date-only line.",
+        "limitation": "Token count omits reasoning quality; correlated predictors, model selection and unmeasured recipe changes prevent causal identification.",
+        "sections_read": "Main text, appendix and all 20 footnotes; chart/data reconstruction and regression reruns not performed.",
+        "changes_existing_conclusion": "Adds a preliminary mechanism candidate linking pretraining and inference measurement; not a universal exchange rate or METR institutional consensus."
+      }
+    ],
+    "existing_record_updates": [
+      {
+        "id": "cotra2026pretraining",
+        "fields": {
+          "last_revised_date": "2026-12-04",
+          "version": "Official web update December 4, 2026",
+          "version_read": "December 4 update retrieved December 7",
+          "latest_version_verified": "December 4, 2026 update log",
+          "verification_date": "2026-12-07",
+          "result": "November 30 changed about 7× to fit-dependent 4–10× and added accumulated research deployment; December 4 added Anthropic's separate loss series.",
+          "limitation": "Private corpora and different loss units prevent direct inter-lab level comparisons; dates, recipes and resources still confound attribution.",
+          "sections_read": "Full article text, December 4 and November 30 update log, all six footnotes; chart not digitized or refitted."
+        },
+        "historical_preservation": "Keep the November 30 correction in source and radar history; December 4 is an additive update, not a retraction of 4–10×."
+      }
+    ],
+    "technical_body_change": "Two short paired paragraphs for T6: prediction versus capability bounds, then a preliminary two-proxy reconciliation. Parent decides final scope.",
+    "proposed_t6_heading_en": "When does a loss forecast stop being a capability bound?",
+    "proposed_t6_heading_zh": "何时损失预测不能再充当能力上界？",
+    "proposed_t6_paragraphs_en": [
+      "Anthropic's December 4 response sharpens the distinction between forecasting a pretrained model and bounding its eventual capability. Kaplan reports nearly identical base losses for Claude 3.5, 3.6 and 3.7 Sonnet, alongside different internal AECI scores. Post-training and recipe changes therefore matter to the measurement target. This disclosure supports checking loss together with final-task evaluations, while preserving its value within a specified recipe. The evidence is not a controlled cross-lab comparison: corpora and units differ, some checkpoints are near-final, dates mix internal and public releases, and Claude's best internal evaluation settings are compared with OpenAI's public settings. [Kaplan, 2026](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)",
+      "A December 5 METR research note offers a possible explanation for the divergent trends by fitting ECI jointly to base-model loss and typical output-token use. Its temporal check improves on a date-only baseline, but token counts miss reasoning efficiency and correlated predictors make the split uncertain. These are observational associations, not a causal allocation law or a universal exchange rate between pretraining and inference. The note is preliminary and does not necessarily represent METR's institutional view. The next test is whether the explanation survives better reasoning measures, independent model holdouts and controlled evaluation budgets. [Kinniment, Shetty and Goodrich, 2026](https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/)"
+    ],
+    "proposed_t6_paragraphs_zh": [
+      "Anthropic 12月4日的回应进一步区分了预测预训练模型与界定其最终能力。Kaplan 报告 Claude 3.5、3.6 和 3.7 Sonnet 的基座损失几乎相同，内部 AECI 得分却不同；后训练与配方变化因此也属于测量对象。这项披露支持同时检查损失与最终任务评测，同时保留损失在指定配方内的预测价值。证据并非受控的跨机构比较：语料与单位不同，部分检查点接近最终版，时间轴混合内部与公开发布日期，而且 Claude 的最佳内部评测设置与 OpenAI 的公开设置并不匹配。[Kaplan，2026](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)",
+      "METR 研究者12月5日的研究笔记提出一种解释候选：用基座损失与典型输出 token 用量共同拟合 ECI。其时间留出检查优于只按日期拟合的基线，但 token 数不能表示推理效率，预测变量间的相关性也使分解不确定。这是观察性关联，不是因果性的预算分配定律，也不是预训练与推理之间的通用兑换率。该笔记属于初步研究，不一定代表 METR 的机构立场。下一步应检验，更好的推理指标、独立模型留出和受控评测预算能否保留这一解释。[Kinniment、Shetty 与 Goodrich，2026](https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/)"
+    ],
+    "radar_heading_en": "December 7: one loss disclosure, two discussion samples",
+    "radar_heading_zh": "12月7日：一次损失披露，两条讨论样本",
+    "radar_paragraphs_en": [
+      "Two December 4 Reddit posts about Anthropic's loss disclosure show indexed scores of 385 and 284 in this search. They are two observations of one research event, not independent confirmation. Original pages omit numeric counters and provide unanchored relative times; the index's counter measurement time is unknown. The existing 27 observations remain unchanged. [r/Anthropic](https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/) · [r/ClaudeCode](https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/)",
+      "METR's December 4 update adds Anthropic's loss series while preserving the November 30 correction. Different corpora prevent direct level comparisons. The new discussion moves the question from which curve is lower to which stage and evaluation regime a metric measures; the preliminary December 5 note remains an explanation to test. X originals could not be read, and the YouTube searches produced no verified eligible new video. Neither access limits nor empty searches establish absence."
+    ],
+    "radar_paragraphs_zh": [
+      "本轮搜索中，两条12月4日讨论 Anthropic 损失披露的 Reddit 帖分别显示索引分数385和284。它们是同一研究事件的两次观察，并非独立验证。原帖页面未返回数字计数，只显示无法锚定的相对时间；索引计数的实际测量时间未知。既有27条观察保持原样。[r/Anthropic](https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/) · [r/ClaudeCode](https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/)",
+      "METR 12月4日更新加入 Anthropic 的损失序列，并保留11月30日的修订。语料不同，不能直接比较损失高低。新讨论把问题从哪条曲线更低推进到指标测量了哪个训练阶段和评测设置；12月5日的初步笔记仍是待检验的解释。X 原帖未能读取，YouTube 搜索未取得可核验且达到阈值的新视频；访问限制或空搜索都不能证明没有新材料。"
+    ]
+  },
+  "primary_source_checks": [
+    {
+      "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+      "status": "Direct read succeeded after initial inaccessible response and indexed rediscovery",
+      "first_published": "2026-11-24",
+      "last_revised": "2026-12-04",
+      "changed": true,
+      "reading_depth": "official_report_sections",
+      "change": "Adds Anthropic data and incompatibility caveat; preserves November 30 4–10× correction and no-consensus statement."
+    },
+    {
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "reading_depth": "official_report_sections",
+      "audit": {
+        "author_and_date": "Jared Kaplan; December 4, 2026",
+        "near_identical_loss_models": [
+          "Claude 3.5 Sonnet",
+          "Claude 3.6 Sonnet",
+          "Claude 3.7 Sonnet"
+        ],
+        "reported_internal_AECI": [
+          130,
+          133,
+          140
+        ],
+        "near_final_checkpoints": [
+          "Claude 1",
+          "Claude 3 Opus",
+          "Claude 3.7 Sonnet"
+        ],
+        "time_axis": "Loss: internal release except Claude 1 and Claude 2 public; Fable 5.1 earlier internal version. Figure 2 AECI caption: Claude 2 public.",
+        "setting_mismatch": "Claude best internal settings; OpenAI public settings. Missing AECI for the unreleased OpenAI model.",
+        "compute_claim": "Most 2026 Claude releases below 1e26 training FLOPs is a lab disclosure, not a model-level cost ledger or independent estimate.",
+        "scope": "No causal conclusion that pretraining is safer than RL. Article calls alignment evidence preliminary/circumstantial; four model runs were not identical and evaluation awareness confounds audits.",
+        "no_rerun": true
+      }
+    },
+    {
+      "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+      "reading_depth": "official_report_sections",
+      "audit": {
+        "authors": [
+          "Megan Kinniment",
+          "Manish Shetty",
+          "Brian Goodrich"
+        ],
+        "date": "2026-12-05",
+        "institutional_status": "Less-reviewed research note, not necessarily METR view",
+        "modeled_outcome": "ECI, not a fitted MCI outcome; MCI appears in the trend discussion and token-efficiency appendix.",
+        "formula": "ECI = alpha - beta * log-ppl + gamma * log10(tokens / 3000)",
+        "global_OpenAI_model_count": 15,
+        "benchmark_suites": 8,
+        "token_setting": "Highest available reasoning effort; scale benchmark counts to WeirdML-equivalent values before averaging.",
+        "global_OpenAI_coefficients": {
+          "alpha": 308,
+          "beta": 202,
+          "gamma": 16
+        },
+        "temporal_check": {
+          "training_models": 12,
+          "cutoff": "GPT-5.4",
+          "later_models_RMSE_ECI": 2.7,
+          "date_only_baseline_RMSE_ECI": 7.7,
+          "not_prospective_new_collection": true
+        },
+        "exclusions": "GPT-4.1/4.5 omitted from contributions-over-time plot; global fit uses 15 models. Claude 2 excluded from Anthropic analysis because only one benchmark has token data.",
+        "uncertainties": "Model-bootstrap coefficient intervals; token proxy misses quality/efficiency; larger collinearity and coefficient uncertainty for Anthropic. Neither arbitrary functional form nor release/model sampling resolves causal mechanisms.",
+        "no_rerun": true
+      }
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.31094v3",
+      "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+      "first_published_utc": "2026-11-23T17:38:43Z",
+      "last_revised_utc": "2026-12-03T17:13:20Z",
+      "version": "v3",
+      "reading_depth": "abstract_and_metadata",
+      "status": "Queue version-aware method/cost audit; does not refresh RD-15 metrics or imply a material experiment change."
+    }
+  ],
+  "context_candidates": [
+    {
+      "url": "https://www.reddit.com/r/singularity/comments/1ydbaqe/anthropics_jared_kaplan_says_most_claude_models/",
+      "published_at": "2026-12-05",
+      "score": 35,
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "status": "Below editorial threshold; same Anthropic disclosure; no independent compute measurement."
+    },
+    {
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1y1xn81/hy4mini_is_on_the_way_a_good_alternative_to/",
+      "published_at": "2026-11-21",
+      "score": 60,
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "status": "Repeated prior candidate; model roadmap, not new measured scaling evidence."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.02334",
+      "title": "The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent",
+      "status": "Secondary digest discovered; handed to parent/foundations for primary verification. Not audited here.",
+      "discovery_url": "https://esscher.com/stories/2026-12-03-daily-the-cross-entropy-gap-scaling-laws-for-sign-descent-and-gradient-desce/"
+    },
+    {
+      "url": "https://www.nature.com/articles/s42256-026-01351-4",
+      "title": "A new scaling law for biological foundation models",
+      "published_at": "2026-12-03",
+      "status": "Outside LLM-centered priority; indexed metadata only; not added to canonical sources."
+    }
+  ],
+  "unverified_candidates": [
+    {
+      "url": "https://x.com/AnthropicAI/status/2128932614069444731",
+      "status": "Original URL discovered from secondary archive/aggregation; direct X reader inaccessible.",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": null
+      },
+      "date": null,
+      "date_evidence": "December 4 date reported by secondary sources, not independently read on X.",
+      "related_primary": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "url": "https://x.com/Sam_McCandlish/status/2128885908955160845",
+      "status": "Linked directly by official Anthropic article; direct X reader inaccessible.",
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": null
+      },
+      "date": null
+    },
+    {
+      "url": "https://www.advanceintelligence.ai/2026-12-04",
+      "status": "Secondary aggregation reports 4.4M X views; /all variant reports 2.3M. Not promoted into X measurements or used to infer growth.",
+      "metrics_source_kind": "third_party_aggregation",
+      "metric_measurement_time": null
+    },
+    {
+      "url": "https://gist.github.com/wuaishare/a17ad727368e33ce9ed7c025e34186d2",
+      "status": "Third-party ingestion log claims 8,003,849 views and its own originalCheckedAt. This agent did not verify original X counters; no canonical platform metric.",
+      "metrics_source_kind": "third_party_aggregation",
+      "metric_measurement_time": null
+    }
+  ],
+  "not_selected": [
+    {
+      "url": "https://www.reddit.com/r/MachineLearning/comments/1ye77n2/this_sub_feels_quite_dead_why_d/",
+      "reason": "Indexed score 110, December 6, but community-meta discussion rather than a scaling paper/report; replies are not evidence for scientific claims."
+    },
+    {
+      "event": "LoopRes and self-rewriting resurfacing",
+      "reason": "Existing 138/377 Reddit and 169258/7700 YouTube observations preserved. Root audits self-rewriting separately."
+    },
+    {
+      "event": "General date-filter searches",
+      "reason": "Searches returned older or irrelevant developer/app pages and unrelated meanings of scaling laws; filter membership does not establish eligibility."
+    },
+    {
+      "event": "YouTube and X discovery",
+      "reason": "Targeted searches did not establish new original-platform eligible video counters or accessible X counters; not evidence that discussion is absent."
+    }
+  ],
+  "limitations": [
+    "Purposeful bounded search, not an exhaustive platform inventory or real-time trend ranking.",
+    "Search-index counters and absolute dates are distinguished from direct-reader relative dates and missing counters.",
+    "Full comment trees, video transcripts, private loss corpora, underlying benchmark runs and model checkpoints were not independently audited.",
+    "Official blogs are lab disclosures or preliminary research notes; their evidence and policy arguments are not treated as established consensus.",
+    "No existing community observation or canonical record was edited by this subtask. Parent must review proposed records and bilingual passages.",
+    "Link and metadata verification succeeded; initial METR reader failure was resolved by direct reopen. X failure and empty YouTube queries remain coverage limits."
+  ],
+  "maintenance_decision": "Recommend two Reddit observations for one event, a version update to cotra2026pretraining, and narrow T6 additions from Kaplan plus the preliminary METR note. Preserve the November 30 correction and all 27 historical platform observations.",
+  "self_editing_cross_review": {
+    "reviewed_at": "2026-12-07",
+    "decision": "Intended index/radar resolution passes; clarify that the 200-problem gate and 490-problem final set are distinct. No technical-body promotion warranted by this audit alone.",
+    "scope": "Read Fan v3 sections 2.2, D.3, E.9, Figure 1/Table 13 context; Reddy 27B methods/results, 32k test and appendices B/C/E. No model rerun or complete raw-artifact audit.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2611.21885v3",
+        "title": "Language Models Can Rewrite Their Own Weights",
+        "authors": ["Jiajun Fan", "Neil He", "Changyi Yang", "Andy Mao", "Xi Zhu", "Chaoran Cheng", "Kaiqu Liang", "Shuaike Shen", "Zetian Li", "Ruihan Guo", "Ge Liu"],
+        "first_published_utc": "2026-11-16T20:55:08Z",
+        "revised_utc": "2026-12-02T04:18:56Z",
+        "version": "v3",
+        "note": "The HTML manuscript title date November 19 is not its arXiv first-submission or v3-revision date."
+      },
+      {
+        "url": "https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/",
+        "title": "Can a Model Edit Its Own Weights? No.",
+        "authors": ["Nishaanth Reddy"],
+        "first_published": "2026-11-29",
+        "last_revised_date": null,
+        "note": "No dated revision history established; the categorical title is not adopted as the review conclusion."
+      }
+    ],
+    "verified": {
+      "editor": "Section 2.2 keeps editor weights unchanged; edits act on requested model runs.",
+      "sessions": "E.9 restarts every session from base weights. Submitted candidates replace the model in use, rather than cumulatively changing an improving editor.",
+      "practice_check": "Of 300 reserved problems, 256 are checked once with two answers each at 4,096 tokens, followed by SUBMIT/WITHDRAW. This is separate from final testing.",
+      "held_out_gate": "First 200 held-out problems at 16,384 tokens, one answer with each of two seed sets; proceed to the distinct 490-problem test only if edited model leads. All three submitted edits pass.",
+      "final_set": "D.3 uses held-out items 500–999 minus 10 exact repeats; 490 problems, eight answers each. Eight paraphrased practice repeats remain; authors report significance survives removing them.",
+      "session8_look": "Two looks prespecified at p<0.0294 each; the first 490×8 already passed, so the second additional eight answers per problem was not run.",
+      "paper_gain": "Session 8: 57.2% to 63.8%, reported +6.6 pp; a selected candidate under this procedure, not a universal edit gain.",
+      "independent_design": "Separate 200-problem DeepScaleR sample, two answers per problem, paired across arms; unavailable original problem IDs prevent exact replay.",
+      "independent_16k": {"budget": 16384, "temperature": 0.6, "presence_penalty": 0, "gain_pp": 4.5, "CI95_pp": [0.5, 8.8]},
+      "independent_32k": {"budget": 32768, "temperature": 0.6, "presence_penalty": 0, "gain_pp": 0.0, "CI95_pp": [-2.8, 2.8], "interpretation": "No detected difference under this condition; not a formal equivalence result."},
+      "token_use_32k": {"base_mean_generated_tokens": 13717, "edited_mean_generated_tokens": 12604, "relative_reduction_approx_percent": 8, "status": "Descriptive; no formal test or end-to-end monetary/latency claim."},
+      "thinking_off": "Also changes temperature from 0.6 to 1.0 and presence penalty from 0 to 1.5, so the arm does not isolate thinking mode.",
+      "limits": "The blog does not fully specify normalization, deduplication order or dataset snapshots for exact sample reconstruction; identical seeds do not ensure identical batched-GPU transcripts."
+    },
+    "suggested_precision_en": "The selected edit passes a reserved-practice check and a separate 200-problem gate before evaluation on 490 other held-out problems, with eight answers each; session 8 stops at the first of two prespecified looks.",
+    "suggested_precision_zh": "选定的编辑先经过保留练习题检查和独立的200题门槛，再在另490道留出题上各生成8个答案；第8次会话在两次预先规定的检验中的第一次即停止。",
+    "conclusion": "Supports a narrow budget-conditioned improvement of a fixed self-generated edit, not cumulative recursive self-improvement; retain uncertainty and cost-accounting limits.",
+    "local_primary_read": "tmp/research-2026-12-07/self-v3.txt"
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "catalog_count": 207,
-  "cited_in_technical_chapters": 191,
+  "catalog_count": 213,
+  "cited_in_technical_chapters": 195,
   "chapters": [
     {
       "file": "01-predictability-budget.md",
@@ -33,16 +33,16 @@
     {
       "file": "05-inference.md",
       "title": "T5　推理预算与搜索：如何把更多计算变成更可靠的答案",
-      "han_characters": 8947,
-      "catalog_sources_cited": 37,
-      "all_external_links": 38
+      "han_characters": 9540,
+      "catalog_sources_cited": 38,
+      "all_external_links": 39
     },
     {
       "file": "06-theory-evaluation.md",
       "title": "第六章　理论与能力评估：幂律为何出现，又能预测什么？",
-      "han_characters": 6513,
-      "catalog_sources_cited": 20,
-      "all_external_links": 20
+      "han_characters": 7282,
+      "catalog_sources_cited": 23,
+      "all_external_links": 23
     },
     {
       "file": "07-multimodal.md",

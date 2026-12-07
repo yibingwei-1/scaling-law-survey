@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "edition": "v0.3.10",
-  "last_successful_search": "2026-12-02",
-  "last_content_update": "2026-12-05",
-  "pdf_content_date": "2026-12-05",
+  "edition": "v0.3.11",
+  "last_successful_search": "2026-12-07",
+  "last_content_update": "2026-12-07",
+  "pdf_content_date": "2026-12-07",
   "coverage": "Representative narrative review; not exhaustive; primary claims not independently reproduced",
   "automation": {
     "id": "scaling-law",
@@ -18,7 +18,7 @@
     "status": "published",
     "visibility": "public",
     "branch": "main",
-    "last_verified": "2026-12-05"
+    "last_verified": "2026-12-07"
   },
   "coverage_limits": [
     "Three X posts lack observable counters; one has a labeled search-index view count",
@@ -72,20 +72,23 @@
     "Reference-corrected curation-gap calibration beyond within-family null thresholds.",
     "Budget internalization under mixed-budget training and complete cost matching; retention replay under equal total compute.",
     "Fusion timing across encoder/data recipes, matched total cost, independent seeds and generated VQA.",
-    "LoopRes2611.31094v2 and self-rewriting2611.21885v2 method/cost audits; November29 independent budget-control experiment is not exact replay.",
-    "METR November30 loss-trend correction: cross-corpus, training-completion dates and resource inputs before capability/productivity inference."
+    "LoopRes: independent training seeds, matched physical adaptation/deployment cost, general instruction following and same-checkpoint adaptive depth.",
+    "Self-editing: publicly reproducible task IDs, independent semantic deduplication, larger budgets and prespecified cost-quality frontier; current independent sample is not exact replay.",
+    "Loss versus capability: held-out evaluation settings, split-specific proxy normalization and causal budget controls for the December4/5 disclosures.",
+    "Cross-entropy optimizer gap: stochastic gradients, standard momentum Adam, finite-dimensional residual model and complete tuning/runtime costs.",
+    "LeVJEPA2612.06223v2 and PreTrainBench need methods, budget and scale-holdout audits before synthesis."
   ],
-  "last_validation_date": "2026-12-05",
-  "source_count": 207,
-  "community_count": 27,
+  "last_validation_date": "2026-12-07",
+  "source_count": 213,
+  "community_count": 29,
   "technical_chapters": 7,
-  "sources_cited_in_technical_chapters": 191,
-  "technical_han_characters": 50118,
+  "sources_cited_in_technical_chapters": 195,
+  "technical_han_characters": 51480,
   "reading_depth_summary": {
-    "正文定向阅读": 159,
+    "正文定向阅读": 163,
     "摘要/引言": 3,
     "摘要/元数据": 31,
-    "官方报告选段": 5,
+    "官方报告选段": 7,
     "全文文字": 9
   },
   "languages": {
@@ -95,17 +98,17 @@
       "zh-CN"
     ],
     "translated_chapters": 12,
-    "translation_reviewed_on": "2026-12-05"
+    "translation_reviewed_on": "2026-12-07"
   },
   "last_search_run": {
-    "date": "2026-12-02",
-    "window_start": "2026-11-02",
+    "date": "2026-12-07",
+    "window_start": "2026-11-18",
     "status": "completed_with_access_limits",
-    "record": "data/maintenance-runs/2026-12-02.json",
+    "record": "data/maintenance-runs/2026-12-07.json",
     "access_limits": [
-      "Representative search throughDecember2; review and build continued later.",
-      "X originals inaccessible and YouTube direct playback unavailable; indexed counters are not live measurements.",
-      "No independent experimental reruns; newest self-editing and LoopRes materials remain queued."
+      "Representative incremental search November18–December7; not exhaustive.",
+      "X original counters inaccessible; no verified eligible new YouTube video. Reddit new counters are indexed snapshots with unknown measurement time, not live metrics.",
+      "No independent experimental reruns. LeVJEPA, PreTrainBench and other protocol-unaudited leads remain queued."
     ]
   },
   "pdf_status": "current"

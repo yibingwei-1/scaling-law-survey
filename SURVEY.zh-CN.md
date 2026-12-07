@@ -1,8 +1,8 @@
 # Scaling Law：问题驱动的技术演化综述
 
-版本 v0.3.10 · 检索与核验截至 2026-12-02 · 中文持续更新版
+版本 v0.3.11 · 检索与核验截至 2026-12-07 · 中文持续更新版
 
-从“能否预测规模收益”到“如何联合分配预训练、后训练与推理预算”。本版含 207 条去重主源和独立社区雷达；属于代表性文献的叙事综合，非穷尽性系统综述，未独立复现实验。
+从“能否预测规模收益”到“如何联合分配预训练、后训练与推理预算”。本版含 213 条去重主源和独立社区雷达；属于代表性文献的叙事综合，非穷尽性系统综述，未独立复现实验。
 
 ![研究问题演化图](figures/evolution-map.png)
 
@@ -80,7 +80,7 @@ flowchart TD
 
 想理解经典争议，先读[可预测性与预算](docs/01-predictability-budget.md)的 Kaplan—Chinchilla—复现链，再读[数据](docs/02-data.md)和[部署成本](docs/03-architecture-deployment.md)。想判断“test-time scaling 是否接棒”，先读[后训练](docs/04-posttraining.md)和[推理时计算](docs/05-inference.md)中的 proposer、verifier 和策略分配，再读[能力评估](docs/06-theory-evaluation.md)与负面结果。想跟踪新工作，先看社区雷达提出了哪个问题，再回到原始证据，最后判断它应改变正文哪一条因果连接。
 
-本文以能够解释转折点的代表研究为核心，不按引用数或社媒曝光机械排序。全文的“当前”“最新”均相对于最近增量检索日期 2026-12-02；阅读范围与未解决问题在各章和元数据中披露。
+本文以能够解释转折点的代表研究为核心，不按引用数或社媒曝光机械排序。全文的“当前”“最新”均相对于最近增量检索日期 2026-12-07；阅读范围与未解决问题在各章和元数据中披露。
 
 
 ---
@@ -847,7 +847,15 @@ Coconut 的结果还需要版本限定。此处读到 2026-08-23 更新的 v4 �
 
 Recurrent Depth 路线把这件事做到模型主体：先得到输入表示 $e=P(x)$，再反复执行共享模块 $s_r=R(e,s_{r-1})$，最后由输出模块产生预测。论文训练了随机递归深度的 3.5B 模型，并采用截断反向传播等方法控制训练成本；推理时可调整递归次数。这引入一个与输出 token 不同的预算轴：同一个位置内部经过多少次计算。[Scaling up Test-Time Compute with Latent Reasoning，§3–4](https://arxiv.org/abs/2502.05171)
 
-权重反复使用能增加每题计算，却不会按比例增加存储知识的独立参数。更深迭代也需要稳定状态动力学，并非想循环多少次就必然进步。因此不能把“计算量相当于某个更大模型”写成“获得了那个大模型同等知识容量”。这条支线的主要问题，已经从怎样采样更多答案，转成怎样训练一种在测试时继续计算仍然有用的内部状态演化。
+#### 让预训练模型学会使用更多内部计算
+
+循环深度还留下一个实际问题：能否通过微调，让预训练模型获得有用的额外内部步骤，而不必重新预训练？LoopRes 把预训练 Transformer 分成前四分之一层、反复执行的中间一半层，以及后四分之一层。若直接对较早循环的输出做注意力，连续迭代的身份可能难以区分，也可能形成绕过后续循环的捷径。它因此把可训练的循环感知 key 与最近若干次循环的有界残差窗口结合；主实验的窗口为一。这使残差路由，而不只是循环次数，成为内部计算如何发挥作用的一部分。[§2、附录 A.1](https://arxiv.org/html/2611.31094v3)
+
+在 Qwen3-1.7B-Base 上，中间一半层执行三遍，按论文的层数代理指标，相当于每个 token 两遍完整模型。经过 12,000 次 SFT 更新，使用最多 32,768 token 的完整回答时，七个数学与代码基准的平均 pass@1 为 55.8%；普通 SFT 在相同更新次数下为 43.2%，训练 24,000 次更新后为 49.5%。后一个对照对齐的是近似的层数乘 token 训练预算，并非实测总硬件成本。不循环、仅加入 attention residuals 的对照为 44.3%，因此这项改动本身不足以解释完整增益。论文还研究了另外五个骨干，但对不小于 4B 的模型更换了基准集合。这些比较支持特定训练配方下的有效预训练模型改造，并未建立普适的缩放指数。[§3.1、表 1、6、14–15](https://arxiv.org/html/2611.31094v3)
+
+推理比较仍要区分两条预算轴。图中的 1K–30K 思考预算会截断推理并强制生成答案；在相同 token 预算下，LoopRes 每个 token 消耗更多内部计算。不同循环深度分别微调，因此结果不证明给同一检查点任意增加循环都能保留收益。报告的 4.8% 训练单步开销，是相对已经循环的普通残差基线，而非普通 SFT，也不是推理延迟测量。评估仍限于 SFT 后的数学与代码；通用指令遵循、RL 交互、自适应深度和独立复现均未确立。由此提出的问题是：如何学习有效的循环状态转移与路由，同时计入改造模型和部署模型的成本。[§3.2、附录 A.2、A.5、B.4 及局限](https://arxiv.org/html/2611.31094v3)
+
+权重反复使用能增加每题计算，却不会按比例增加存储知识的独立参数。进一步迭代需要稳定的状态动力学；增加循环不保证进步。因此不能把“计算量相当于某个更大模型”写成“获得了那个大模型同等知识容量”。这条支线的主要问题，已经从怎样采样更多答案，转成怎样训练一种在测试时继续计算仍然有用的内部状态演化。
 
 ### 8. 失效实验：复杂度、输出协议与知识缺口
 
@@ -880,7 +888,7 @@ flowchart TD
   L --> D
 ~~~
 
-图中的环说明训练计算和推理计算可以互相转化，却不是随意可交换的资源。一次高成本搜索若只帮助一个请求，收益归属推理；若它产生可靠样本并训练出普遍更好的策略，成本可能在未来请求间摊薄。反之，用更多预训练改善参数内知识，不能保证替代当前题目所需的工具调用或组合搜索。预算最优解依赖请求量、任务分布、反馈可用性与错误代价。
+图中的环说明训练计算和推理计算可以互相转化，却不是随意可交换的资源。一次高成本搜索若只帮助一个请求，收益归属推理；若它产生可靠样本并训练出普遍更好的策略，成本可能在未来请求间摊薄。反过来看，用更多预训练改善参数内知识，不能保证替代当前题目所需的工具调用或组合搜索。预算最优解依赖请求量、任务分布、反馈可用性与错误代价。
 
 | 看到的改善 | 首先要排除的混淆 | 能把结论推进一步的对照 |
 |---|---|---|
@@ -963,7 +971,7 @@ Michaud 等的 *Quantization Model* 与这条路线在问题上相接：如果�
 
 这个结果的意义不是“指数普遍翻倍”，而是给出一个干预预测：改变目标相对于初始表示的难度，特征学习对指数的收益应该发生变化。论文以圆周上具有不同 Fourier 谱的目标函数和非线性 MLP 检验这点，再考察视觉任务。对某些实验，理论很好描述了动态；在 CIFAR-5M 后期，实际网络改善仍比理论预测更快，显示当前特征组合模型还没有覆盖全部机制。[同文，§5–6](https://arxiv.org/abs/2409.17858v2)
 
-它同时改变了与[第一章](docs/01-predictability-budget.md)的联系：如果方法干预能改变时间指数，原先的参数—训练时长最优分配就需要重新求解，不能只把旧曲线向下平移。尚未解决的部分包括交叉熵、Adam 等自适应优化器，以及有限深网能够创造超出初始特征张成空间的表示。当前理论研究应被理解为逐步缩小机制缺口，而非已经从第一原理推导出前沿 LLM 的预算配方。
+它同时改变了与[第一章](docs/01-predictability-budget.md)的联系：如果方法干预能改变时间指数，原先的参数—训练时长最优分配就需要重新求解，不能只把旧曲线向下平移。将这一特征学习模型推广到交叉熵、Adam 等自适应优化器，以及能够创造初始特征张成空间之外表征的有限深层网络，仍是未解决的问题；下文受限的优化器机制处理的是这一缺口的另一个部分。当前理论研究应被理解为逐步缩小机制缺口，而非已经从第一原理推导出前沿 LLM 的预算配方。
 
 | 解释路线 | 产生幂律的对象 | 可检验预测 | 仍然缺少什么 |
 |---|---|---|---|
@@ -971,6 +979,12 @@ Michaud 等的 *Quantization Model* 与这条路线在问题上相接：如果�
 | 分辨率／谱模式 | 未解析的表示方向 | 改变数据几何与目标谱应改变指数 | 训练中表示的演化 |
 | 训练动力学 | 有限时间与有限资源共同限制 | 时间、样本和模型瓶颈可以不对称 | 更一般的网络与优化器 |
 | 特征学习 | 训练改变有效核与学习方向 | 初始表示较难的任务可能改变指数 | 现代 LLM 的定量、事前预测 |
+
+#### 为什么优化器会改变长尾产生的规模规律
+
+特征学习的解释仍留下另一个问题：在交叉熵下，优化器如何与语言式的频率不平衡相互作用？Benhaim、Bach 和 Kunstner 在输入、输出均服从 Zipf 分布的线性二元语言模型上，研究确定性的梯度下降与符号下降。他们将梯度下降化为渐近等价的指数流；符号归一化去掉了输入频率因子，因而缓解稀有上下文的学习延迟。这在曲线拟合之外提供了一个机制，同时保留了刻意简化的模型。[Benhaim 等，2026，§§2–4](https://arxiv.org/html/2612.02334v1)
+
+这里必须区分单次训练轨迹与针对不同预算调优得到的包络线。在均匀初始化下，当目标相对误差趋近于零，梯度下降的维度指数趋近于二。在额外的均匀残差近似下，当 $T$ 远大于 $\log(d)$ 时，符号下降的相对超额损失满足 $r(T)\sim\log(d)/(12T^2)$；$d$ 表示词表大小。其步长依赖目标训练步数，所报告的比较还包含针对各训练预算分别进行的搜索。合成数据和 OpenWebText 二元词频实验支持这些趋势，却没有建立 Transformer 的训练规律。随机梯度、动量、深度、调参成本和残差假设，都阻止我们把这种迭代次数优势直接换算成 Adam 的计算节省。[同上，§5、附录 A](https://arxiv.org/html/2612.02334v1)
 
 #### 深度的另一种收益：选择性检索与层间误差抵消
 
@@ -993,6 +1007,12 @@ GPT-4 技术报告提供了一个有价值的桥梁实验。研究者用较小�
 Du 等进一步问：固定训练条件以后，loss 是否比参数量更适合作为能力的坐标？他们在固定语料组成、tokenizer 和架构族下，训练不同大小、不同 token 数的模型，并观察中间 checkpoint。许多任务的性能点按 loss 排列以后，比按模型大小排列更接近共同趋势。这弥补了“较小但训练充分的模型可能超过较大模型”给参数轴带来的混淆；它说明参数量不是学习程度的充分统计量。[Du 等，2024，§2](https://arxiv.org/abs/2403.15796v3)
 
 但这个坐标有条件：论文自己的局限部分指出，不同 tokenizer、不同语料的 loss 数值不能直接比较；架构和优化器也没有被全面扫描。它研究的是提示下的任务表现，不能自动涵盖经过不同微调、RL 或搜索流程的系统。于是，下一步不是寻找一个万能 loss 阈值，而是明确哪些条件固定时，loss 可以可靠地压缩模型状态。
+
+#### 何时损失预测不能再充当能力上界？
+
+Anthropic 12月4日的回应进一步区分了预测预训练模型与界定其最终能力。Kaplan 报告 Claude 3.5、3.6 和 3.7 Sonnet 的基座损失几乎相同，内部 AECI 得分却不同；后训练与配方变化因此也属于测量对象。这项披露支持同时检查损失与最终任务评测，同时保留损失在指定配方内的预测价值。证据并非受控的跨机构比较：语料与单位不同，部分检查点接近最终版，时间轴混合内部与公开发布日期，而且 Claude 的最佳内部评测设置与 OpenAI 的公开设置并不匹配。[Kaplan，2026](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
+
+METR 研究者12月5日的研究笔记提出一种解释候选：用基座损失与典型输出 token 用量共同拟合 ECI。在提供后续模型已测得的损失与 token 用量代理后，对其 ECI 的回顾性留出预测优于仅按日期拟合的基线，但 token 数不能表示推理效率，预测变量间的相关性也使分解不确定。这是观察性关联，不是因果性的预算分配定律，也不是预训练与推理之间的通用兑换率。该笔记属于初步研究，不一定代表 METR 的机构立场。下一步应检验，更好的推理指标、独立模型留出和受控评测预算能否保留这一解释。[Kinniment、Shetty 与 Goodrich，2026](https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/)
 
 ### 6.6 涌现争论：评分函数、随机基线与预测边界
 
@@ -1241,7 +1261,7 @@ Figure 在 2026-09-17 的 Helix 2.5 报告，把采集问题扩展到人类经�
 
 社区的作用是暴露研究者和使用者尚未解决的问题。技术结论仍需回到论文、作者代码和官方报告：高观看量说明传播广，不能证明方法正确；讨论激烈也不等于结论已被独立复现。完整字段见 [community.json](sources/community.json)，检索轨迹及未纳入线索见 [community-search-log.md](sources/community-search-log.md)。
 
-9月至11月增补后共有24条；12月2日新增两个研究事件的三条平台观察，累计27条。旧计数保留原日期，增补内容见第6–8、10–13节。
+9月至11月增补后共有24条；12月2日新增两个研究事件的三条平台观察，12月7日再增一个事件的两条观察，累计29条。旧计数保留原日期，增补内容见第6–8、10–14节。
 
 ### 1. 如何操作化“讨论度高”
 
@@ -1395,9 +1415,17 @@ X 发布帖返回 403；[作者访谈](https://www.cognitiverevolution.ai/the-ne
 
 OpenAI 11月22日披露内部代码留出集上的预训练损失；METR 11月24日据此讨论进展。其11月30日修订已把“约7倍”改为依赖拟合的约4–10倍，并加入既有研究集中部署的解释。这是随日历时间变化的损失斜率，不能直接解释为能力或AI生产率倍数。仍需其他语料、训练完成日期和资源投入，METR亦未就预测含义形成共识。 [METR, 11月30日修订](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
 
-自改权重论文与11月29日独立实验进入待深读队列：后者报告16k预算下可复现局部收益，32k下差异消失；关闭thinking的比较还同时改变采样参数。它使用自己的DeepScaleR样本，不能称为原实验精确重放，也不否定所有权重编辑。正文暂不将摘要或未审完复现提升为普遍结论。 [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [独立实验](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
+12月2日时，自改权重论文与11月29日独立实验仍待深读。后者报告16k预算下的局部收益及32k下的零观测差值；关闭思考的比较还改变了采样参数。它采用另一份 DeepScaleR 样本，不能视为精确重放原实验，也不能否定所有权重编辑。当时尚未完成复现协议审阅，故未写成普遍结论。 [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [独立实验](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
 
 检索截止12月2日；版本与双语复核在此后继续。索引指标保留原始观测日期。
+
+### 14. 12月7日：一次损失披露，两条讨论样本
+
+本轮搜索中，两条12月4日讨论 Anthropic 损失披露的 Reddit 帖分别显示索引分数385和284。它们是同一研究事件的两次观察，并非独立验证。原帖页面未返回数字计数，只显示无法锚定的相对时间；索引计数的实际测量时间未知。既有27条观察保持原样。[r/Anthropic](https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/) · [r/ClaudeCode](https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/)
+
+METR 12月4日更新加入 Anthropic 的损失序列，并保留11月30日的修订。语料不同，不能直接比较损失高低。新讨论把问题从哪条曲线更低推进到指标测量了哪个训练阶段和评测设置；12月5日的初步笔记仍是待检验的解释。X 原帖未能读取，YouTube 搜索未取得可核验且达到阈值的新视频；访问限制或空搜索都不能证明没有新材料。[METR，12月4日更新](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) · [12月5日笔记](https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/)
+
+12月7日的定向阅读补完了此前自编辑待查项。Fan 等的编辑器保持冻结，测试的是修改后的副本；第二套协议的各次会话均从基座重新开始。所报16,384 token 下6.6个百分点的收益，经过练习集筛选及200题门控，再在另一组490题上作最终评测；第8次会话使用预先规定的序贯查看规则。Reddy 的独立抽样实验在16k下得到4.5个百分点增益，在32k下差值为0.0个百分点（95%区间−2.8至2.8）；后者不是等效性检验。32k下编辑模型的生成 token 约少8%，仅作描述性报告；关闭思考的比较还改变了解码参数。这些结果限定了依赖预算的编辑效果，既非完全复现，也没有证明累积式递归改进。两条记录纳入证据索引与雷达。[Fan 等，v3](https://arxiv.org/html/2611.21885v3) · [Reddy，11月29日](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
 
 
 ---
@@ -1699,6 +1727,7 @@ Problem 框给出当前方法留下的具体矛盾；Solution 框压缩机制；
 | 2026 | [Advancement or Acceleration? How Data Curation Improves LLM Training](https://arxiv.org/abs/2610.36983) | 正文定向阅读 | v2 / 论文/预印本 | [02](docs/02-data.md) |
 | 2026 | [Ambiguous Fits: The Rashomon Effect and Challenges in Scaling Law Estimation](https://arxiv.org/abs/2610.34514) | 正文定向阅读 | v1 / 论文/预印本 | [01](docs/01-predictability-budget.md) |
 | 2026 | [Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy](https://arxiv.org/abs/2611.26172) | 正文定向阅读 | v1 / 论文/预印本 | [05](docs/05-inference.md) |
+| 2026 | [Can a Model Edit Its Own Weights? No.](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights) | 正文定向阅读 | 网页观测版 / 技术文章 | 索引／待深入综合 |
 | 2026 | [Capability Scaling-Down Laws for LLM Compression](https://arxiv.org/abs/2610.02462) | 正文定向阅读 | v1 / 论文/预印本 | [03](docs/03-architecture-deployment.md) |
 | 2026 | [Curriculum Reinforcement Learning Can Incentivize Reasoning Capacity in LLMs Beyond the Base Model](https://arxiv.org/abs/2606.22317) | 正文定向阅读 | v1 / 论文/预印本 | [04](docs/04-posttraining.md) |
 | 2026 | [Emergent Inverse-Depth Scaling From Nonlinearity In Attention](https://arxiv.org/abs/2610.11063) | 正文定向阅读 | v1 / 论文/预印本 | [06](docs/06-theory-evaluation.md) |
@@ -1718,12 +1747,15 @@ Problem 框给出当前方法留下的具体矛盾；Solution 框压缩机制；
 | 2026 | [Inference-Time Scaling in Diffusion Models through Iterative Partial Refinement](https://arxiv.org/abs/2605.19317) | 摘要/元数据 | v1 / 论文/预印本 | [07](docs/07-multimodal.md) |
 | 2026 | [Interpreting a recent acceleration in pretraining loss](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss) | 官方报告选段 | 见元数据 / 技术文章 | 索引／待深入综合 |
 | 2026 | [IronMind: Scaling Humanoid Dexterous Manipulation via Camera-Space Ego-Centric Pretraining](https://arxiv.org/abs/2609.39403) | 正文定向阅读 | v1 / 论文/预印本 | 索引／待深入综合 |
+| 2026 | [Language Models Can Rewrite Their Own Weights](https://arxiv.org/abs/2611.21885) | 正文定向阅读 | v3 / 论文/预印本 | 索引／待深入综合 |
 | 2026 | [Li²SAO: Lifting Light Single-Rollout Asynchronous RL Optimization via Group-Relative Actor-Critic Bootstrapping](https://arxiv.org/abs/2610.40726) | 正文定向阅读 | v2 / 论文/预印本 | [04](docs/04-posttraining.md) |
+| 2026 | [Measuring model capabilities for pacing the frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) | 官方报告选段 | 见元数据 / 技术文章 | [06](docs/06-theory-evaluation.md) |
 | 2026 | [Mixed Precision Scaling Laws for Quantized Pretraining](https://arxiv.org/abs/2610.17637) | 正文定向阅读 | v1 / 论文/预印本 | [03](docs/03-architecture-deployment.md) |
 | 2026 | [More Than Seeing: Vision as Scalable Anchors in Native Multimodal Pre-Training](https://arxiv.org/abs/2610.19443) | 正文定向阅读 | v1 / 论文/预印本 | 索引／待深入综合 |
 | 2026 | [Negative-Only Policy Optimization for One-Sided Verifiable Rewards](https://arxiv.org/abs/2611.17287) | 正文定向阅读 | v1 / 论文/预印本 | [04](docs/04-posttraining.md) |
 | 2026 | [Neurons as an Interpretable Basis](https://www.goodfire.com/research/neurons-as-an-interpretable-basis) | 正文定向阅读 | 网页观测版 / 报告 | 索引／待深入综合 |
 | 2026 | [On the Limits of Scale: Inverse Scaling in Vision-Language Models](https://arxiv.org/abs/2610.27360) | 正文定向阅读 | v1 / 论文/预印本 | [07](docs/07-multimodal.md) |
+| 2026 | [OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.](https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies) | 官方报告选段 | 见元数据 / 论文/预印本 | [06](docs/06-theory-evaluation.md) |
 | 2026 | [Paired Multimodal Scaling Laws](https://arxiv.org/abs/2609.36263) | 正文定向阅读 | v1 / 论文/预印本 | [07](docs/07-multimodal.md) |
 | 2026 | [Planned Test-Time Scaling with Coordinated Reasoning Paths](https://arxiv.org/abs/2609.27374) | 正文定向阅读 | v1 / 论文/预印本 | [05](docs/05-inference.md) |
 | 2026 | [Quantifying construct validity in large language model evaluations](https://arxiv.org/abs/2602.15532) | 正文定向阅读 | v1 / 论文/预印本 | [06](docs/06-theory-evaluation.md) |
@@ -1741,9 +1773,11 @@ Problem 框给出当前方法留下的具体矛盾；Solution 框压缩机制；
 | 2026 | [Scaling Vision-Language Models Is Not Enough to Mitigate Bias](https://arxiv.org/abs/2607.28211) | 正文定向阅读 | v1 / 论文/预印本 | [07](docs/07-multimodal.md) |
 | 2026 | [Test-Time Compute Scales Better with Parallel Agent Teams](https://arxiv.org/abs/2611.09798) | 正文定向阅读 | v1 / 论文/预印本 | [05](docs/05-inference.md) |
 | 2026 | [Test-Time Scaling in Reasoning LLMs: Inference Regimes, Evaluation, and Reproducibility](https://arxiv.org/abs/2608.04001) | 正文定向阅读 | v2 / 论文/预印本 | [05](docs/05-inference.md) |
+| 2026 | [The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent](https://arxiv.org/abs/2612.02334) | 正文定向阅读 | v1 / 论文/预印本 | [06](docs/06-theory-evaluation.md) |
 | 2026 | [Thinking Long, but Short: Stable Sequential Test-Time Scaling for Large Reasoning Models](https://arxiv.org/abs/2601.09855) | 正文定向阅读 | v1 / 论文/预印本 | [05](docs/05-inference.md) |
 | 2026 | [Unbundling Multimodal Vision Encoding](https://arxiv.org/abs/2611.17334) | 正文定向阅读 | v1 / 论文/预印本 | [07](docs/07-multimodal.md) |
 | 2026 | [Universal scaling law](https://arxiv.org/abs/2611.35517) | 正文定向阅读 | v1 / 论文/预印本 | [01](docs/01-predictability-budget.md) |
+| 2026 | [Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals](https://arxiv.org/abs/2611.31094) | 正文定向阅读 | v3 / 论文/预印本 | [05](docs/05-inference.md) |
 | 2026 | [What Is a Repeated Token Worth? The Scaling Geometry of Multi-Epoch Pretraining](https://arxiv.org/abs/2610.05591) | 正文定向阅读 | v1 / 论文/预印本 | [02](docs/02-data.md) |
 | 2026 | [When Does Test-Time Search Help World Action Models? An Empirical Audit of Candidate Selection and Simulator Integrity](https://arxiv.org/abs/2610.41970) | 正文定向阅读 | v3 / 论文/预印本 | [07](docs/07-multimodal.md) |
 | 2026 | [Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training](https://arxiv.org/abs/2610.40362) | 正文定向阅读 | v2 / 论文/预印本 | [01](docs/01-predictability-budget.md) |

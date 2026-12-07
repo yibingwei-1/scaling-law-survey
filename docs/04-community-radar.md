@@ -4,7 +4,7 @@
 
 社区的作用是暴露研究者和使用者尚未解决的问题。技术结论仍需回到论文、作者代码和官方报告：高观看量说明传播广，不能证明方法正确；讨论激烈也不等于结论已被独立复现。完整字段见 [community.json](../sources/community.json)，检索轨迹及未纳入线索见 [community-search-log.md](../sources/community-search-log.md)。
 
-9月至11月增补后共有24条；12月2日新增两个研究事件的三条平台观察，累计27条。旧计数保留原日期，增补内容见第6–8、10–13节。
+9月至11月增补后共有24条；12月2日新增两个研究事件的三条平台观察，12月7日再增一个事件的两条观察，累计29条。旧计数保留原日期，增补内容见第6–8、10–14节。
 
 ## 1. 如何操作化“讨论度高”
 
@@ -158,6 +158,14 @@ X 发布帖返回 403；[作者访谈](https://www.cognitiverevolution.ai/the-ne
 
 OpenAI 11月22日披露内部代码留出集上的预训练损失；METR 11月24日据此讨论进展。其11月30日修订已把“约7倍”改为依赖拟合的约4–10倍，并加入既有研究集中部署的解释。这是随日历时间变化的损失斜率，不能直接解释为能力或AI生产率倍数。仍需其他语料、训练完成日期和资源投入，METR亦未就预测含义形成共识。 [METR, 11月30日修订](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
 
-自改权重论文与11月29日独立实验进入待深读队列：后者报告16k预算下可复现局部收益，32k下差异消失；关闭thinking的比较还同时改变采样参数。它使用自己的DeepScaleR样本，不能称为原实验精确重放，也不否定所有权重编辑。正文暂不将摘要或未审完复现提升为普遍结论。 [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [独立实验](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
+12月2日时，自改权重论文与11月29日独立实验仍待深读。后者报告16k预算下的局部收益及32k下的零观测差值；关闭思考的比较还改变了采样参数。它采用另一份 DeepScaleR 样本，不能视为精确重放原实验，也不能否定所有权重编辑。当时尚未完成复现协议审阅，故未写成普遍结论。 [Fan et al.](https://arxiv.org/abs/2611.21885v2) · [独立实验](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)
 
 检索截止12月2日；版本与双语复核在此后继续。索引指标保留原始观测日期。
+
+## 14. 12月7日：一次损失披露，两条讨论样本
+
+本轮搜索中，两条12月4日讨论 Anthropic 损失披露的 Reddit 帖分别显示索引分数385和284。它们是同一研究事件的两次观察，并非独立验证。原帖页面未返回数字计数，只显示无法锚定的相对时间；索引计数的实际测量时间未知。既有27条观察保持原样。[r/Anthropic](https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/) · [r/ClaudeCode](https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/)
+
+METR 12月4日更新加入 Anthropic 的损失序列，并保留11月30日的修订。语料不同，不能直接比较损失高低。新讨论把问题从哪条曲线更低推进到指标测量了哪个训练阶段和评测设置；12月5日的初步笔记仍是待检验的解释。X 原帖未能读取，YouTube 搜索未取得可核验且达到阈值的新视频；访问限制或空搜索都不能证明没有新材料。[METR，12月4日更新](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) · [12月5日笔记](https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/)
+
+12月7日的定向阅读补完了此前自编辑待查项。Fan 等的编辑器保持冻结，测试的是修改后的副本；第二套协议的各次会话均从基座重新开始。所报16,384 token 下6.6个百分点的收益，经过练习集筛选及200题门控，再在另一组490题上作最终评测；第8次会话使用预先规定的序贯查看规则。Reddy 的独立抽样实验在16k下得到4.5个百分点增益，在32k下差值为0.0个百分点（95%区间−2.8至2.8）；后者不是等效性检验。32k下编辑模型的生成 token 约少8%，仅作描述性报告；关闭思考的比较还改变了解码参数。这些结果限定了依赖预算的编辑效果，既非完全复现，也没有证明累积式递归改进。两条记录纳入证据索引与雷达。[Fan 等，v3](https://arxiv.org/html/2611.21885v3) · [Reddy，11月29日](https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/)

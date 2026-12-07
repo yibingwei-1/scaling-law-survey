@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-07",
+  "window": {
+    "start": "2026-11-18",
+    "end": "2026-12-07",
+    "priority_after": "2026-12-02"
+  },
+  "baseline_edition": "v0.3.10",
+  "scope": "T4 post-training/RL and T5 inference/agents; adjacent T7 candidates queued",
+  "method": "Primary metadata/history checks; LoopRes v2–v3 HTML text comparison and targeted v3 methods/results/cost audit. No independent training, inference, proof audit or code execution.",
+  "local_context_read": [
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-12-02-frontier.json",
+    "docs/en/05-inference.md recurrent-depth section"
+  ],
+  "query_batches": [
+    {
+      "date": "2026-12-07",
+      "queries": [
+        "site:arxiv.org \"test-time scaling\" after:2026-12-02 before:2026-12-08",
+        "site:arxiv.org \"reinforcement learning\" \"scaling\" after:2026-12-02 before:2026-12-08",
+        "site:arxiv.org \"agent\" \"compute\" after:2026-12-02 before:2026-12-08"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "queries": [
+        "\"test-time\" \"scaling\" after:2026-11-18 before:2026-12-08 -site:reddit.com -site:youtube.com",
+        "site:thinkingmachines.ai \"reinforcement\" after:2026-11-18 before:2026-12-08",
+        "site:research.google/blog \"reasoning\" after:2026-12-02 before:2026-12-08"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "queries": [
+        "\"Commitment tuning\" \"December 4\" \"2026\"",
+        "site:arxiv.org/abs/2612 \"reasoning\" \"compute\"",
+        "site:arxiv.org/abs/2612 \"scaling\" \"language\""
+      ]
+    }
+  ],
+  "access_and_coverage_limits": [
+    "Search date filters returned older and peripheral material; the bounded queries do not establish exhaustive coverage or an absence of other new work.",
+    "arXiv metadata/history for the five exact URLs below were accessible. LoopRes v2/v3 full HTML files were accessible and text-extracted into ignored tmp/research-2026-12-07/frontier; no third-party full text is included in this evidence file.",
+    "No direct X, Reddit or YouTube inspection was performed by this subtask; platform observations are handled by the community subtask. No live engagement metric or popularity claim is made.",
+    "LoopRes repository is linked by the paper; repository, weights and runtime were not inspected or executed. No independent reproduction search was completed in this bounded follow-up."
+  ],
+  "existing_source_checks": [
+    {
+      "url": "https://arxiv.org/abs/2611.26172",
+      "title": "Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy",
+      "authors": [
+        "Ilia Zavidnyi",
+        "Alexander Kovrigin",
+        "Arina Puchkova",
+        "Kirill Gelvan",
+        "Sergey Titov"
+      ],
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-19T14:20:41Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-07",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "No newer version visible; prior targeted audit was not repeated."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35529",
+      "title": "Endogenous Forgetting in RL Post-Training",
+      "authors": [
+        "Jingyan Shen",
+        "Stephanie Milani",
+        "Akshay Krishnamurthy",
+        "Jordan T. Ash"
+      ],
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-26T04:31:05Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-07",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "No newer version visible; prior targeted audit was not repeated."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.31094",
+      "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+      "latest_version_verified": "v3",
+      "first_published_utc": "2026-11-23T17:38:43Z",
+      "last_revised_utc": "2026-12-03T17:13:20Z",
+      "previous_queued_version": "v2",
+      "previous_version_utc": "2026-11-24T17:16:14Z",
+      "checked_on": "2026-12-07",
+      "reading_depth": "full_text_targeted",
+      "body_change": true,
+      "note": "Deepens previously queued source. The doubled-step SFT control and its49.5/55.8 scores already appear in v2; do not present them as a new Dec3 experiment."
+    }
+  ],
+  "recommended_body_additions": [
+    {
+      "source_record": {
+        "id": "zhao2026loopres",
+        "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+        "authors": [
+          "Xuanlei Zhao",
+          "Hailun Xu",
+          "Kai Wang",
+          "Yang Luo",
+          "Yingxuan Ren",
+          "Zirui Zhu",
+          "Yuxuan Lou",
+          "Kun Xu",
+          "Yan Wang",
+          "Kanchan Sarkar",
+          "Yang You"
+        ],
+        "year": 2026,
+        "date": "2026-11-23",
+        "first_published": "2026-11-23",
+        "first_published_date": "2026-11-23",
+        "first_published_utc": "2026-11-23T17:38:43Z",
+        "last_revised_date": "2026-12-03",
+        "last_revised_utc": "2026-12-03T17:13:20Z",
+        "type": "paper",
+        "branch": [
+          "T5",
+          "T3"
+        ],
+        "version": "v3",
+        "version_read": "v3",
+        "latest_version_verified": "v3",
+        "verification_date": "2026-12-07",
+        "reading_depth": "full_text_targeted",
+        "independent_replication": false,
+        "url": "https://arxiv.org/abs/2611.31094",
+        "full_text_url": "https://arxiv.org/html/2611.31094v3",
+        "synthesis_status": "proposed",
+        "problem": "循环共享权重能增加内部深度，但从预训练模型微调成循环模型往往收益有限；朴素注意力残差难以区分连续迭代，且允许绕过较晚循环。",
+        "insight": "有效循环计算不仅取决于迭代次数，也取决于不同循环输出的身份和信息路由；循环感知 key 与有界最近循环窗口提供结构约束。",
+        "method": "Split pretrained layers into one-quarter prelude, middle-half recurrent core, one-quarter coda; core has two blocks. A trainable loop-aware key supplements content-based keys; residual window W=1 in main experiments. L=3/7 core loops correspond to 2/4 full-model layer passes per token. Each setting is finetuned separately; every token runs its configured L loops in training and inference. Six backbones across Qwen3, Qwen3.5 and Llama3.2; eight reimplemented loop baselines on the same pretrained backbones. Main SFT uses 12,000 updates, batch16 packed sequences×16,384tokens, AdamW3e-5. Qwen3-1.7B uses572K filtered teacher samples/3.1Btokens regenerated withQwen3-8B; other backbones use Qwen3-235B-A22B replies. Final checkpoint evaluation uses temperature.6/top-p.95/top-k20/max32,768tokens; pass@1 averaged across problem samples.",
+        "result": "Qwen3-1.7B Table1 seven-benchmark mean: SFT43.2, LoopRes2×55.8, LoopRes4×57.8. The2× result is +12.6 percentage points or29.1% relative, not29.1points. Table15 doubled-step SFT24k gives49.5 versus LoopRes12k55.8 under approximately matched layer-token training compute. Table14 non-looped SFT+AttnRes44.3. Larger4B/8B/30B-A3B use five harder benchmarks, yielding means36.6→45.8,42.9→51.5,55.1→60.6. The main aggregate is not one common nine-task mean across all six models. Table2 training-step overhead +4.8% and peak activationmemory+.7% are relative to plain residual with loops already present at16k sequence length.",
+        "limitation": "Compute is explicitly a layer-traversal-per-token proxy; hardware time, attention context costs, routing overhead and end-to-end adaptation+deployment cost are not all equalized. Doubled-step SFT controls approximate training budget only, while inference still uses one pass/token versus LoopRes two. Fixed-depth settings are separately trained; do not infer arbitrary-depth extrapolation from one checkpoint. Thinking-budget curves truncate reasoning and force answers, unlike full-reply tables. Same token caps are not same internal compute. Baselines are adapted/reimplemented on pretrained backbones, sometimes changing original objectives/gates, not the original from-scratch models. Math/code SFT only; general instruction following, RL and adaptive loop depth not established. No training-seed confidence interval or independent reproduction established in inspected sections.",
+        "sections_read": "arXiv metadata/history; v3 §2 architecture/mechanism, §3.1–3.5 selected results/ablations; Tables1–6; AppendixA.1/A.2 baseline protocol, A.3 data, A.4 training, A.5 evaluation; B.3–B.4 captions/protocol; C.1–C.4 andTables13–15; limitations. Compared v2/v3 extracted text and directly checked v2 doubled-SFT appendix. No complete figure-pixel or code audit.",
+        "changes_existing_conclusion": "Extends the existing recurrent-depth branch from training a recurrent architecture toward adapting pretrained checkpoints: structural residual routing can make additional internal passes useful under one SFT recipe, with separate training and inference cost controls. Does not overturn the chapter's conditional scaling conclusion.",
+        "reproducibility": {
+          "author_repository_url": "https://github.com/NUS-HPC-AI-Lab/LoopRes",
+          "repository_status": "URL printed in primary paper; repository not inspected or executed this run.",
+          "independent_replication_found": false,
+          "independent_replication_scope": "Not established; no exhaustive reproduction search."
+        }
+      },
+      "decision": "One bounded addition to T5§7 after the recurrent-depth paragraph; upgrade prior queue only after final bilingual/citation review. No second narrative addition recommended.",
+      "placement": "docs/en/05-inference.md and docs/05-inference.md §7, after Recurrent Depth/Huginn and before branch synthesis.",
+      "proposal_en": "Recurrent depth leaves a practical question: can a pretrained model acquire useful extra internal steps through finetuning, without repeating pretraining? LoopRes splits a pretrained Transformer into a quarter-depth prelude, a shared middle half, and a quarter-depth coda. Simply applying attention over earlier loop outputs can blur the identity of successive iterations and create shortcuts around later loops. Its proposed remedy combines a trainable loop-aware key with attention to sources within a bounded window of recent loops; the main experiments use a window of one. This makes residual routing, rather than only the number of loops, part of the mechanism for spending internal compute. [§2 and Appendix A.1](https://arxiv.org/html/2611.31094v3)\n\nOn Qwen3-1.7B-Base, three passes through the middle half give two full-model passes per token under the paper’s layer-count proxy. With full replies up to 32,768 tokens after 12,000 SFT updates, the average pass@1 across seven math and code benchmarks is 55.8%, versus 43.2% for ordinary SFT with the same updates and 49.5% for SFT trained for 24,000 updates. The latter matches the approximate layer-token training budget, not measured total hardware cost. Applying attention residuals without looping reaches 44.3%, so that control does not explain the full gain. The paper also studies five other backbones, but changes the benchmark set for models at or above 4B. These comparisons support useful pretrained-model adaptation under the tested recipe; they do not establish a universal scaling exponent. [§3.1, Tables 1, 6, 14–15](https://arxiv.org/html/2611.31094v3)\n\nThe inference comparison still needs two separate budget axes. The plotted 1K–30K thinking budgets truncate reasoning and force an answer; equal token budgets give LoopRes more internal computation per token. Different loop depths are finetuned as separate settings, so the results do not show that arbitrarily adding loops to one checkpoint preserves gains. The reported 4.8% training-step overhead is relative to an already-looped plain-residual baseline, not ordinary SFT, and is not an inference latency measurement. Evaluation remains math/code after SFT: general instruction following, RL interaction, adaptive depth, and independent reproduction remain unestablished. The resulting research question is how to learn useful recurrent state transitions and routing while accounting for both adaptation and deployment cost. [§3.2, Appendix A.2, A.5, B.4 and Limitations](https://arxiv.org/html/2611.31094v3)",
+      "proposal_zh": "循环深度还留下一个实际问题：能否通过微调，让预训练模型获得有用的额外内部步骤，而不必重新预训练？LoopRes 把预训练 Transformer 分成前四分之一层、反复执行的中间一半层，以及后四分之一层。若直接对较早循环的输出做注意力，连续迭代的身份可能难以区分，也可能形成绕过后续循环的捷径。它因此把可训练的循环感知 key 与最近若干次循环的有界残差窗口结合；主实验的窗口为一。这使残差路由，而不只是循环次数，成为内部计算如何发挥作用的一部分。[§2、附录 A.1](https://arxiv.org/html/2611.31094v3)\n\n在 Qwen3-1.7B-Base 上，中间一半层执行三遍，按论文的层数代理指标，相当于每个 token 两遍完整模型。经过 12,000 次 SFT 更新，使用最多 32,768 token 的完整回答时，七个数学与代码基准的平均 pass@1 为 55.8%；普通 SFT 在相同更新次数下为 43.2%，训练 24,000 次更新后为 49.5%。后一个对照对齐的是近似的层数乘 token 训练预算，并非实测总硬件成本。不循环、仅加入 attention residuals 的对照为 44.3%，因此这项改动本身不足以解释完整增益。论文还研究了另外五个骨干，但对不小于 4B 的模型更换了基准集合。这些比较支持特定训练配方下的有效预训练模型改造，并未建立普适的缩放指数。[§3.1、表 1、6、14–15](https://arxiv.org/html/2611.31094v3)\n\n推理比较仍要区分两条预算轴。图中的 1K–30K 思考预算会截断推理并强制生成答案；token 预算相同时，LoopRes 每个 token 消耗更多内部计算。不同循环深度分别微调，因此结果不证明给同一检查点任意增加循环都能保留收益。报告的 4.8% 训练单步开销，是相对已经循环的普通残差基线，而非普通 SFT，也不是推理延迟测量。评估仍限于 SFT 后的数学与代码；通用指令遵循、RL 交互、自适应深度和独立复现均未确立。由此提出的问题是：如何学习有效的循环状态转移与路由，同时计入改造模型和部署模型的成本。[§3.2、附录 A.2、A.5、B.4 及局限](https://arxiv.org/html/2611.31094v3)",
+      "evidence_locator": [
+        "§2.1–2.4/A.1: quarter/half/quarter architecture, loop-aware key, recent-loop window, compute convention.",
+        "§3.1 andA.2–A.5: separately configured training, common recipe, teacher data, sampling/forced-answer distinction.",
+        "Tables1/14/15:43.2,44.3,49.5,55.8 controls; Table15 control already in v2.",
+        "Table2:training time1976.6ms versus1886.3ms, relative to already-looped plain residual; no inference latency claim.",
+        "B.4/C.4:equal-token versus decode-compute axes; larger-model comparison is not an equal-training-cost control.",
+        "Limitations/futurework:math/code SFT; RL/adaptive depth not tested."
+      ],
+      "version_comparison": [
+        "v3 adds same-token-budget panels (B.4), token efficiency Table4, non-looped AttnRes control (C.2/Table14), and4B-loop versus8B plot (C.4).",
+        "v2 already contains doubled-SFT24k control, same49.5mean; v3 retitles it matched training compute and removes v2's explicit store-size wording. Treat as reframing, not new numerical evidence.",
+        "Evaluation prose changes1,493 held-out conversations to1,000 evaluation samples and approximately1,000 to500 samples perbenchmark. v3 AppendixA.5 gives actual total samples350–800 depending benchmark, not uniform500.",
+        "v3 cross-references contain apparent caption/table numbering inconsistencies: C.1 textpointsTable14 thoughHuginnvariantsareTable13; C.3pointsFigure13thoughmatched-SFTcaptionisFigure12. Evidence locators here use caption/tablecontents, not those erroneous pointers."
+      ],
+      "translation_review": "Three paired paragraphs manually compared for conditions, all numbers, cost distinctions, limits and causal scope. Canonical insertion/fingerprints remain root responsibility.",
+      "independent_cross_review": {
+        "reviewer": "foundations_dec2",
+        "date": "2026-12-07",
+        "sections": "§§3.1/3.3, Appendix A.1–A.5 and C.3/Table15",
+        "result": "No substantive correction to paired proposal. Explicitly distinguish full-reply tables up to32768tokens from forced-answer cap curves; layer-traversal budget is nominal;24k control predatesv3. No equal-cap operating-point claim. Doubled exposure is not demonstrated doubled unique corpus; loop-aware keys add parameters despite shared backbone layers."
+      }
+    }
+  ],
+  "queued_candidates": [
+    {
+      "title": "How Fast Should a Model Commit to Supervision? Training Reasoning Models on the Tsallis Loss Continuum",
+      "authors": [
+        "Chu-Cheng Lin",
+        "Eugene Ie"
+      ],
+      "url": "https://arxiv.org/abs/2604.25907",
+      "version": "v3",
+      "first_published_utc": "2026-04-28T17:52:38Z",
+      "last_revised_utc": "2026-10-30T03:56:49Z",
+      "checked_on": "2026-12-07",
+      "branch": [
+        "T4"
+      ],
+      "reading_depth": "abstract_metadata",
+      "discovery": "New Dec4 author blog, older paper/revision outside search window.",
+      "author_blog": {
+        "title": "Commitment tuning: Training reasoning models without annotated rationales",
+        "url": "https://www.research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "date": "2026-12-04",
+        "authors": [
+          "Chu-Cheng Lin",
+          "Eugene Ie"
+        ],
+        "reading_depth": "official_sections",
+        "note": "Author blog sections read through search result; primary paper abstract/history checked, no paper methods/appendix audit."
+      },
+      "problem": "Cold-start RL can fail with sparse successful trajectories; rationale-supervised SFT depends on suitable annotations.",
+      "insight": "A Tsallis continuum changes per-instance amplification and trades cold-start speed against label-noise robustness.",
+      "evidence_conditions": "Paper abstract identifies FinQA/HotPotQA/MuSiQue and Qwen3/Gemma4; no matched-cost or proof audit completed.",
+      "limitation": "Do not treat blog date as new paper date, q=1 latent marginal as identical to annotated-rationale SFT, or finite-budget thresholds as universal phase transitions.",
+      "decision": "Queue targeted methods/budget/noise/control audit; no body change this run."
+    },
+    {
+      "title": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models",
+      "authors": [
+        "Yangchenchen Jin",
+        "Yuning Han",
+        "Yudong Liu",
+        "Yunze Man",
+        "Lin Duan",
+        "Tamer Kahveci",
+        "Hongxu Yin",
+        "Jingwei Sun"
+      ],
+      "url": "https://arxiv.org/abs/2612.02941",
+      "project_url": "https://yangchenchen-jin.github.io/SGE-page/",
+      "version": "v1",
+      "first_published_utc": "2026-12-02T00:51:20Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-07",
+      "branch": [
+        "T7",
+        "T5"
+      ],
+      "reading_depth": "abstract_metadata",
+      "problem": "Applying candidate-generation/selection TTS at every action step can waste time or harm VLA success.",
+      "insight": "A linear predictor on frozen VLA representations selects steps by expected TTS gain using binary rollout feedback.",
+      "evidence_conditions": "Abstract claims simulated and real settings across VLA policies/TTS strategies; quantitative cost and leakage controls not audited.",
+      "limitation": "No claims imported about robotics scaling laws, exact gains or total-cost superiority; no methods/fulltext audit.",
+      "decision": "Pass to T7 queue; no body change."
+    }
+  ],
+  "excluded_or_unresolved_search_leads": [
+    {
+      "url": "https://arxiv.org/abs/2612.04162",
+      "title": "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
+      "reading_depth": "search_snippet",
+      "decision": "Robotics infrastructure; no LLM scaling narrative addition without targeted relevance audit."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.03900",
+      "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+      "reading_depth": "search_snippet",
+      "decision": "Adjacent image/video RL lead, pass to T7 queue; metadata/methods not independently audited."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06909",
+      "title": "Surrogate Loss Gradient Descent in Variational Inequalities with Linear Approximation",
+      "reading_depth": "search_snippet",
+      "decision": "Peripheral optimization theory; no demonstrated LLM scaling link in inspected snippet."
+    }
+  ]
+}

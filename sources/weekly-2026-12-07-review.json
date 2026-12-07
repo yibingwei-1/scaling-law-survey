@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "edition": "v0.3.11",
+  "technical_review": "Four changed chapter pairs reviewed paragraph by paragraph for argument, formulas, numeric conditions, reference multiplicity and limits. Independent cross-review checked LoopRes full-reply versus forced-thinking evaluation and nominal compute, Cross-Entropy Gap high-accuracy and residual assumptions, Anthropic nonmatched settings, METR retrospective target-proxy holdout, and self-editing distinct gate/final samples. Root verified final paired prose. Historical27community records and all unchanged chapter fingerprints retained. No scientific experiments rerun. Copyedit review: express the much-greater-than regime in words to avoid an unsupported inline PDF command; rephrase Chinese T5 lines without changing budget/stability meaning; date the old self-editing queue statement explicitly December2 in both languages and retain its narrow evidence status. Final Chinese transition copyedit preserves the English converse relation.",
+  "visual_review": "All108 English and77 Chinese pages inspected through16contact sheets. Enlarged EN52,53,59–61,84–86 and ZH37–38,42–44,59–61 checked. Unsupported inline much-greater-than command replaced by equivalent prose in both languages; Chinese line-leading punctuation corrected. Full-document raster comparison after the main copyedits changed only EN59/84/85 andZH38/42/60, all rechecked. Last transition copyedit changed onlyZH38, rechecked again. No remaining observed clipping, overlap, missing glyph blocks, broken tables or flagged punctuation defects in this review scope. Contact sheets provide layout coverage, not full-size proofreading of every character. No scientific experiments rerun.",
+  "cross_review_records": [
+    "sources/weekly-2026-12-07-foundations.json",
+    "sources/weekly-2026-12-07-community.json",
+    "sources/weekly-2026-12-07-frontier.json"
+  ],
+  "editorial_decisions": {
+    "body": [
+      "zhao2026loopres",
+      "benhaim2026crossentropygap",
+      "kaplan2026pacing",
+      "kinniment2026trendbreak"
+    ],
+    "catalog_and_radar": [
+      "fan2026selfrewriting",
+      "reddy2026weightedit"
+    ],
+    "existing_revision": [
+      "cotra2026pretraining"
+    ],
+    "queue": "LeVJEPA, PreTrainBench, SGE and commitment-tuning leads retain exact reading/access limits; not counted as new technical synthesis."
+  },
+  "counts": {
+    "catalog": 213,
+    "technical_sources_cited": 195,
+    "community": 29,
+    "technical_han_characters": 51480
+  },
+  "pdfs": {
+    "en": {
+      "pages": 108,
+      "link_annotations": 857,
+      "display_formulas_rendered": 26,
+      "display_formula_fallbacks": 0,
+      "external_source_targets_verified": 424,
+      "external_link_occurrences_checked": 566,
+      "sha256": "f51790d49f42b450eff494bc4b281c925ea93d2402ab3212fb58b9008355c75f"
+    },
+    "zh-CN": {
+      "pages": 77,
+      "link_annotations": 846,
+      "display_formulas_rendered": 26,
+      "display_formula_fallbacks": 0,
+      "external_source_targets_verified": 424,
+      "external_link_occurrences_checked": 566,
+      "sha256": "8ed30e0b895e9821f2cae48a1c489b6b411055bb6b714dd887079b61770df01a"
+    }
+  },
+  "publication_scope": "Only this survey repository; ignored tmp fulltexts/previews not staged. SSH main was85c12fbc6fac04f74181787cefbf50c566e91c45 at prepublication check; no user changes present at start. No force push."
+}

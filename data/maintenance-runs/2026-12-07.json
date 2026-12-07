@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "edition": "v0.3.11",
+  "search_window": {
+    "from": "2026-11-18",
+    "through": "2026-12-07"
+  },
+  "status": "completed_with_access_limits",
+  "new_primary_sources": [
+    "zhao2026loopres",
+    "benhaim2026crossentropygap",
+    "kaplan2026pacing",
+    "kinniment2026trendbreak",
+    "fan2026selfrewriting",
+    "reddy2026weightedit"
+  ],
+  "new_body_sources": [
+    "zhao2026loopres",
+    "benhaim2026crossentropygap",
+    "kaplan2026pacing",
+    "kinniment2026trendbreak"
+  ],
+  "catalog_only_sources": [
+    "fan2026selfrewriting",
+    "reddy2026weightedit"
+  ],
+  "revised_sources": [
+    "cotra2026pretraining"
+  ],
+  "new_community_records": [
+    "RD-17",
+    "RD-18"
+  ],
+  "new_high_attention_records": 2,
+  "unique_new_community_research_events": 1,
+  "chapters_changed": [
+    "introduction.md",
+    "05-inference.md",
+    "06-theory-evaluation.md",
+    "04-community-radar.md"
+  ],
+  "research_logs": [
+    "sources/weekly-2026-12-07-community.json",
+    "sources/weekly-2026-12-07-editor.json",
+    "sources/weekly-2026-12-07-foundations.json",
+    "sources/weekly-2026-12-07-frontier.json",
+    "sources/weekly-2026-12-07-review.json"
+  ],
+  "review": [
+    "Four changed chapter pairs reviewed paragraph by paragraph for argument, formulas, numeric conditions, reference multiplicity and limits. Independent cross-review checked LoopRes full-reply versus forced-thinking evaluation and nominal compute, Cross-Entropy Gap high-accuracy and residual assumptions, Anthropic nonmatched settings, METR retrospective target-proxy holdout, and self-editing distinct gate/final samples. Root verified final paired prose. Historical27community records and all unchanged chapter fingerprints retained. No scientific experiments rerun. Copyedit review: express the much-greater-than regime in words to avoid an unsupported inline PDF command; rephrase Chinese T5 lines without changing budget/stability meaning; date the old self-editing queue statement explicitly December2 in both languages and retain its narrow evidence status. Final Chinese transition copyedit preserves the English converse relation.",
+    "All108 English and77 Chinese pages inspected through16contact sheets. Enlarged EN52,53,59–61,84–86 and ZH37–38,42–44,59–61 checked. Unsupported inline much-greater-than command replaced by equivalent prose in both languages; Chinese line-leading punctuation corrected. Full-document raster comparison after the main copyedits changed only EN59/84/85 andZH38/42/60, all rechecked. Last transition copyedit changed onlyZH38, rechecked again. No remaining observed clipping, overlap, missing glyph blocks, broken tables or flagged punctuation defects in this review scope. Contact sheets provide layout coverage, not full-size proofreading of every character. No scientific experiments rerun."
+  ],
+  "validation": {
+    "status": "pass",
+    "checked_on": "2026-12-07",
+    "quality_record": "data/quality-check.json",
+    "pdf_pages": {
+      "en": 108,
+      "zh-CN": 77
+    },
+    "checks": [
+      "Bilingual chapter schema/link/formula/fingerprint validation",
+      "Both PDF --check:26display formulas, zero fallback,424unique external targets and566link occurrences each",
+      "All185pages overview and enlarged changed-page review; final raster comparison",
+      "Historical27community entries unchanged; only cotra2026pretraining revised among old primary records",
+      "All12 maintained chapters occur once in each assembled manuscript"
+    ]
+  },
+  "access_limits": [
+    "Representative incremental search November18–December7; not exhaustive.",
+    "X original counters inaccessible; no verified eligible new YouTube video. Reddit new counters are indexed snapshots with unknown measurement time, not live metrics.",
+    "No independent experimental reruns. LeVJEPA, PreTrainBench and other protocol-unaudited leads remain queued."
+  ],
+  "publication_target": "https://github.com/yibingwei-1/scaling-law-survey",
+  "review_date": "2026-12-07",
+  "date_note": "Search cutoffDecember7; source publication/revision dates remain distinct from retrieval dates.",
+  "counts": {
+    "catalog": 213,
+    "technical_sources_cited": 195,
+    "community": 29,
+    "technical_han_characters": 51480
+  },
+  "completed_on": "2026-12-07"
+}

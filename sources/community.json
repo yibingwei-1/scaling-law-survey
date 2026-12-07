@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "observed_at": "2026-12-02",
-  "coverage": "Purposeful cumulative sample, not exhaustive ranking: X4,YouTube7,Reddit16. December2 adds3 observations for2 research events; historical entries and metric timestamps preserved.",
+  "observed_at": "2026-12-07",
+  "coverage": "Purposeful cumulative sample, not exhaustive ranking: X4,YouTube7,Reddit18. December7 adds2 observations for1 research event; all27 historical entries and metric timestamps preserved.",
   "metric_policy": {
     "null_means": "Not observable, not zero",
     "time": "observed_at is retrieval date; platform counter snapshot time is unknown unless explicitly provided",
@@ -13,7 +13,7 @@
       "x": "100000 explicitly labeled views; unavailable counters remain null"
     },
     "threshold_status": "Editorial screening heuristics, not statistically calibrated popularity criteria",
-    "high_attention_proxy_count": 16
+    "high_attention_proxy_count": 18
   },
   "entries": [
     {
@@ -1326,6 +1326,138 @@
             "score": null
           },
           "note": "Unanchored relative times are not converted to dates; no live counter or growth estimate."
+        }
+      ]
+    },
+    {
+      "id": "RD-17",
+      "platform": "Reddit",
+      "community": "r/Anthropic",
+      "title": "Anthropic publishes its pretraining loss curve and warns against using it as a lone frontier limit",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/",
+      "author": "u/ryanmerket",
+      "published_at": "2026-12-04",
+      "publication_date_evidence": "Absolute date in original-platform search-index metadata; direct reader supplies only an unanchored relative time.",
+      "topics": [
+        "pretraining loss",
+        "capability measurement",
+        "post-training"
+      ],
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": 385
+      },
+      "metric_evidence": "[Friday December 04 2026] [+385 votes]",
+      "primary_sources": [
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "kind": "official_technical_blog",
+          "verification": "Original article text and figure captions read; supplied loss/AECI claims not independently reproduced."
+        }
+      ],
+      "access_status": "Direct original post readable; numeric counters absent. Selected indexed replies read; not the complete comment tree.",
+      "attention_status": "high_attention_proxy",
+      "discussion_focus": "Readers ask whether differently scaled loss panels can be compared; primary text says separate datasets and units prevent that comparison.",
+      "evidence_limit": "Indexed score is an attention proxy, not a live December 7 measurement or scientific corroboration. Two posts refer to the same primary disclosure; no consensus inferred.",
+      "observed_at": "2026-12-07",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "comments_complete": false,
+      "scientific_event_id": "anthropic-loss-pacing-2026-12-04",
+      "observations": [
+        {
+          "observed_at": "2026-12-07",
+          "source_kind": "search_index_snapshot",
+          "url": "https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/",
+          "published_at": "2026-12-04",
+          "score": 385,
+          "views": null,
+          "likes": null,
+          "metric_measurement_time": null
+        },
+        {
+          "observed_at": "2026-12-07",
+          "source_kind": "direct_reader",
+          "url": "https://www.reddit.com/r/Anthropic/comments/1ycx9b4/anthropic_publishes_its_pretraining_loss_curve/",
+          "published_at": null,
+          "relative_time_text": "27m ago",
+          "metrics": {
+            "likes": null,
+            "comments": null,
+            "views": null,
+            "reposts": null,
+            "score": null
+          },
+          "note": "Relative timestamp is not converted into a calendar date. No live engagement counter."
+        }
+      ]
+    },
+    {
+      "id": "RD-18",
+      "platform": "Reddit",
+      "community": "r/ClaudeCode",
+      "title": "Anthropic reveals their training loss showing how openAI screwed up with gpt 4.5 and also includes sonnet-next, opus-next and fable-next in chart",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/",
+      "author": "u/KeyGlove47",
+      "published_at": "2026-12-04",
+      "publication_date_evidence": "Absolute date in original-platform search-index metadata; direct reader supplies only an unanchored relative time.",
+      "topics": [
+        "pretraining loss",
+        "capability measurement",
+        "post-training"
+      ],
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": null,
+        "reposts": null,
+        "score": 284
+      },
+      "metric_evidence": "[Friday December 04 2026] [+284 votes]",
+      "primary_sources": [
+        {
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "kind": "official_technical_blog",
+          "verification": "Original article text and figure captions read; supplied loss/AECI claims not independently reproduced."
+        }
+      ],
+      "access_status": "Direct original post readable; numeric counters absent. Selected indexed replies read; not the complete comment tree.",
+      "attention_status": "high_attention_proxy",
+      "discussion_focus": "An interpretive headline and replies expose confusion between base loss, post-training capability and identities of unreleased checkpoints. The survey does not adopt the headline's claims.",
+      "evidence_limit": "Indexed score is an attention proxy, not a live December 7 measurement or scientific corroboration. Two posts refer to the same primary disclosure; no consensus inferred.",
+      "observed_at": "2026-12-07",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "comments_complete": false,
+      "scientific_event_id": "anthropic-loss-pacing-2026-12-04",
+      "observations": [
+        {
+          "observed_at": "2026-12-07",
+          "source_kind": "search_index_snapshot",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/",
+          "published_at": "2026-12-04",
+          "score": 284,
+          "views": null,
+          "likes": null,
+          "metric_measurement_time": null
+        },
+        {
+          "observed_at": "2026-12-07",
+          "source_kind": "direct_reader",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ycxosq/anthropic_reveals_their_training_loss_showing_how/",
+          "published_at": null,
+          "relative_time_text": "34m ago",
+          "metrics": {
+            "likes": null,
+            "comments": null,
+            "views": null,
+            "reposts": null,
+            "score": null
+          },
+          "note": "Relative timestamp is not converted into a calendar date. No live engagement counter."
         }
       ]
     }

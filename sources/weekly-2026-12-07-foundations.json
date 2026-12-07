@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "scheduled_check_date": "2026-12-07",
+  "checked_on": "2026-12-07",
+  "observed_at_utc": "2026-12-07T18:24:48Z",
+  "observation_note": "Clock read during the check. Window remains November 18 through December 7, with December 3–7 prioritized; overlap can discover a December 1 source missed previously.",
+  "window": {
+    "start": "2026-11-18",
+    "end": "2026-12-07",
+    "priority_after": "2026-12-02"
+  },
+  "scope": "T1 predictive budgets/optimization, T2 effective data, T3 architecture/deployment; one optimization-mechanism candidate belongs primarily in T6 with a T1 connection. Bounded incremental search, not exhaustive.",
+  "baseline": {
+    "edition": "v0.3.10",
+    "commit": "85c12fb",
+    "previous_successful_search": "2026-12-02",
+    "source_count": 207
+  },
+  "local_context_read": [
+    "README.md",
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "recent CHANGELOG.md",
+    "sources/weekly-2026-12-02-foundations.json",
+    "docs/en/06-theory-evaluation.md",
+    "targeted searches of docs/en/01-predictability-budget.md and data/papers.json"
+  ],
+  "queries": [
+    {
+      "purpose": "Prioritize new T1–T3 work after the previous search cutoff",
+      "queries": [
+        "\"scaling law\" \"pretraining\" after:2026-12-02 before:2026-12-08",
+        "\"compute-optimal\" after:2026-12-02 before:2026-12-08",
+        "\"data-constrained\" \"scaling\" after:2026-11-18 before:2026-12-08",
+        "\"scaling laws\" \"MoE\" after:2026-12-02 before:2026-12-08"
+      ],
+      "result": "Mixed-date results, including older tutorials/papers despite date filters. Fresh LeVJEPA lead delegated to the T7 editor; old sparse repeated-data paper was not treated as new."
+    },
+    {
+      "purpose": "New arXiv identifiers and institutional discovery",
+      "queries": [
+        "site:arxiv.org/abs/2612 \"scaling\" \"pretraining\"",
+        "site:arxiv.org/abs/2612 \"scaling\" \"data\" \"language\"",
+        "site:arxiv.org/abs/2612 \"compute-optimal\"",
+        "\"scaling\" \"pretraining\" \"December\" \"2026\" \"blog\""
+      ],
+      "result": "PreTrainBench and LeVJEPA leads; December 4 Anthropic/Kaplan response lead delegated to the community/T6 editor. Search dates alone were not accepted as publication dates."
+    },
+    {
+      "purpose": "Resolve candidate primary sources and one bounded additional discovery pass",
+      "queries": [
+        "\"PreTrainBench\" arxiv",
+        "\"scaling laws\" \"December 2026\" language data",
+        "site:arxiv.org/abs/2612 \"scaling\" \"mixture\"",
+        "site:arxiv.org/abs/2612 \"scaling\" \"training\" \"law\""
+      ],
+      "result": "MATS primary PreTrainBench page and Cross-Entropy Gap secondary lead, subsequently verified against original arXiv metadata and HTML. Remaining old ScAn-Bench/Marin leads not counted again."
+    },
+    {
+      "purpose": "Code/independent-replication and blocked primary-site resolution",
+      "queries": [
+        "\"The Cross-Entropy Gap\" code github replication",
+        "\"PreTrainBench\" \"blog\" site:pretrainbench.org"
+      ],
+      "result": "Cross-Entropy results were mirrors and secondary summaries; no new independent model experiment or verified method-code repository established. No usable PreTrainBench primary blog content returned by this query."
+    }
+  ],
+  "previous_items_rechecked": [
+    {
+      "id": "bu2026universalscaling",
+      "url": "https://arxiv.org/abs/2611.35517",
+      "title": "Universal scaling law",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-26T04:15:45Z",
+      "last_revised_date": null,
+      "reading_scope": "abstract, metadata and submission history",
+      "decision": "Unchanged since the December 2 maintenance. Do not refresh the earlier targeted full-text review date or duplicate the trajectory subsection."
+    },
+    {
+      "id": "wang2026curationgap",
+      "url": "https://arxiv.org/abs/2610.36983",
+      "title": "Advancement or Acceleration? How Data Curation Improves LLM Training",
+      "latest_version_verified": "v2",
+      "first_published_utc": "2026-10-27T10:34:29Z",
+      "last_revised_utc": "2026-11-23T15:38:17Z",
+      "reading_scope": "abstract, metadata and submission history",
+      "decision": "Unchanged since the v2 corrected-Delta audit incorporated in v0.3.10. No new formula or protocol change claimed."
+    },
+    {
+      "id": "yu2026effectivelrschedule",
+      "url": "https://arxiv.org/abs/2610.40362",
+      "title": "Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training",
+      "latest_version_verified": "v2",
+      "first_published_utc": "2026-10-29T16:15:08Z",
+      "last_revised_utc": "2026-11-18T17:03:49Z",
+      "reading_scope": "abstract, metadata and submission history",
+      "decision": "Unchanged since the v2 audit incorporated in v0.3.10. No fresh full-text comparison claimed."
+    }
+  ],
+  "decisions": [
+    {
+      "source_record": {
+        "id": "benhaim2026crossentropygap",
+        "title": "The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent",
+        "authors": [
+          "Adélie Benhaim",
+          "Francis Bach",
+          "Frederik Kunstner"
+        ],
+        "year": 2026,
+        "date": "2026-12-01",
+        "first_published_date": "2026-12-01",
+        "first_published_utc": "2026-12-01T18:02:22Z",
+        "last_revised_date": null,
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "url": "https://arxiv.org/abs/2612.02334",
+        "full_text_url": "https://arxiv.org/html/2612.02334v1",
+        "doi": "10.48550/arXiv.2612.02334",
+        "type": "paper",
+        "branch": "theory-optimization-crossentropy-tail-imbalance",
+        "problem": "Quadratic-loss accounts of optimizer advantages do not explain the larger gradient-versus-sign gap observed with language-like cross-entropy.",
+        "insight": "Input and output frequency imbalance delays gradient descent; taking coordinate signs removes the context-frequency magnitude. A softmax-to-exponential-flow reduction makes the resulting dynamics analyzable.",
+        "method": "Deterministic population linear-bigram model, Zipf marginals/conditionals and uniform initialization; gradient-flow/exponential-flow asymptotics for GD; budget-dependent constant-step SD under a uniform-residual approximation; synthetic and OpenWebText-frequency experiments.",
+        "result": "For GD, at T=d^tau with 1<=tau<2, relative excess loss tends to (2-tau)^3/3; its dimension exponent approaches 2 at high accuracy. For SD, assuming the random residual model and T much larger than log d, relative excess loss is asymptotic to log(d)/(12T^2). Empirical bigram experiments support trends, with imperfect real-data agreement.",
+        "limitation": "Deterministic unrestricted d-by-d bigram model, exact Zipf theory and uniform initialization; SD residual assumption is not derived from deterministic dynamics. Horizon-specific SD/Adam envelopes and tuning costs differ from a single GD trajectory. Adam illustration sets beta1=0, no weight decay. Iteration laws do not measure end-to-end FLOPs or wall clock. Momentum, stochasticity, deep capacity limits and finite-dimensional errors remain. No verified code repository or independent replication in this bounded search.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-12-07",
+        "sections_read": "Original metadata/history; HTML §§1–5, Appendix A/A.1, C.1.2, theorem statements 3.5/4.5 and corollary 4.6, figure captions 1–9. Did not audit every appendix proof, inspect plot pixels, execute code or reproduce training.",
+        "synthesis_status": "proposed",
+        "changes_existing_conclusion": "Adds an explicitly limited cross-entropy/optimizer mechanism to T6 and refines the broad unresolved-cross-entropy sentence. Does not revise practical LLM compute-allocation exponents or establish a theory of standard Adam.",
+        "evidence_status": "Original v1 and targeted methods/results/limitations verified; independent replication and reusable method code not established.",
+        "independent_replication": false
+      },
+      "decision": "Recommend one compact T6 subsection after the feature-learning mechanism table, with a T1 connection. At most this one new primary source is promoted by this foundations check.",
+      "evidence_audit": [
+        "§2: W is d by d; population cross-entropy with pi_j=1/(j H_d), conditional output probabilities also Zipf (permutations permitted). Constant logits initialize uniform probabilities. d denotes vocabulary size, not the model-parameter count N of a standard empirical scaling law.",
+        "§3: eta_GD=H_d^2 is within a factor of two of the local stability threshold at the optimum, supported by a grid comparison, not proved globally budget-optimal. Discrete-to-flow and softmax-to-exponential-flow relative-error discrepancies vanish as O(log log d / log d), a slow worst-case asymptotic bound.",
+        "Theorem 3.5: r(d^tau) approaches 1-tau^2+tau^3/3 for tau in [0,1] and (2-tau)^3/3 for tau in [1,2). Therefore the shorthand d^2 refers to the high-accuracy limit of a target-dependent exponent. For 0<epsilon<=1/3, solving the latter asymptotic expression yields exponent 2-(3 epsilon)^(1/3); do not report exactly d^2 for every fixed target.",
+        "§4: SD cancels the positive context-frequency factor; eta_SD=log(d)/(2T) balances initial progress and oscillation. Assumption 4.4 posits endpoint uniform residuals. Authors acknowledge the assumption is too strong to constitute a proof of the actual deterministic SD trajectory. Empirical checks need a 5% larger rate to put all coordinates into the oscillatory phase by T.",
+        "Theorem 4.5 and Corollary 4.6: under that model, r_SD(T) is approximately [2/log d] log[sinh(eta)/eta]. The simplification log(d)/(12T^2) requires T much larger than log d. Editorial inference: substituting T=sqrt(log(d)/(12 epsilon)) requires epsilon much smaller than 1/log d, so a fixed-epsilon, d-to-infinity logarithmic complexity claim is not uniform across regimes. Keep the residual formula and regime together.",
+        "Appendix A: real-data tests estimate BPE token/bigram frequencies on OpenWebText and optimize their empirical loss. They are not large-Transformer pretraining experiments, held-out capability forecasts or fresh-data generalization tests.",
+        "Appendix A: step-size grid has consecutive ratios at most two. GD search is by d; SD by d and T. Figure 1 shows GD with one rate versus separate per-horizon SD/Adam grids; Figure 7 center/right likewise show tuned SD envelopes. These are not a single SD trajectory traced over time. Figure 1 averages adjacent losses to smooth parity oscillation.",
+        "Appendix A: illustrated Adam beta1=0, beta2=.999, epsilon=1e-8, no weight decay; no general standard-Adam convergence theorem. A.1 tunes heavy-ball rate/momentum and finds improved dimension dependence, but does not prove the predicted d exponent.",
+        "§5: stochastic gradients, momentum, depth and restricted capacity are open. Paper specifically notes known optimizer-gap changes in small-batch regimes. No measured end-to-end training/tuning/runtime efficiency frontier, total GPU budget or independent replication was established by this read."
+      ],
+      "proposed_heading_en": "Why the Optimizer Can Change a Tail-Induced Scaling Law",
+      "proposed_heading_zh": "为什么优化器会改变长尾产生的规模规律",
+      "proposed_en": "The feature-learning account still leaves a separate question: how does the optimizer interact with language-like frequency imbalance under cross-entropy? Benhaim, Bach and Kunstner study deterministic gradient descent and sign descent on a linear bigram model with Zipf-distributed inputs and outputs. They reduce gradient descent to an asymptotically equivalent exponential flow; sign normalization removes the input-frequency factor that delays rare contexts. This supplies a mechanism beyond a curve fit, while retaining a deliberately restricted model. [Benhaim et al., 2026, §§2–4](https://arxiv.org/html/2612.02334v1)\n\nThe distinction between a trajectory and a tuned budget envelope matters here. With uniform initialization, the gradient-descent dimension exponent approaches two as the target relative error tends to zero. Under an additional uniform-residual approximation, sign descent has relative excess loss $r(T)\\sim\\log(d)/(12T^2)$ when $T\\gg\\log(d)$; $d$ is vocabulary size. Its step size depends on the target horizon, and reported comparisons include separate horizon-specific searches. Synthetic and OpenWebText bigram-frequency tests support trends, not a Transformer training law. Stochasticity, momentum, depth, tuning costs and the residual assumption prevent translating this iteration advantage into an Adam compute saving. [Same paper, §5 and Appendix A](https://arxiv.org/html/2612.02334v1)",
+      "proposed_zh": "特征学习的解释仍留下另一个问题：在交叉熵下，优化器如何与语言式的频率不平衡相互作用？Benhaim、Bach 和 Kunstner 在输入、输出均服从 Zipf 分布的线性二元语言模型上，研究确定性的梯度下降与符号下降。他们将梯度下降化为渐近等价的指数流；符号归一化去掉了输入频率因子，因而缓解稀有上下文的学习延迟。这在曲线拟合之外提供了一个机制，同时保留了刻意简化的模型。[Benhaim 等，2026，§§2–4](https://arxiv.org/html/2612.02334v1)\n\n这里必须区分单次训练轨迹与针对不同预算调优得到的包络线。在均匀初始化下，当目标相对误差趋近于零，梯度下降的维度指数趋近于二。在额外的均匀残差近似下，当 $T\\gg\\log(d)$ 时，符号下降的相对超额损失满足 $r(T)\\sim\\log(d)/(12T^2)$；$d$ 表示词表大小。其步长依赖目标训练步数，所报告的比较还包含针对各训练预算分别进行的搜索。合成数据和 OpenWebText 二元词频实验支持这些趋势，却没有建立 Transformer 的训练规律。随机梯度、动量、深度、调参成本和残差假设，都阻止我们把这种迭代次数优势直接换算成 Adam 的计算节省。[同上，§5、附录 A](https://arxiv.org/html/2612.02334v1)",
+      "existing_sentence_adjustment": {
+        "location": "T6 §6.4 final paragraph before the mechanism table",
+        "old_en": "Unresolved aspects include cross-entropy, adaptive optimizers such as Adam, and finite deep networks' ability to create representations beyond the span of the initial features.",
+        "replacement_en": "Extending this feature-learning model to cross-entropy, adaptive optimizers such as Adam, and finite deep networks that create representations beyond the initial feature span remains unresolved; the restricted optimizer mechanism below addresses a different part of that gap.",
+        "replacement_zh": "将这一特征学习模型推广到交叉熵、Adam 等自适应优化器，以及能够创造初始特征张成空间之外表征的有限深层网络，仍是未解决的问题；下文受限的优化器机制处理的是这一缺口的另一个部分。"
+      },
+      "translation_review": "Paired proposed paragraphs checked for the same mechanism, vocabulary-versus-parameter distinction, asymptotic/high-accuracy conditions, budget envelope, real-data scope and limits. Canonical translation fingerprints are for the integrating editor after actual placement and paragraph review."
+    }
+  ],
+  "queue": [
+    {
+      "title": "PreTrainBench: Can Agents Automate Pre-Training?",
+      "authors": [
+        "Aniketh Garikaparthi",
+        "Michael Ofengenden",
+        "Ben Rank",
+        "Hardik Bhatnagar",
+        "Adhiraj Ghosh",
+        "John Kitaoka",
+        "Maksym Andriushchenko"
+      ],
+      "primary_url": "https://www.matsprogram.org/research/pretrainbench",
+      "project_url": "https://pretrainbench.org",
+      "type": "author_or_institution_project_report",
+      "branch": "training-budget-research-automation",
+      "observed_date": "2026-12-07",
+      "first_publication_date": null,
+      "version": null,
+      "date_evidence": "MATS primary research listing displays December 5, 2026; secondary author-post mirrors suggest a December 4 announcement. These may be announcement versus institutional indexing dates; exact first publication not resolved.",
+      "reading_depth": "abstract_metadata",
+      "sections_read": "MATS primary title, full author list and abstract; project homepage failed in web tool.",
+      "old_problem": "Fixed-recipe model-training speedruns omit the allocation of a research budget across data, architectures, tuning and final training.",
+      "mechanism_claim": "Agents choose a pretraining research process under a fixed computational budget, with resulting models measured on unseen text and downstream tasks.",
+      "evidence_conditions": "Official abstract establishes task intent; exact allocation, model leaderboard, model/API costs, contamination controls and runtime accounting not primary-audited here.",
+      "new_limitation": "A fixed-budget agent benchmark alone does not establish a scaling exponent or marginal return to autonomous research. Access to detailed primary methods remains unresolved.",
+      "decision": "Queue only. Do not import secondary efficiency multipliers or treat agent-generated research papers as independent replication. No main-text change from this candidate.",
+      "changes_existing_conclusion": false,
+      "independent_replication": false
+    }
+  ],
+  "delegated_discoveries": [
+    {
+      "arxiv_id": "2612.06223",
+      "url": "https://arxiv.org/abs/2612.06223",
+      "date_evidence": "Search-result primary metadata reports December 3, 2026; full verification delegated.",
+      "decision": "Passed to parent for T7; no source adoption or scientific synthesis by this T1–T3 check.",
+      "candidate_label": "LeVJEPA (exact title and primary audit delegated)"
+    },
+    {
+      "title": "Measuring model capabilities for pacing the frontier",
+      "attribution": "Jared Kaplan / Anthropic",
+      "date_evidence": "December 4 lead from search discovery; primary audit delegated.",
+      "decision": "Passed to community/T6 editor. No independent adoption of capability or policy claims."
+    }
+  ],
+  "access_and_coverage_limits": [
+    "Date-filtered web queries returned older items and mirrors; publication dates were resolved from primary history when a candidate was adopted. The search is not an exhaustive arXiv or social-platform crawl.",
+    "https://pretrainbench.org/ returned a web-tool internal error / inaccessible response. This is an access failure, not evidence that the project has no report or new material. MATS primary abstract remained readable.",
+    "No X, YouTube or Reddit engagement metrics were collected by this foundations subtask. Social discovery is delegated; no ranking or high-attention claim is asserted here.",
+    "Cross-Entropy original HTML is CC BY 4.0 according to its license link. Only authored summaries and source metadata are written to this evidence record; no third-party full text is committed.",
+    "No source-code execution, numerical reproduction, exhaustive proof verification or pixel-level paper-figure audit was conducted. The three previous-item checks only verify metadata/history this week.",
+    "No material distinct T2 or T3 narrative change was verified in this bounded check; this does not mean none exists."
+  ],
+  "editorial_summary": "One new restricted optimizer/cross-entropy mechanism is proposed for T6 with a T1 connection. Preserve regime qualifications and distinguish horizon-tuned envelopes from single-run trajectories. Universal, curation and AIR versions are unchanged; PreTrainBench remains a primary-abstract candidate pending detailed-method access. No canonical files, state, PDFs or Git metadata were modified by this subtask.",
+  "community_cross_review": {
+    "reviewed_on": "2026-12-07",
+    "reviewed_file": "sources/weekly-2026-12-07-community.json",
+    "scope": "Proposed T6 paragraphs, associated primary records and METR update history; community engagement samples were outside this cross-review.",
+    "primary_sections_read": [
+      {
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "sections": "Publication/byline; loss and ECI trends; Figures 1–3 captions; advantages and first disadvantage of loss as pacing measure."
+      },
+      {
+        "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+        "sections": "Publication/contributors; two-proxy model and discussion; appendix sanity checks; footnotes 1–20, particularly 10–17; cited token-efficiency appendix."
+      },
+      {
+        "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+        "sections": "Publication/contributors; December 4 note, main acceleration qualification, November 30 and December 4 update logs, footnotes."
+      }
+    ],
+    "material_corrections": [
+      {
+        "location": "Second proposed T6 paragraph: temporal-check sentence",
+        "finding": "The reported holdout is a retrospective ECI prediction conditional on later models' observed loss and token-use inputs. It is not a prediction of capabilities before observing target models or a new prospective data collection. Token preprocessing uses benchmark-to-WeirdML ratios; the note does not specify recomputing that normalization within the temporal training split.",
+        "recommended_en": "A retrospective holdout of later models’ ECI improves on a date-only baseline when their observed loss and token-use proxies are supplied.",
+        "recommended_zh": "在提供后续模型已测得的损失与 token 用量代理后，对其 ECI 的回顾性留出预测优于仅按日期拟合的基线。",
+        "evidence": "Appendix Sanity checks: fit through GPT-5.4 on 12 models, later-model RMSE 2.7 versus 7.7 for release-date line. Footnotes 10/20 describe token-count normalization; footnote 13 global 15-model coefficients are separate from this check."
+      }
+    ],
+    "otherwise_verified": "Primary author/date metadata and version chronology match the proposed records. Sonnet loss/AECI claim, near-final-checkpoint and mixed-date caveats, cross-lab settings/data incomparability, distinction between ECI fit and MCI discussion, uncertain token efficiency, and research-note institutional qualification are supported. No further material correction identified.",
+    "verification_limits": "No charts digitized, regressions rerun, raw token normalization reproduced or private AECI results independently validated. No canonical files edited."
+  },
+  "loopres_cross_review": {
+    "reviewed_on": "2026-12-07",
+    "primary_url": "https://arxiv.org/html/2611.31094v3",
+    "scope": "Independent targeted check of the proposed bounded T5 addition; §2 mechanism, §3 setup/results, A.1–A.5, B.1/B.3/B.4 and C.3/C.4.",
+    "verified_result": "Table 15 Qwen3-1.7B-Base seven-benchmark average: SFT 12,000 steps 43.2; SFT 24,000 steps 49.5; LoopRes nominal 2x per-token compute, 12,000 steps 55.8. The longer SFT control reduces the gap from 12.6 to 6.3 score points. These are full-reply table evaluations with a 32,768-new-token ceiling, not points from the forced-answer thinking-cap sweep.",
+    "material_boundaries": [
+      "A.1 defines the compute multiplier by layer traversals per token relative to the backbone. Prelude/core/coda split is 1/4,1/2,1/4; L=3 core passes yield nominal 2x. C.3 therefore matches nominal layer-pass training work through doubled SFT steps, not an exact measured total FLOP, GPU-hour or wall-clock budget.",
+      "Table 2 reports a separate implementation comparison: fused LoopRes has +4.8% training-step time and +0.7% peak activation memory versus plain residual in its 16k-sequence setup. This is not an end-to-end deployment or all-budget equivalence claim, and does not license converting nominal 2x into an exact runtime factor.",
+      "The 24k SFT row is called 2x data by the paper, but confirms doubled steps/processed-data exposure. It does not establish a doubled unique training corpus. Preserve the step counts rather than saying twice as much independent data.",
+      "§3.3 says LoopRes is trained with different loop counts and each is then evaluated over thinking budgets. A.2 says every token uses all L loops in training and inference. These are separately finetuned fixed-depth models, not evidence that an arbitrary frozen checkpoint benefits from extra inference-only loops. Adaptive loop depth is explicitly future work.",
+      "A.5 truncates thinking at each cap and forces the model to begin its answer. Thus the 1k–30k cap curves reflect a particular intervention and differ from the full-reply table scores. B.4 equal token caps do not equalize compute because LoopRes nominally doubles per-token work.",
+      "The paper uses math/code SFT and no RL experiment. Teacher generation/judging, learning-rate sweeps, broader tasks, independent training-seed variance and external reproduction are not controlled by the C.3 result. Do not infer general-purpose or RL-rollout savings.",
+      "The new source adds small trainable loop-aware keys/queries while sharing Transformer blocks. Prefer no extra backbone copies over a literal zero-new-parameters claim.",
+      "C.3 prose points to Figure 13 for doubled-SFT scaling, but the caption labels that plot Figure 12; Figure 13 compares looped4B to nonlooped8B. Cite Table15 and section C.3 to avoid propagating this internal cross-reference mismatch."
+    ],
+    "proposed_wording_guard_en": "At nominally matched training work, measured by layer passes per processed token, doubling SFT from 12,000 to 24,000 steps raises the seven-task mean from 43.2 to 49.5, while LoopRes reaches 55.8 after 12,000 steps at nominally twice the per-token work. These full-reply results do not by themselves establish equal runtime or a general compute-optimal policy.",
+    "proposed_wording_guard_zh": "按每个已处理 token 的层通过次数名义匹配训练量时，将 SFT 从 12,000 步延长至 24,000 步，使七项任务的平均分从 43.2 升至 49.5；LoopRes 则在每 token 名义计算量加倍、训练 12,000 步时达到 55.8。这些完整回复的评测结果本身不意味着运行时间相等，也没有建立通用的计算最优策略。",
+    "verification_limits": "Original HTML text, tables and captions read. No pixel-level plot audit, code execution, model reproduction, measured-FLOP reconstruction or v2/v3 text diff by this reviewer. Version-diff claims remain with the lead frontier audit.",
+    "canonical_edits": false
+  }
+}

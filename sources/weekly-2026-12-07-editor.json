@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-07",
+  "window": {
+    "from": "2026-11-18",
+    "through": "2026-12-07"
+  },
+  "queries": [
+    "site:arxiv.org \"scaling laws\" after:2026-12-02 before:2026-12-08",
+    "site:arxiv.org \"scaling\" \"multimodal\" after:2026-12-02 before:2026-12-08",
+    "site:arxiv.org \"scaling\" \"evaluation\" after:2026-11-18 before:2026-12-08",
+    "\"scaling laws\" \"December 2026\" language models",
+    "site:arxiv.org/abs/2612 \"scaling\" \"language\"",
+    "site:arxiv.org/abs/2612 multimodal scaling laws"
+  ],
+  "source_records": [
+    {
+      "id": "fan2026selfrewriting",
+      "title": "Language Models Can Rewrite Their Own Weights",
+      "authors": [
+        "Jiajun Fan",
+        "Neil He",
+        "Changyi Yang",
+        "Andy Mao",
+        "Xi Zhu",
+        "Chaoran Cheng",
+        "Kaiqu Liang",
+        "Shuaike Shen",
+        "Zetian Li",
+        "Ruihan Guo",
+        "Ge Liu"
+      ],
+      "year": 2026,
+      "date": "2026-11-16",
+      "first_published_date": "2026-11-16",
+      "first_published_utc": "2026-11-16T20:55:08Z",
+      "last_revised_date": "2026-12-02",
+      "version": "v3",
+      "version_read": "v3",
+      "latest_version_verified": "v3",
+      "url": "https://arxiv.org/abs/2611.21885",
+      "full_text_url": "https://arxiv.org/html/2611.21885v3",
+      "type": "paper",
+      "branch": "inference-weight-editing-budget-controls",
+      "problem": "Can an existing model diagnose and persistently alter its own inference behavior without gradient training?",
+      "insight": "Expose weight tensors, hidden states and paired evaluation tools to a frozen editor, which proposes edits applied to evaluation copies.",
+      "method": "Qwen3.5 2B/4B/9B/27B editing sessions with bounded tool calls and practice problems; paired held-out mathematical reasoning at specified generation caps.",
+      "result": "Second-protocol 27B session 8 adds0.5 to all48 linear-attention time-step biases and improves held-out accuracy57.2% to63.8% at16,384tokens. This selected edit is one of three submitted edits from eight base-initialized sessions; five withdrew.",
+      "limitation": "The editor itself stays frozen and each second-protocol session restarts from base; not cumulative recursive self-improvement. Reserved-practice screening and a200-held-out-problem gate precede a distinct490-problem,8-answer final test; session8 has a prespecified sequential-look rule. Call counts are not token/FLOP-matched costs. One-family task/cap scope; no full lifecycle optimum or independently rerun experiment by this survey. Final490 excludes10 exact practice repeats but retains8 paraphrased repeats; authors report session2/8 significance survives excluding those8.",
+      "reading_depth": "full_text_targeted",
+      "verification_date": "2026-12-07",
+      "sections_read": "Metadata/history; HTML §§2.2–2.4,3.1, AppendixD.3 andE.9 in full, selected result/table captions. Not every experiment, proof, figure pixel or code artifact audited.",
+      "synthesis_status": "catalog_and_radar",
+      "changes_existing_conclusion": "Resolves a queued study into a budget- and selection-conditioned weight-editing observation; no new general scaling law or broad recursive-improvement conclusion.",
+      "independent_replication": false,
+      "independent_evidence": "Reddy November29 separately sampled budget-control experiment; not exact replay and not independently rerun by this survey."
+    },
+    {
+      "id": "reddy2026weightedit",
+      "title": "Can a Model Edit Its Own Weights? No.",
+      "authors": [
+        "Nishaanth Reddy"
+      ],
+      "year": 2026,
+      "date": "2026-11-29",
+      "first_published_date": "2026-11-29",
+      "last_revised_date": null,
+      "version": "Mutable author web article",
+      "version_read": "Web article retrieved December7,2026",
+      "latest_version_verified": "Publication date verified; dated revision history not established",
+      "url": "https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/",
+      "full_text_url": "https://morethanamachine.com/posts/can-a-model-edit-its-own-weights/",
+      "type": "independent_experiment_blog",
+      "branch": "inference-weight-editing-budget-controls",
+      "problem": "Does a reported weight-edit gain survive a larger output cap and decoding controls?",
+      "insight": "Separate persistent weight effects from truncation, sampling and token-use conditions on paired problems.",
+      "method": "Seven Qwen3.5-27B arms,200 separately sampled held-out DeepScaleR problems with two answers per arm; same per-problem seeds,16,384/32,768caps and specified decoding controls.",
+      "result": "At16k the tested edit improves accuracy by4.5 percentage points (95%interval0.5–8.8); at32k the difference is0.0points (−2.8–2.8). At32k the edit uses about8% fewer generated tokens descriptively, without a formal efficiency test.",
+      "limitation": "Independent sample is not exact replay; appendix alone does not fully reconstruct data normalization/deduplication. Zero observed difference is not equivalence. Thinking-off changes temperature and presence penalty too. Curves truncate32k transcripts rather than rerunning each cap; planned larger-cap arm dropped after32k. No random-edit or all-family conclusion; current headline exceeds the narrow experiment. Artifact hashes, Self-WSP experiment and all code not audited or rerun.",
+      "reading_depth": "full_text_targeted",
+      "verification_date": "2026-12-07",
+      "sections_read": "Overview, motivation, edit/controls, replication, win analysis,32k comparison, verdict, AppendicesA/B and selectedC/E/G. Focus on Fan27B replication; not all Self-WSP results.",
+      "synthesis_status": "catalog_and_radar",
+      "changes_existing_conclusion": "Adds an independent budget-control boundary to the queued self-editing claim, not a general refutation of weight editing.",
+      "independent_replication": true
+    }
+  ],
+  "version_checks": [
+    {
+      "url": "https://arxiv.org/abs/2611.21885",
+      "result": "v1Nov16 20:55:08UTC;v2Nov18 08:57:59UTC;v3Dec2 04:18:56UTC. Locally extracted v2/v3 HTML text differs in version/header/affiliation rendering and printed document date, with no other extracted-text change observed; not a full PDF/TeX semantic diff. Metadata revision date remainsDec2, not the printedNov19 date."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.22351",
+      "result": "Fusion remainsv1, firstNov17 08:01:10UTC; metadata-only recheck."
+    }
+  ],
+  "queue": [
+    {
+      "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+      "url": "https://arxiv.org/abs/2612.06223",
+      "authors": [
+        "Andy Zeyi Liu",
+        "Haoran Sun",
+        "Yagiz Devre",
+        "Lukas Kuhn",
+        "Michael Li",
+        "Lucas Maes",
+        "Lucas Baker",
+        "Randall Balestriero",
+        "John Sous"
+      ],
+      "first_published_utc": "2026-12-03T18:29:31Z",
+      "latest_revision_utc": "2026-12-04T18:07:42Z",
+      "latest_version": "v2",
+      "reading_depth": "abstract_and_metadata",
+      "decision": "T7 queue only: abstract describes convergence/one-pass and video representation scaling; method, budget, scale holdouts and reproducibility remain unaudited. Authors report affiliation-only revision; no independent text diff."
+    },
+    {
+      "title": "Agent Memory Scaling for Trainium Kernel Generation",
+      "url": null,
+      "decision": "Unverified secondary discovery lead; no primary identifier established; no technical adoption."
+    },
+    {
+      "title": "A new scaling law for biological foundation models",
+      "url": "https://doi.org/10.1038/s42256-026-01351-4",
+      "decision": "Peripheral News & Views discovery only; not primary LLM evidence."
+    }
+  ],
+  "selection_audit": [
+    "Fan second protocol:20calls up to128answers/call, reserved256practice problems×2answers at4096 before submission;3h per session excluding final check. All8 sessions start from base;5withdraw. Submitted edits all pass initial200-heldout gate before490-problem test. Session8 prespecified two looks eachp<.0294, first significant so second not run. Reused base answers and evaluation gating limit a simple unselected-effect interpretation. The200-question gate and final490-question set are distinct; selection does not imply overlap leakage.",
+    "Reddy edit is2304 dt_bias values;4608 describes the combined dt_bias+A_log pool. First16k setting all41 edit-only wins are base-cut cases, but other settings include finished-wrong reversals; do not universalize all gains as truncation. Better-decoding matched comparison still has an edit advantage.",
+    "Reddy32k both74.2% with17versus17 discordant answers, mean generated tokens12604versus13717; efficiency reduction descriptive. Independent sample, early health-check amendments and non-bitwise seed pairing retained."
+  ],
+  "access_limits": [
+    "Direct urllib request to Reddy returned403; web reader supplied relevant sections. Do not treat direct-client failure as absent evidence.",
+    "Representative primary discovery, no exhaustive database claim. Social metrics handled in separate community log. No experiments rerun.",
+    "Self-editing fulltexts downloaded only under ignored tmp/research-2026-12-07; no third-party full text included in publication."
+  ],
+  "decision": "Add two targeted-reading catalog/radar records; no new technical chapter claim from self-editing. LeVJEPA and unverified leads remain queued."
+}
