@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "edition": "v0.3.11",
-  "last_successful_search": "2026-12-07",
-  "last_content_update": "2026-12-07",
-  "pdf_content_date": "2026-12-07",
+  "edition": "v0.3.12",
+  "last_successful_search": "2026-12-14",
+  "last_content_update": "2026-12-14",
+  "pdf_content_date": "2026-12-14",
   "coverage": "Representative narrative review; not exhaustive; primary claims not independently reproduced",
   "automation": {
     "id": "scaling-law",
@@ -18,7 +18,7 @@
     "status": "published",
     "visibility": "public",
     "branch": "main",
-    "last_verified": "2026-12-07"
+    "last_verified": "2026-12-14"
   },
   "coverage_limits": [
     "Three X posts lack observable counters; one has a labeled search-index view count",
@@ -76,16 +76,20 @@
     "Self-editing: publicly reproducible task IDs, independent semantic deduplication, larger budgets and prespecified cost-quality frontier; current independent sample is not exact replay.",
     "Loss versus capability: held-out evaluation settings, split-specific proxy normalization and causal budget controls for the December4/5 disclosures.",
     "Cross-entropy optimizer gap: stochastic gradients, standard momentum Adam, finite-dimensional residual model and complete tuning/runtime costs.",
-    "LeVJEPA2612.06223v2 and PreTrainBench need methods, budget and scale-holdout audits before synthesis."
+    "LeVJEPA: prospective larger-scale tests, actually fresh video, independent runs and matched downstream capacity/full costs; current within-size holdouts and alternative fits do not settle extrapolation.",
+    "Poisson Init: independent seeds, optimizer/backbone scales, downstream quality and full time-to-target costs beyond same-seed early horizons.",
+    "JevPTS: held-out layouts/options, independent training seeds and full service costs; resolve gate text/table discrepancy before adopting gating accuracy.",
+    "PreTrainBench: homepage/report access now resolved; reconcile dynamic cohorts and publication day, full agent/research cost and sparse heterogeneous budget ablations before synthesis.",
+    "Targeted audits pending: denoising2612.16107, loss-landscape2612.18699, injected-knowledge2612.10204, NETSTOP2612.14117, agentic-RLdata2610.23946v2, autonomousmultimodal2612.18686 and SAEbuffer/replay."
   ],
-  "last_validation_date": "2026-12-07",
-  "source_count": 213,
-  "community_count": 29,
+  "last_validation_date": "2026-12-14",
+  "source_count": 216,
+  "community_count": 30,
   "technical_chapters": 7,
-  "sources_cited_in_technical_chapters": 195,
-  "technical_han_characters": 51480,
+  "sources_cited_in_technical_chapters": 198,
+  "technical_han_characters": 53055,
   "reading_depth_summary": {
-    "正文定向阅读": 163,
+    "正文定向阅读": 166,
     "摘要/引言": 3,
     "摘要/元数据": 31,
     "官方报告选段": 7,
@@ -98,17 +102,17 @@
       "zh-CN"
     ],
     "translated_chapters": 12,
-    "translation_reviewed_on": "2026-12-07"
+    "translation_reviewed_on": "2026-12-14"
   },
   "last_search_run": {
-    "date": "2026-12-07",
-    "window_start": "2026-11-18",
+    "date": "2026-12-14",
+    "window_start": "2026-11-23",
     "status": "completed_with_access_limits",
-    "record": "data/maintenance-runs/2026-12-07.json",
+    "record": "data/maintenance-runs/2026-12-14.json",
     "access_limits": [
-      "Representative incremental search November18–December7; not exhaustive.",
-      "X original counters inaccessible; no verified eligible new YouTube video. Reddit new counters are indexed snapshots with unknown measurement time, not live metrics.",
-      "No independent experimental reruns. LeVJEPA, PreTrainBench and other protocol-unaudited leads remain queued."
+      "Representative incremental search November23–December14; not exhaustive.",
+      "New YouTube observation uses an indexed count with unknown measurement time; direct reader lacks counters/transcript. No verified eligible new X or Reddit observation; access/search limits are not absence.",
+      "No independent experimental reruns. Untargeted candidates remain queued with actual reading depth; PreTrainBench access resolved but sparse budget/cost controls remain."
     ]
   },
   "pdf_status": "current"

@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.0",
+  "scheduled_check_date": "2026-12-14",
+  "checked_on": "2026-12-14",
+  "observed_at_utc": "2026-12-14T17:12:47Z",
+  "window": {
+    "start": "2026-11-23",
+    "end": "2026-12-14",
+    "priority_after": "2026-12-07"
+  },
+  "scope": "Bounded T1 training budgets, T2 effective data and T3 architecture/deployment check. One new T3 candidate received targeted methods/results reading; no quota and no exhaustive coverage claim.",
+  "context_read": [
+    "README.md",
+    "README-zh.md",
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "CHANGELOG.md (recent v0.3.11/v0.3.10 entries)",
+    "sources/weekly-2026-12-07-foundations.json",
+    "docs/03-architecture-deployment.md",
+    "docs/en/03-architecture-deployment.md"
+  ],
+  "search_log": [
+    {
+      "purpose": "Recent primary discovery",
+      "queries": [
+        "\"scaling laws\" \"pretraining\" after:2026-12-07 before:2026-12-15",
+        "\"compute-optimal\" after:2026-12-07 before:2026-12-15",
+        "\"scaling\" \"data\" \"language models\" site:arxiv.org/abs/2612",
+        "\"scaling\" \"MoE\" after:2026-12-07 before:2026-12-15"
+      ],
+      "result": "Found recent MoE initialization, denoising-objective, injected-knowledge and loss-landscape candidates alongside older and nonprimary pages. Dates were resolved against original arXiv submission histories."
+    },
+    {
+      "purpose": "Bounded follow-up discovery",
+      "queries": [
+        "site:arxiv.org/abs/2612 \"compute-optimal\" \"December\"",
+        "\"scaling laws\" \"mixture\" \"December 2026\"",
+        "\"pretraining\" \"scaling\" after:2026-12-07 before:2026-12-15 -site:learnable.d4dummies.com -site:wikipedia.org -site:explain-ai.org"
+      ],
+      "result": "Resolved original metadata for candidates; selected Poisson Init for one deeper T3 audit. World Labs Atlas and SteerS1 leads passed to parent/T7 rather than adopted here."
+    },
+    {
+      "purpose": "Method artifacts and independent replication",
+      "queries": [
+        "\"Poisson-Kernel Attention Initialization\" github",
+        "\"Poisson-Kernel Attention Initialization\" reproduction"
+      ],
+      "result": "Returned original paper and secondary summaries/mirrors, plus a low-view YouTube summary. No independently verified method repository or experimental replication established; no secondary scientific claims adopted."
+    }
+  ],
+  "previous_items_rechecked": [
+    {
+      "id": "bu2026universalscaling",
+      "title": "Universal scaling law",
+      "url": "https://arxiv.org/abs/2611.35517",
+      "first_published_utc": "2026-11-26T04:15:45Z",
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_scope": "Metadata, abstract and submission history only this week.",
+      "decision": "Unchanged; retain earlier targeted full-text review date."
+    },
+    {
+      "id": "wang2026curationgap",
+      "title": "Advancement or Acceleration? How Data Curation Improves LLM Training",
+      "url": "https://arxiv.org/abs/2610.36983",
+      "first_published_utc": "2026-10-27T10:34:29Z",
+      "latest_version_verified": "v2",
+      "last_revised_utc": "2026-11-23T15:38:17Z",
+      "reading_scope": "Metadata, abstract and submission history only this week.",
+      "decision": "Unchanged; no new correction beyond the v2 diagnostic already integrated."
+    },
+    {
+      "id": "yu2026effectivelrschedule",
+      "title": "Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training",
+      "url": "https://arxiv.org/abs/2610.40362",
+      "first_published_utc": "2026-10-29T16:15:08Z",
+      "latest_version_verified": "v2",
+      "last_revised_utc": "2026-11-18T17:03:49Z",
+      "reading_scope": "Metadata, abstract and submission history only this week.",
+      "decision": "Unchanged; no new full-text comparison claimed."
+    },
+    {
+      "id": "benhaim2026crossentropygap",
+      "title": "The Cross-Entropy Gap: Scaling Laws for Sign Descent and Gradient Descent",
+      "url": "https://arxiv.org/abs/2612.02334",
+      "first_published_utc": "2026-12-01T18:02:22Z",
+      "latest_version_verified": "v1",
+      "last_revised_date": null,
+      "reading_scope": "Metadata, abstract and submission history only this week.",
+      "decision": "Unchanged; preserve December 7 evidence conditions and review date."
+    }
+  ],
+  "decisions": [
+    {
+      "source_record": {
+        "id": "wu2026poissoninit",
+        "title": "Poisson-Kernel Attention Initialization for Sparse MoE Pretraining",
+        "authors": [
+          "Jiang Wu",
+          "Yutong Song",
+          "Hongbo Wang",
+          "Guanghe Cao",
+          "Jeff Lei Liang"
+        ],
+        "year": 2026,
+        "date": "2026-12-08",
+        "first_published_date": "2026-12-08",
+        "first_published_utc": "2026-12-08T11:03:15Z",
+        "last_revised_date": "2026-12-10",
+        "last_revised_utc": "2026-12-10T07:51:48Z",
+        "version": "v2",
+        "version_read": "v2",
+        "latest_version_verified": "v2",
+        "url": "https://arxiv.org/abs/2612.12933",
+        "full_text_url": "https://arxiv.org/html/2612.12933v2",
+        "doi": "10.48550/arXiv.2612.12933",
+        "type": "paper",
+        "branch": "architecture-sparse-capacity-context-initialization",
+        "problem": "Balanced expert routing and nominal active parameters do not guarantee useful learning in shallow sparse layers.",
+        "insight": "Weak upstream context can limit experts even when reducing optimizer epsilon restores their weight norms.",
+        "method": "Learned pre-RoPE query/key biases initialize local-to-global attention windows; head output projections are variance-calibrated. Same-seed MLA/AdamW pretraining compares auxiliary supervision, local convolution and other initialization controls.",
+        "result": "In one 4.89B-total/0.244B-active non-embedding MoE, the authors report 39% fewer tokens to the standard run's 20k-step loss, with all 31 MoE blocks passing the specified attention and expert masking tests.",
+        "limitation": "One backbone, scale, corpus and optimizer; same-seed reruns test numerical drift, not seed robustness. No downstream or frontier-scale efficiency law, complete research-cost comparison, or independent replication established.",
+        "reading_depth": "full_text_targeted",
+        "verification_date": "2026-12-14",
+        "sections_read": "Original metadata/history; v2 introduction, §§2–4, limitations §6, Algorithm 1, Tables 1–7, E.1–E.5, selected implementation/theory discussion and figure captions. v1 main setup/results compared to identify unchanged headline measurements; not a full version diff. Did not verify every proof, inspect plot pixels, execute code or reproduce training.",
+        "synthesis_status": "proposed",
+        "changes_existing_conclusion": "Adds a condition on useful sparse capacity after load balancing: context and initialization can prevent nominal active parameters from learning. Does not change fitted MoE scaling exponents or establish universal token savings.",
+        "evidence_status": "Original v2 methods, controls, loss targets, throughput qualifications and same-seed stability scope verified; code release and independent replication not established.",
+        "independent_replication": false
+      },
+      "decision": "Propose one compact T3 subsection after the DeepSeek-V3 load-balancing discussion and before systems scaling. No new canonical record for the remaining candidates from this subtask.",
+      "evidence_audit": {
+        "model_and_budget": {
+          "total_nonembedding_parameters": 4890000000,
+          "active_nonembedding_parameters": 244000000,
+          "blocks": 32,
+          "moe_blocks": 31,
+          "selected_routed_experts": 8,
+          "routed_experts": 512,
+          "shared_experts": 1,
+          "hidden_dimension": 768,
+          "heads": 16,
+          "corpus": "FineWeb-Edu",
+          "context_tokens": 4096,
+          "tokens_per_step": 262144,
+          "steps": 20000,
+          "reported_training_tokens": "5.2B",
+          "optimizer": "AdamW",
+          "epsilon": 1e-08,
+          "peak_lr": 0.0006,
+          "warmup_steps": 2000,
+          "cosine_horizon_steps": 90000,
+          "minimum_lr": 6e-05,
+          "control": "Identical backbone initial tensors via independent per-tensor RNG, seed and data order. Fixed recipe, not matched best-per-method hyperparameter searches."
+        },
+        "metrics": {
+          "base_loss_20k": 2.7863,
+          "poisson_loss_20k": 2.7001,
+          "base_target_crossing_poisson_step": "12.3k (author reported)",
+          "tokens_saved_vs_base": "39% reported, rounded; fixed target within this trajectory",
+          "other_baseline_targets": "Poisson reaches ShortConv's 20k loss at 14.7k (26% fewer tokens) and LLAL's at 16.5k (18%). Do not confuse these with Table 1's baseline-to-Base savings (ShortConv 17%, LLAL 26%).",
+          "active_attention_blocks": {
+            "base": 14,
+            "poisson": 31
+          },
+          "active_expert_blocks": {
+            "base": 28,
+            "poisson": 31
+          },
+          "activity_definition": "round(masking loss rise, 3) >= 0.005 nats. Attention probe 524,288 tokens; routed-expert probe 2,097,152. Residual/shared paths retained. This is block participation, not all individual experts or coordinates learning.",
+          "validation_splits": "2M-token split at multiples of 2,500 and final step; other logging uses 4M. Common 4M reevaluation preserves final ranking; do not compare unlike split losses as one exact curve."
+        },
+        "mechanism_controls": [
+          "Zero-gradient saddle concerns the purely positional bilinear score, not all content attention gradients. Initial uniformity is an expectation/approximation, not exact uniform attention for every random head.",
+          "Biases remain trainable and add 544 scalars per block (17,408 total); attention operator and objective are retained. Do not describe the parameterization as literally unchanged or parameter-free.",
+          "Output-variance calibration uses an independence/equal-variance approximation for values and harmonic-mean uniform pooling. Nonzero output projections preserve step-zero context and gradients.",
+          "Partial-depth versus full-depth local initialization supports a context-coverage interpretation. The surrogate and interventions do not uniquely identify cross-layer competition as the only causal mechanism.",
+          "Scaled epsilon comparison: default Poisson 2.7001 versus scaled-epsilon 2.6995 at 20k. This targets optimizer stalling, but does not generalize to Muon.",
+          "Output-zeroing comparison holds scaled expert epsilon fixed: calibrated nonzero output 2.6995 versus zeroed 2.7077. It is not a default-epsilon-only ablation.",
+          "At 6k, Poisson 2.9394 and shifted Cauchy 2.9382 differ by .0012, below duplicate-Base numerical drift .0041. The results support structured context initialization more clearly than a unique superiority of the Poisson kernel."
+        ],
+        "cost_and_replication": [
+          "E.4 reports median training-step times within 1–2% of Base on 8 H100 GPUs, including an adjacent cluster for Cauchy/Poisson. Main text's 1% shorthand is narrower; use appendix range. Windows measured are steps 500–4,000 and 4,500–6,000, not a complete time-to-target or inference benchmark.",
+          "LLAL overhead 4.8% during auxiliary phase; ShortConv 3.5–3.6%. Token savings are not measured end-to-end research/tuning-cost savings.",
+          "E.5 duplicates Base with identical code, seed 0 and batch order; final loss gap .0014. Independent executions are not independent seeds and do not quantify initialization/data sampling uncertainty.",
+          "20k horizon is only part of the specified 90k cosine schedule. No controlled multi-scale or long-run compute-optimal frontier established.",
+          "Open-model weight diagnostics are observational checks on released checkpoints, not independent reproduction of the proposed training intervention.",
+          "No primary method repository or independently reproduced training result established in the bounded artifact search."
+        ],
+        "version_scope": "v1 and v2 share the inspected main loss/target/activity measurements. v2 has expanded/reorganized text; do not label those headline experiments new in v2, or claim every version difference was audited."
+      },
+      "proposed_heading_en": "Balanced Routing Still Needs Useful Context",
+      "proposed_heading_zh": "负载均衡之后，专家仍需要有用的上下文",
+      "proposed_en": "Balanced routing leaves another condition on useful capacity: shallow experts must receive learnable context. Wu et al. trace stalled updates in a sparse MLA model to weak early contextual mixing. Lowering AdamW's epsilon can restore norms without restoring contribution. Their Poisson initialization gives trainable pre-RoPE biases local-to-global windows and calibrates head outputs, retaining the attention operator and training objective. [Wu et al., 2026, §§2–4](https://arxiv.org/html/2612.12933v2)\n\nWith 4.89B total and 0.244B active non-embedding parameters, top-8/512 routing and 5.2B FineWeb-Edu tokens, the same-seed comparison reports 39% fewer tokens to the standard run's 20k-step loss. All 31 MoE blocks pass attention and expert masking thresholds (rounded loss increases of at least 0.005 nats); this does not establish that every expert learns. Appendix E reports training-step times within 1–2% of Base. These early-horizon runs use a 90k-step cosine schedule; they do not establish a new scaling exponent. Only one MLA/AdamW backbone is tested; duplicate runs measure same-seed numerical drift. Downstream gains, other optimizers, independent-seed robustness and complete research costs remain unresolved. [Same paper, §6 and Appendix E](https://arxiv.org/html/2612.12933v2)",
+      "proposed_zh": "负载均衡仍给有效容量留下另一个条件：浅层专家必须接收到可学习的上下文。Wu 等人把稀疏 MLA 模型中的更新停滞追溯到早期较弱的上下文混合。降低 AdamW 的 epsilon 可以恢复权重范数，却未必恢复功能贡献。其 Poisson 初始化为可训练的 RoPE 前偏置赋予从局部到全局的窗口，并校准各头的输出，同时保留注意力算子与训练目标。[Wu 等，2026，§§2–4](https://arxiv.org/html/2612.12933v2)\n\n在总非嵌入参数 4.89B、激活非嵌入参数 0.244B、top-8/512 路由和 5.2B FineWeb-Edu token 的设置中，相同随机种子的比较报告：达到标准运行第 20k 步的损失，所需 token 减少 39%。全部 31 个 MoE 块均通过注意力与专家屏蔽阈值（损失增量保留三位小数后至少为 0.005 nats）；这不代表每个专家都在学习。附录 E 报告训练单步耗时与 Base 相差在 1–2% 内。这些早期训练结果采用 90k 步的余弦调度，没有建立新的规模指数。实验仅覆盖一种 MLA/AdamW 骨干；重复运行衡量的是同种子数值漂移。下游收益、其他优化器、跨种子稳健性与完整研究成本仍待核验。[同上，§6、附录 E](https://arxiv.org/html/2612.12933v2)",
+      "translation_review": "Proposed paragraphs checked together for parameter definitions, target-loss rather than compute savings, masking rather than individual-expert activity, appendix throughput range, same-seed versus independent-seed replication, and unresolved scope. Integrating editor must review actual placement before updating canonical fingerprints.",
+      "integration_note": "Inserted by parent request into both T3 chapters after DeepSeek-V3 and before systems scaling. Chapter dates updated; no manifest/fingerprint/state changes. English/Chinese paragraphs compared after insertion for claims, numbers, links and limits."
+    }
+  ],
+  "queue": [
+    {
+      "title": "Language Denoising Objectives Extend the Value of Limited Data",
+      "authors": [
+        "Justin Lovelace",
+        "Christian Belardi",
+        "Srivatsa Kundurthy",
+        "Shriya Sudhakar",
+        "Kilian Q. Weinberger"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.16107",
+      "first_published_utc": "2026-12-10T04:42:31Z",
+      "version": "v1",
+      "last_revised_date": null,
+      "branch": "effective-data-repetition-objective",
+      "reading_depth": "abstract_metadata",
+      "old_problem": "Repeated passes over a finite corpus can overfit.",
+      "mechanism_claim": "Combine resampled denoising corruptions with language modeling.",
+      "evidence_conditions": "Original abstract claims reduced overfitting and pre/midtraining benefits; methods, data exposure and tuning accounting not inspected.",
+      "new_limitation": "Need corruption/token budget, generation cost, held-out split and matched recipe audit.",
+      "decision": "Queue; no body claim adopted.",
+      "changes_existing_conclusion": false,
+      "independent_replication": false
+    },
+    {
+      "title": "Pretraining Loss Landscape Predicts Downstream Task Performance of Instruction-tuned and Quantized Large Language Models",
+      "authors": [
+        "Gennaro Gala",
+        "Johannes C. Thiele",
+        "Xin Wang"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.18699",
+      "first_published_utc": "2026-12-11T15:36:53Z",
+      "version": "v1",
+      "last_revised_date": null,
+      "branch": "prediction-deployment-loss-landscape",
+      "reading_depth": "abstract_metadata",
+      "old_problem": "Scalar pretraining loss may omit relevant downstream differences.",
+      "mechanism_claim": "Use local loss-landscape information to predict instruction-tuned and quantized performance within families.",
+      "evidence_conditions": "Metadata and abstract only; no independent holdout or feature-cost audit.",
+      "new_limitation": "Need fit/holdout separation, family confounds, feature computation and selection-cost controls.",
+      "decision": "Queue; no body claim adopted.",
+      "changes_existing_conclusion": false,
+      "independent_replication": false
+    },
+    {
+      "title": "A Scaling Law for Injected Knowledge over Occurrence Frequency, Model Size, and Token Budget",
+      "authors": [
+        "Teppei Suzuki"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.10204",
+      "first_published_utc": "2026-12-07T02:20:41Z",
+      "version": "v1",
+      "last_revised_date": null,
+      "branch": "effective-data-knowledge-frequency",
+      "reading_depth": "abstract_metadata",
+      "old_problem": "Aggregate language loss does not directly predict the learnability of an injected fact.",
+      "mechanism_claim": "Fit a frequency/model/token relation for synthetic facts with paraphrases.",
+      "evidence_conditions": "Abstract describes pseudo-entity facts and four-choice evaluation; methods and extrapolation selection not audited.",
+      "new_limitation": "Need frequency versus unique-data accounting, target-construction cost, held-out model/fit independence and task-format robustness.",
+      "decision": "Queue; no body claim adopted.",
+      "changes_existing_conclusion": false,
+      "independent_replication": false
+    },
+    {
+      "title": "PreTrainBench: Can Agents Automate Pre-Training?",
+      "authors": [
+        "Aniketh Garikaparthi",
+        "Michael Ofengenden",
+        "Ben Rank",
+        "Hardik Bhatnagar",
+        "Adhiraj Ghosh",
+        "John Kitaoka",
+        "Maksym Andriushchenko"
+      ],
+      "primary_url": "https://pretrainbench.org/blog/can-agents-automate-pretraining/",
+      "project_url": "https://pretrainbench.org/",
+      "institution_url": "https://www.matsprogram.org/research/pretrainbench",
+      "branch": "training-budget-research-automation",
+      "type": "author_or_institution_project_report",
+      "observed_date": "2026-12-14",
+      "first_publication_date": null,
+      "version": null,
+      "reading_depth": "official_report_sections",
+      "sections_read": "Official homepage/leaderboard rules, launch report setup and results, compute comparison, contamination controls, budget/hardware/reasoning ablations and stated limitations.",
+      "date_evidence": "Official launch displays December 2026 without exact day. Preserve Dec7 record: MATS December 5 listing versus secondary December 4 announcement is unresolved.",
+      "access_change": "Homepage and exact official launch URL now readable; previous access failure is resolved, not evidence of a newly published report.",
+      "old_problem": "Fixed-recipe training benchmarks omit research allocation among data, architecture, tuning and final training.",
+      "mechanism_claim": "Agents conduct pretraining research under controlled GPU/time resources, then models are externally evaluated.",
+      "evidence_conditions": [
+        "Main launch cohort: 24 runs, 8 agents, 16 H100 for 24h (384 GPUh). Current homepage: 27 runs, 9 agents including Minimax M4; do not mix cohorts.",
+        "There are exploratory 256/384/1048 GPUh and B200/hardware/reasoning ablations, with few runs and changed resource policies; not merely a single-budget study.",
+        "22 downstream tasks and weighted held-out text; overlap screening and separate final evaluation are described. Removing flagged question overlaps changed scores by at most .54 in the 24-run cohort; this is not a proof of no contamination.",
+        "Reported efficiency multipliers use final-model training proxy 6 * active parameters * tokens against Delphi/Olmicro references. GPU research experiments and agent inference costs are excluded from that multiplier, although the benchmark GPU envelope includes experimentation."
+      ],
+      "new_limitation": "Heterogeneous and sparse budget ablations, reference-quality choices and excluded agent/research costs prevent a causal autonomous-research productivity multiplier or clean joint scaling exponent.",
+      "decision": "Keep in queue with access and reading-depth update. No canonical promotion in this subtask; preserve dynamic cohort/date distinctions.",
+      "changes_existing_conclusion": false,
+      "independent_replication": false
+    }
+  ],
+  "delegated_discoveries": [
+    {
+      "url": "https://worldlabs.ai/papers/atlas.pdf",
+      "label": "World Labs Atlas",
+      "decision": "Primary PDF lead passed to parent/T7; not audited or adopted here."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15277",
+      "label": "SteerS1",
+      "decision": "Lead passed to parent/T7; exact title/methods and metadata audit delegated."
+    },
+    {
+      "url": "https://research.yandex.com/publications/scaling-laws-for-sae-training-data",
+      "label": "Scaling laws for SAE training data",
+      "decision": "Parent-provided institution listing lead; not researched here to keep one-candidate audit bounded. December listing does not establish new first publication."
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.23591",
+      "label": "Asymmetric Scaling Laws from Sparse Features",
+      "decision": "Parent-provided December 8 mirror-date lead; no primary version verification here. Do not treat mirror date as revision evidence."
+    }
+  ],
+  "incidental_community_observation": {
+    "url": "https://www.youtube.com/watch?v=qnm_48itVX0",
+    "title": "Poisson-Kernel Attention Init for Sparse MoE (arXiv:2612.12933)",
+    "channel": "People and Code",
+    "publication_date_in_index": "2026-12-09",
+    "observed_date": "2026-12-14",
+    "visible_index_metrics": {
+      "views": 2,
+      "likes": 0,
+      "channel_followers": 1
+    },
+    "metric_timestamp": "Unknown; search-index snapshot, not a live platform observation.",
+    "decision": "Incidental result below any high-attention criterion; no video watched or scientific evidence adopted. Dedicated platform discovery belongs to community editor."
+  },
+  "access_and_coverage_limits": [
+    "Date-filtered search returned old and secondary results; original submission histories were used for adopted dates. Search is bounded and not an exhaustive arXiv/institution/social crawl.",
+    "Original arXiv metadata and HTML were accessible for the selected candidate. Retrieved v1/v2 main sections support only the explicitly noted targeted comparison, not a full version diff.",
+    "No code execution, paper-figure pixel inspection, exhaustive theory proof review or independent training reproduction performed.",
+    "Remaining new papers received abstract/metadata reading only. Official PreTrainBench sections are a report audit rather than a reproduced benchmark; new access does not automatically justify main-text adoption.",
+    "No third-party full text, credentials or unrelated files written. Parent later authorized insertion into the two T3 chapter files; only this weekly record and that language pair were changed by this subtask."
+  ],
+  "editorial_summary": "One distinct T3 condition on useful sparse capacity is proposed, with bounded loss/throughput evidence and replication limits. Existing Universal, curation, AIR and Cross-Entropy versions are unchanged. Three new papers remain shallow-reading candidates; PreTrainBench's previous access blocker is resolved but heterogeneous budget and cost controls prevent a broad productivity/scaling conclusion."
+}

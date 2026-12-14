@@ -2094,5 +2094,198 @@
       "independent_replication_found": false,
       "independent_replication_scope": "Not established; no exhaustive reproduction search."
     }
+  },
+  {
+    "id": "liu2026levjepascaling",
+    "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+    "authors": [
+      "Andy Zeyi Liu",
+      "Haoran Sun",
+      "Yagiz Devre",
+      "Lukas Kuhn",
+      "Michael Li",
+      "Lucas Maes",
+      "Lucas Baker",
+      "Randall Balestriero",
+      "John Sous"
+    ],
+    "year": 2026,
+    "date": "2026-12-03",
+    "first_published": "2026-12-03",
+    "first_published_date": "2026-12-03",
+    "first_published_utc": "2026-12-03T18:29:31Z",
+    "last_revised_date": "2026-12-04",
+    "last_revised_utc": "2026-12-04T18:07:42Z",
+    "type": "paper",
+    "branch": [
+      "T7",
+      "T2",
+      "T1"
+    ],
+    "version": "v2",
+    "version_read": "v2",
+    "latest_version_verified": "v2",
+    "verification_date": "2026-12-14",
+    "reading_depth": "full_text_targeted",
+    "independent_replication": false,
+    "url": "https://arxiv.org/abs/2612.06223",
+    "full_text_url": "https://arxiv.org/html/2612.06223v2",
+    "synthesis_status": "incorporated",
+    "problem": "有限视频语料必须重复使用时，潜在空间自监督怎样联合分配编码器规模、独立数据与训练暴露量，并将损失预测连接到任务能力？",
+    "insight": "区分片段库存与抽样暴露，按数据源重复次数折扣有效数据；有效容量与数据量相关。新鲜数据极限需要与实际重复混合数据分开推导。",
+    "method": "One shared encoder/projector256d matches global224-square and six local96-square views of the same16frames with95%patch drop; SIGReg weight.06. This is spatial-view matching, not future-frame/action prediction. Approximately170k video hours; BVD/PE/K710/SSv2 draws70/15/10/5%. Unique64-frame segments differ from sampled16-frame windows; augmentation is not new independent information. Encoder sizes5.49M,21.6M,85.6M,303.1M,630.7M,1011.1M;18runs/356checkpoints. Equal-run-weight log-Huber fit with7parameters and matrix-operation exponent q=.942. EMA.99, fixed40batches×1024 examples,2048heldoutsegments/source; three evaluations with<=.25%relative improvement define convergence. Test-loss evaluation also informs stopping; not an untouched final outcome.",
+    "result": "Four held-out ViT-L subsets1/16,1/8,1/4,1/2 give139checkpoints: total-loss MAPE1.315% checkpoint-weighted or1.333% equal-run; full-corpus ViT-L and largerH/Galreadyinfit. Largest point error4.188%;18leave-one-run-out refits mean1.75%. Mainfit alpha.264,beta.326,tauD6.374,tauN64.03,E.110. Fresh-limit two-stage fit yields T*proportionalN*^.489; first nominal BVDpass already27%repeatedsegmentdraws. Two-stage heldoutMAPE1.72% vsmain1.31%; both fit currentrange, not equivalence outside it. Downstream cooledloss Pearson correlations ImageNet-.898,SSv2-.985,LIBERO-.871, the latter only5finalpoints.",
+    "limitation": "Regularizer contributes to loss floor; not irreducible data entropy or cross-entropy. Four configuration trajectories inside trained-size bracket, not largest-unseen-model forecast; checkpoints correlated, no independent-training-seed confidence claim. Finite Gaussian regularizer expectation~1.05246 contributes~.0631atlambda.06. Matrix FLOPs include7views/projector/regularizer but exclude full I/O/wallclock anddownstream budgets. No entirely fresh-data checkpoint: smaller sources repeat8.3/11/44.5times atoneBVDpass. Inferred95%effectiveexposure is not73%freshfraction. Fresh-limit exponent is model-derived; alternative fits remain plausible. Downstream checkpoints use2BVDpasses+10%cooldown, attentive probes7.34M–94.66M andpolicies43M–553.7M growwithencoder. LIBEROpretrain scores69.60/84.75/81.55/88.40/86.20 notmonotonic; separatelytrainedpolicy is notzero-shot. Same-size fine-tunedvsbase comparisons pairpolicyseed7,batches/noise, notindependentmultiseed cross-size evidence. No universal superiority over Chinchilla or controlled encoder-only costquality frontier.",
+    "sections_read": "arXiv abstract/authors/version history; HTML §§2.1–2.4,3.1–3.4,4setup,5.1–5.2,6selectedcomparisonconditions,7–8;AppendixE.2expectation,E.3capacity,E.4fit/validation,E.5ablation,Gintro/G.1/G.2setupandTable16selectedresults. No complete theorem audit, figure-pixel inspection, code execution or experimental rerun.",
+    "changes_existing_conclusion": "Extends visual self-supervision into a repeated-data resource-allocation branch while separating latent loss, fresh-data projections and downstream head/policy costs. Does not overturn language-model budget laws.",
+    "version_note": "arXiv comments describe v2 as affiliation-only with no technical changes; author-reported, not independently source-diffed.",
+    "reproducibility": {
+      "independent_replication_found": false,
+      "scope": "Bounded exact-title and replication query found no verified independent reproduction. Original LeVJEPA project2608.27395 is distinct from this scaling study and is not treated as its reproducibility release."
+    }
+  },
+  {
+    "id": "wu2026poissoninit",
+    "title": "Poisson-Kernel Attention Initialization for Sparse MoE Pretraining",
+    "authors": [
+      "Jiang Wu",
+      "Yutong Song",
+      "Hongbo Wang",
+      "Guanghe Cao",
+      "Jeff Lei Liang"
+    ],
+    "year": 2026,
+    "date": "2026-12-08",
+    "first_published_date": "2026-12-08",
+    "first_published_utc": "2026-12-08T11:03:15Z",
+    "last_revised_date": "2026-12-10",
+    "last_revised_utc": "2026-12-10T07:51:48Z",
+    "version": "v2",
+    "version_read": "v2",
+    "latest_version_verified": "v2",
+    "url": "https://arxiv.org/abs/2612.12933",
+    "full_text_url": "https://arxiv.org/html/2612.12933v2",
+    "doi": "10.48550/arXiv.2612.12933",
+    "type": "paper",
+    "branch": [
+      "T3",
+      "T1"
+    ],
+    "problem": "Balanced expert routing and nominal active parameters do not guarantee useful learning in shallow sparse layers.",
+    "insight": "Weak upstream context can limit experts even when reducing optimizer epsilon restores their weight norms.",
+    "method": "Learned pre-RoPE query/key biases initialize local-to-global attention windows; head output projections are variance-calibrated. Same-seed MLA/AdamW pretraining compares auxiliary supervision, local convolution and other initialization controls.",
+    "result": "In one 4.89B-total/0.244B-active non-embedding MoE, the authors report 39% fewer tokens to the standard run's 20k-step loss, with all 31 MoE blocks passing the specified attention and expert masking tests.",
+    "limitation": "One backbone, scale, corpus and optimizer; same-seed reruns test numerical drift, not seed robustness. No downstream or frontier-scale efficiency law, complete research-cost comparison, or independent replication established.",
+    "reading_depth": "full_text_targeted",
+    "verification_date": "2026-12-14",
+    "sections_read": "Original metadata/history; v2 introduction, §§2–4, limitations §6, Algorithm 1, Tables 1–7, E.1–E.5, selected implementation/theory discussion and figure captions. v1 main setup/results compared to identify unchanged headline measurements; not a full version diff. Did not verify every proof, inspect plot pixels, execute code or reproduce training.",
+    "synthesis_status": "incorporated",
+    "changes_existing_conclusion": "Adds a condition on useful sparse capacity after load balancing: context and initialization can prevent nominal active parameters from learning. Does not change fitted MoE scaling exponents or establish universal token savings.",
+    "evidence_status": "Original v2 methods, controls, loss targets, throughput qualifications and same-seed stability scope verified; code release and independent replication not established.",
+    "independent_replication": false,
+    "evidence_audit": {
+      "model_and_budget": {
+        "total_nonembedding_parameters": 4890000000,
+        "active_nonembedding_parameters": 244000000,
+        "blocks": 32,
+        "moe_blocks": 31,
+        "selected_routed_experts": 8,
+        "routed_experts": 512,
+        "shared_experts": 1,
+        "hidden_dimension": 768,
+        "heads": 16,
+        "corpus": "FineWeb-Edu",
+        "context_tokens": 4096,
+        "tokens_per_step": 262144,
+        "steps": 20000,
+        "reported_training_tokens": "5.2B",
+        "optimizer": "AdamW",
+        "epsilon": 1e-08,
+        "peak_lr": 0.0006,
+        "warmup_steps": 2000,
+        "cosine_horizon_steps": 90000,
+        "minimum_lr": 6e-05,
+        "control": "Identical backbone initial tensors via independent per-tensor RNG, seed and data order. Fixed recipe, not matched best-per-method hyperparameter searches."
+      },
+      "metrics": {
+        "base_loss_20k": 2.7863,
+        "poisson_loss_20k": 2.7001,
+        "base_target_crossing_poisson_step": "12.3k (author reported)",
+        "tokens_saved_vs_base": "39% reported, rounded; fixed target within this trajectory",
+        "other_baseline_targets": "Poisson reaches ShortConv's 20k loss at 14.7k (26% fewer tokens) and LLAL's at 16.5k (18%). Do not confuse these with Table 1's baseline-to-Base savings (ShortConv 17%, LLAL 26%).",
+        "active_attention_blocks": {
+          "base": 14,
+          "poisson": 31
+        },
+        "active_expert_blocks": {
+          "base": 28,
+          "poisson": 31
+        },
+        "activity_definition": "round(masking loss rise, 3) >= 0.005 nats. Attention probe 524,288 tokens; routed-expert probe 2,097,152. Residual/shared paths retained. This is block participation, not all individual experts or coordinates learning.",
+        "validation_splits": "2M-token split at multiples of 2,500 and final step; other logging uses 4M. Common 4M reevaluation preserves final ranking; do not compare unlike split losses as one exact curve."
+      },
+      "mechanism_controls": [
+        "Zero-gradient saddle concerns the purely positional bilinear score, not all content attention gradients. Initial uniformity is an expectation/approximation, not exact uniform attention for every random head.",
+        "Biases remain trainable and add 544 scalars per block (17,408 total); attention operator and objective are retained. Do not describe the parameterization as literally unchanged or parameter-free.",
+        "Output-variance calibration uses an independence/equal-variance approximation for values and harmonic-mean uniform pooling. Nonzero output projections preserve step-zero context and gradients.",
+        "Partial-depth versus full-depth local initialization supports a context-coverage interpretation. The surrogate and interventions do not uniquely identify cross-layer competition as the only causal mechanism.",
+        "Scaled epsilon comparison: default Poisson 2.7001 versus scaled-epsilon 2.6995 at 20k. This targets optimizer stalling, but does not generalize to Muon.",
+        "Output-zeroing comparison holds scaled expert epsilon fixed: calibrated nonzero output 2.6995 versus zeroed 2.7077. It is not a default-epsilon-only ablation.",
+        "At 6k, Poisson 2.9394 and shifted Cauchy 2.9382 differ by .0012, below duplicate-Base numerical drift .0041. The results support structured context initialization more clearly than a unique superiority of the Poisson kernel."
+      ],
+      "cost_and_replication": [
+        "E.4 reports median training-step times within 1–2% of Base on 8 H100 GPUs, including an adjacent cluster for Cauchy/Poisson. Main text's 1% shorthand is narrower; use appendix range. Windows measured are steps 500–4,000 and 4,500–6,000, not a complete time-to-target or inference benchmark.",
+        "LLAL overhead 4.8% during auxiliary phase; ShortConv 3.5–3.6%. Token savings are not measured end-to-end research/tuning-cost savings.",
+        "E.5 duplicates Base with identical code, seed 0 and batch order; final loss gap .0014. Independent executions are not independent seeds and do not quantify initialization/data sampling uncertainty.",
+        "20k horizon is only part of the specified 90k cosine schedule. No controlled multi-scale or long-run compute-optimal frontier established.",
+        "Open-model weight diagnostics are observational checks on released checkpoints, not independent reproduction of the proposed training intervention.",
+        "No primary method repository or independently reproduced training result established in the bounded artifact search."
+      ],
+      "version_scope": "v1 and v2 share the inspected main loss/target/activity measurements. v2 has expanded/reorganized text; do not label those headline experiments new in v2, or claim every version difference was audited."
+    }
+  },
+  {
+    "id": "lu2026jevpts",
+    "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models",
+    "authors": [
+      "Yuheng Lu",
+      "Zeming Liu",
+      "Zeyang Lei",
+      "Yunhong Wang",
+      "Haifeng Wang"
+    ],
+    "year": 2026,
+    "date": "2026-12-09",
+    "first_published": "2026-12-09",
+    "first_published_date": "2026-12-09",
+    "first_published_utc": "2026-12-09T15:06:00Z",
+    "last_revised_date": null,
+    "last_revised_utc": null,
+    "type": "paper",
+    "branch": [
+      "T5",
+      "T3"
+    ],
+    "version": "v1",
+    "version_read": "v1",
+    "latest_version_verified": "v1",
+    "verification_date": "2026-12-14",
+    "reading_depth": "full_text_targeted",
+    "independent_replication": false,
+    "url": "https://arxiv.org/abs/2612.15110",
+    "full_text_url": "https://arxiv.org/html/2612.15110v1",
+    "synthesis_status": "incorporated",
+    "problem": "固定深度、一次概率读出的决策模型如何增加有效推理计算？在状态先于问题与选项的因果布局里，状态表示无法使用后续决策上下文。",
+    "insight": "把状态—问题—选项字段重复在一次预填充中，可增加上下文条件化的输入处理位置，而不增加模型深度或生成推理 token；连贯字段和顺序比名义输入长度更重要。",
+    "method": "One final next-token, option-restricted probability readout, with thinking disabled. JevPTS repeats complete state–question–options (SQO) fields while applying the chat template once. Each PTS comparison uses the same checkpoint and readout rule as its native layout. Four 4B checkpoints are evaluated on seven benchmarks, represented by eight columns because DecisionBench medium and hard are separated. JevPTS-Adaptation trains a Qwen3.5-4B LoRA adapter (rank 64, scale 128, dropout 0.05, learning rate 1e-4, frozen output head) on 22,367 cleaned Eikos records, revision cebb4a2, with rationales removed. One epoch balances one-, two- and three-copy inputs. Controls use 699 updates and match either supervised exposures or 77.55 million input tokens. Copy-budget evaluations hold the saved adapter fixed. Three seeds in the filler/shuffle controls concern replacement randomness, not independent training.",
+    "result": "Frozen Qwen3.5-4B JevBench accuracy rises from 77.92% to 83.55%. Across four checkpoints and eight evaluation columns, 29 of 32 scores improve; these are not 29 independent replications. The mixed adapter scores 90.48% with two copies, versus 85.71% for equal-token training and 86.15% for equal-exposure training under the same two-copy evaluation. Mixed training leads in six of eight columns; DecisionBench medium and Typed Decisions favor controls. In the paired length-control rerun, intact repetition scores 83.12%/90.48% for frozen/adapted models, versus 78.35%/83.55% with token shuffling and 80.52%/83.55% with spaces. The frozen rerun differs from the main 83.55% result by one question. Mixed-adapter JevBench accuracy is 90.48% at three copies and 90.04% at four. Batch-one latency for frozen Qwen3.5-4B rises from 39.18 ms for SQO to 57.14 ms for full repetition on one RTX PRO 6000.",
+    "limitation": "Evidence concerns 4B fixed-option decisions using released option orders, not a general law for open-ended generation. Equal input-token counts do not imply equal FLOPs or hardware time. The historical Eikos checkpoint is an external reference, not a controlled training comparison. Evaluation bootstrap intervals and three replacement seeds do not measure training-seed uncertainty. Many layouts and copy counts are examined on public benchmarks; an independent holdout for choosing the gate threshold or best layout was not established. Attention/probe observations alone do not prove reasoning; selected case studies are explicitly screened, and causal interventions have narrow scope. More copies can saturate or reverse gains. Latency excludes preprocessing, tokenization and layout selection, uses one GPU without KV-cache reuse, and changes with batching. No code or independent reproduction was executed. Inconsistent gating and aggregate-metric claims are excluded.",
+    "sections_read": "arXiv authors/history; HTML§§2.3–6/Limitations;Tables1–3; AppendixA implementation/training/readout/latency;B.1–B.4copy/length controls;C.1/C.1.1readout/gatingtables;D.1bootstrap/pairedtests withselectD.2method; case selection and intervention prose. No figure-pixel audit or code/data execution.",
+    "changes_existing_conclusion": "Adds a bounded input-processing axis alongside output tokens/recurrent depth: more supplied-context computation can improve one-readout decisions, but coherent layout, adaptation and measured deployment costs determine gains. This is a branch extension rather than a universal scaling law or invention of prompt repetition.",
+    "reproducibility": {
+      "code_status": "Paper states code/data will be publicly available; no repository verified in bounded search.",
+      "independent_replication_found": false,
+      "independent_replication_scope": "No independent reproduction found by exact title replication/GitHub queries; not exhaustive."
+    }
   }
 ]

@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-14",
+  "edition": "v0.3.12",
+  "technical_review": {
+    "T3": "Root reviewed actual bilingual insertion and delegated primary-source evidence audit; explicitly author diagnosis, fixed-loss token target, rounded three-decimal masking threshold and same-seed drift.",
+    "T5": "Root reviewed paired insertion and delegated methods/controls/cost audit; excludes inconsistent gate accuracy; not a general open-ended-generation law.",
+    "T7": "Root targeted primary read and four-paragraph bilingual review; independent frontier review confirms fit weighting, heldout bracket, nominal-pass repeats and downstream head/policy scaling. Chinese unique segments clarified as different segments, not statistical independence.",
+    "community": "One original-index/publisher-confirmed interview observation, no transcript or empirical scaling inference. Historical29entries untouched."
+  },
+  "translation_review": {
+    "date": "2026-12-14",
+    "chapters": [
+      "introduction.md",
+      "03-architecture-deployment.md",
+      "05-inference.md",
+      "07-multimodal.md",
+      "04-community-radar.md"
+    ],
+    "scope": "Five changed chapter pairs reviewed paragraph by paragraph for causal argument, numeric definitions, source locators and limitations. T3 separates fixed-loss token savings, rounded block masking and same-seed drift; T5 distinguishes coherent reprocessing, token matching, training uncertainty and physical latency, excluding inconsistent gate claims; T7 distinguishes configuration holdout from model extrapolation, nominal versus fresh data, regularized loss and growing downstream heads/policies. Community interview is discovery-only, with no transcript-based scientific claim. Unchanged chapter hashes and all29historical community entries retained. No scientific experiments rerun. Independent final T7 bilingual review passed; Chinese unique-segment wording changed to 不同的视频片段 to avoid implying statistical independence. Chinese layout copyedits preserve the same training configuration, timing exclusions and warning against collapsing different mechanisms into one binary verdict; reviewed against unchanged English."
+  },
+  "pdf_review": "All110English and79Chinese pages inspected through17contact sheets. Enlarged EN25–26,53–54,66–67,86–87 andZH19–20,38–39,47–48,61–62 checked. Three meaning-preserving Chinese copyedits correct line-leading punctuation. Full189page raster comparison changed onlyZH19,38,39, all rechecked at enlarged size. No remaining observed clipping, overlap, missing-glyph blocks, broken tables or flagged punctuation defects in this review scope. Contact sheets establish layout coverage, not full-size proofreading of every character. No scientific experiments rerun.",
+  "pdf_review_assignments": {
+    "root": "EN73–110 andZH49–79 contact sheets;ZH19–20,38–39,47–48,61–62 enlarged; finalZH19,38,39 copyedits",
+    "foundations": "EN1–72 contact sheets",
+    "community": "ZH1–48 contact sheets",
+    "frontier": "EN25–26,53–54,66–67,86–87 enlarged"
+  },
+  "pdfs": {
+    "en": {
+      "pages": 110,
+      "link_annotations": 878,
+      "display_formulas_rendered": 26,
+      "display_formula_fallbacks": 0,
+      "external_source_targets_verified": 432,
+      "external_link_occurrences_checked": 580,
+      "sha256": "880bd5aba78415e10a4a67d418a989e267386ceae73f6eae71b6730f60037796"
+    },
+    "zh-CN": {
+      "pages": 79,
+      "link_annotations": 864,
+      "display_formulas_rendered": 26,
+      "display_formula_fallbacks": 0,
+      "external_source_targets_verified": 432,
+      "external_link_occurrences_checked": 580,
+      "sha256": "49347e241239734d28858a4998cd7a9e5c606a361534ee792283490e77c043d8"
+    }
+  },
+  "actual_coverage": {
+    "catalog": 216,
+    "technical_sources_cited": 198,
+    "community": 30,
+    "technical_han_characters": 53055
+  },
+  "reading_depth_summary": {
+    "正文定向阅读": 166,
+    "摘要/引言": 3,
+    "摘要/元数据": 31,
+    "官方报告选段": 7,
+    "全文文字": 9
+  },
+  "limitations": [
+    "No independent scientific reproduction or complete source-code audit",
+    "No full-size proofreading of every page",
+    "No live social counters; indexed observation measurement time unknown",
+    "Queue reading depths remain distinct from technical synthesis"
+  ]
+}

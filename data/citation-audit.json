@@ -1,6 +1,6 @@
 {
-  "catalog_count": 213,
-  "cited_in_technical_chapters": 195,
+  "catalog_count": 216,
+  "cited_in_technical_chapters": 198,
   "chapters": [
     {
       "file": "01-predictability-budget.md",
@@ -19,9 +19,9 @@
     {
       "file": "03-architecture-deployment.md",
       "title": "T3　架构与部署：区分参数、FLOPs、显存和实际成本",
-      "han_characters": 5550,
-      "catalog_sources_cited": 24,
-      "all_external_links": 24
+      "han_characters": 5881,
+      "catalog_sources_cited": 25,
+      "all_external_links": 25
     },
     {
       "file": "04-posttraining.md",
@@ -33,9 +33,9 @@
     {
       "file": "05-inference.md",
       "title": "T5　推理预算与搜索：如何把更多计算变成更可靠的答案",
-      "han_characters": 9540,
-      "catalog_sources_cited": 38,
-      "all_external_links": 39
+      "han_characters": 10088,
+      "catalog_sources_cited": 39,
+      "all_external_links": 40
     },
     {
       "file": "06-theory-evaluation.md",
@@ -47,9 +47,9 @@
     {
       "file": "07-multimodal.md",
       "title": "第七章　视觉、多模态、扩散与机器人：扩大什么，才能改善目标能力？",
-      "han_characters": 8768,
-      "catalog_sources_cited": 32,
-      "all_external_links": 32
+      "han_characters": 9464,
+      "catalog_sources_cited": 33,
+      "all_external_links": 33
     }
   ],
   "external_links_without_catalog_match": {

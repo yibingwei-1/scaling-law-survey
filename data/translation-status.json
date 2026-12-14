@@ -2,16 +2,16 @@
   "schema_version": "1.0",
   "source_language": "zh-CN",
   "target_language": "en",
-  "reviewed_on": "2026-12-07",
+  "reviewed_on": "2026-12-14",
   "review_scope": "Complete chapter translations reviewed for argument, conditions, limitations, source-link multiplicity, and exact mathematics. Hashes detect later drift; they do not establish translation quality or independently revalidate the science.",
   "chapters": {
     "introduction.md": {
       "source_path": "docs/introduction.md",
       "translation_path": "docs/en/introduction.md",
-      "source_sha256": "41157e6b3a59f553d8bfa03e7d0d086dc69f82e97bdd7da182e13e5319dc2976",
-      "translation_sha256": "c31957be4888c0098ed570d33f1d6c12305948c6e9b7b999e621a327a13826f6",
+      "source_sha256": "16e57c4e44006738c51d1f66dfd210681c71283ea8e2f08a207c3e02d1014f8c",
+      "translation_sha256": "5a4dbc50aed9d5ce44f28bc60ca0090e7fd79128868e55715f1f06a04ece792f",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-07"
+      "reviewed_on": "2026-12-14"
     },
     "01-predictability-budget.md": {
       "source_path": "docs/01-predictability-budget.md",
@@ -32,10 +32,10 @@
     "03-architecture-deployment.md": {
       "source_path": "docs/03-architecture-deployment.md",
       "translation_path": "docs/en/03-architecture-deployment.md",
-      "source_sha256": "02720500af4a05bbb8381512911e32e91e6b6d752c830ec2c6809abe5a1d4aa2",
-      "translation_sha256": "bf16c67386a71668be1e300b1c09d545afa7e2d0e3f61f7e1cfcdd28dfbc090f",
+      "source_sha256": "b3910eb8f0ca2b9a2ee861ce1f65b64bd689ab1796ef1a2ae386ca4224798587",
+      "translation_sha256": "4234964593a25b0b2f45532583e5fe7cc3d53a87e14787a4ff72b38508b63c1b",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-10-26"
+      "reviewed_on": "2026-12-14"
     },
     "04-posttraining.md": {
       "source_path": "docs/04-posttraining.md",
@@ -48,10 +48,10 @@
     "05-inference.md": {
       "source_path": "docs/05-inference.md",
       "translation_path": "docs/en/05-inference.md",
-      "source_sha256": "d7ea06d394bcd284c1c1068a7615e22644bc1097c0a1470c36cfc8bbe04e168c",
-      "translation_sha256": "095e77bdb1f03d7fdda69c4169c3a4e72763c40f65e540754ba9947aaab7f6cd",
+      "source_sha256": "9af3419584f7e0168df8c6fcb198bd2bf565edfe06d4e5867d76690fa55a28bd",
+      "translation_sha256": "af58dbbf6ea38961f44535c798426f519180dac4a15a04c0c8feeb48ab515053",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-07"
+      "reviewed_on": "2026-12-14"
     },
     "06-theory-evaluation.md": {
       "source_path": "docs/06-theory-evaluation.md",
@@ -64,18 +64,18 @@
     "07-multimodal.md": {
       "source_path": "docs/07-multimodal.md",
       "translation_path": "docs/en/07-multimodal.md",
-      "source_sha256": "a1025da3ed2cb90665739761143aee7f1765bd0fa42f771f2a5ad322bbd80e21",
-      "translation_sha256": "9aeeeca36c5787758d4b93af66c9ac9f1e02b1864db5d33100f326f0cc1e9677",
+      "source_sha256": "5a1f0ecd87fff1f666e94f042a8540bd78d5fa9e0f78e5a71a5f172ffcb1553b",
+      "translation_sha256": "b813df7caaf764534c4098680731dbced833924782b573bb2d991f1a1976ffc6",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-05"
+      "reviewed_on": "2026-12-14"
     },
     "04-community-radar.md": {
       "source_path": "docs/04-community-radar.md",
       "translation_path": "docs/en/04-community-radar.md",
-      "source_sha256": "1db7022e4d1c27f700ea96d4c31e826fb29545d94395f1cc299934740b3d016e",
-      "translation_sha256": "572523c9e114047e9f9fc1e4aa727ee17e1b900a12031f7a9c174c917cc7df2e",
+      "source_sha256": "33d05050bc1ec1766b8ae35eb8a524f0a63be7c166511371c7e7f2a2bc3915cc",
+      "translation_sha256": "4e29a605cd758f12d6e35fd0e1ea4f4252e5df3161a61c12ded7d1d9327a2bcb",
       "status": "reviewed_translation",
-      "reviewed_on": "2026-12-07"
+      "reviewed_on": "2026-12-14"
     },
     "conclusion.md": {
       "source_path": "docs/conclusion.md",
@@ -101,13 +101,14 @@
     }
   },
   "latest_incremental_review": {
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "chapters": [
       "introduction.md",
+      "03-architecture-deployment.md",
       "05-inference.md",
-      "06-theory-evaluation.md",
+      "07-multimodal.md",
       "04-community-radar.md"
     ],
-    "scope": "Four changed chapter pairs reviewed paragraph by paragraph for argument, formulas, numeric conditions, reference multiplicity and limits. Independent cross-review checked LoopRes full-reply versus forced-thinking evaluation and nominal compute, Cross-Entropy Gap high-accuracy and residual assumptions, Anthropic nonmatched settings, METR retrospective target-proxy holdout, and self-editing distinct gate/final samples. Root verified final paired prose. Historical27community records and all unchanged chapter fingerprints retained. No scientific experiments rerun. Copyedit review: express the much-greater-than regime in words to avoid an unsupported inline PDF command; rephrase Chinese T5 lines without changing budget/stability meaning; date the old self-editing queue statement explicitly December2 in both languages and retain its narrow evidence status. Final Chinese copyedit substitutes the equivalent transition 反过来看 for 反之 to keep its comma with the text."
+    "scope": "Five changed chapter pairs reviewed paragraph by paragraph for causal argument, numeric definitions, source locators and limitations. T3 separates fixed-loss token savings, rounded block masking and same-seed drift; T5 distinguishes coherent reprocessing, token matching, training uncertainty and physical latency, excluding inconsistent gate claims; T7 distinguishes configuration holdout from model extrapolation, nominal versus fresh data, regularized loss and growing downstream heads/policies. Community interview is discovery-only, with no transcript-based scientific claim. Unchanged chapter hashes and all29historical community entries retained. No scientific experiments rerun. Independent final T7 bilingual review passed; Chinese unique-segment wording changed to 不同的视频片段 to avoid implying statistical independence. Chinese layout copyedits preserve the same training configuration, timing exclusions and warning against collapsing different mechanisms into one binary verdict; reviewed against unchanged English."
   }
 }

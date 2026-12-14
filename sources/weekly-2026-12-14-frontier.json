@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-14",
+  "window": {
+    "start": "2026-11-23",
+    "end": "2026-12-14",
+    "priority_after": "2026-12-07"
+  },
+  "baseline_edition": "v0.3.11",
+  "scope": "T4 post-training/RL and T5 inference; adjacent T3/T7 leads passed to root",
+  "method": "Primary-source incremental search, arXiv version histories, one targeted JevPTS methods/results/cost/selection audit. No independent experimental rerun or exhaustive literature search.",
+  "local_context_read": [
+    "README.md",
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "sources/weekly-2026-12-07-frontier.json",
+    "docs/en/05-inference.md existing branch context"
+  ],
+  "query_batches": [
+    {
+      "date": "2026-12-14",
+      "queries": [
+        "site:arxiv.org \"test-time scaling\" after:2026-12-07 before:2026-12-15",
+        "site:arxiv.org \"reinforcement learning\" \"scaling\" after:2026-12-07 before:2026-12-15",
+        "site:arxiv.org \"inference\" \"compute\" \"reasoning\" after:2026-12-07 before:2026-12-15"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "queries": [
+        "site:arxiv.org/abs/2612 \"reinforcement learning\" \"compute\"",
+        "site:arxiv.org/abs/2612 \"reasoning\" \"budget\"",
+        "site:arxiv.org \"test-time\" after:2026-11-23 before:2026-12-15 -diffusion -visual -robot"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "queries": [
+        "site:thinkingmachines.ai \"scaling\" after:2026-11-23 before:2026-12-15",
+        "site:research.google/blog \"reasoning\" after:2026-12-07 before:2026-12-15",
+        "site:arxiv.org/abs/2612 \"post-training\" \"scaling\""
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "queries": [
+        "\"reinforcement learning\" \"scaling\" \"December\" \"2026\" \"LLM\"",
+        "\"test-time scaling\" \"December\" \"2026\" -diffusion -visual -image",
+        "\"reasoning\" \"scaling\" \"December 10\" \"2026\""
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "queries": [
+        "\"JevPTS\" replication",
+        "\"0.41\" \"0.26\" \"0.11\" \"agent\" scaling",
+        "\"JevPTS\" github"
+      ]
+    }
+  ],
+  "access_limits": [
+    "Search filters returned older and peripheral sources; no claim of exhaustive coverage or absence of other recent work.",
+    "Exact primary arXiv pages and JevPTS HTML were accessible. One primary HTML copy and text extraction are retained only in git-ignored tmp/research-2026-12-14/frontier.",
+    "No direct community-platform observation was performed in this subtask; community agent handles that scope. No live popularity metric is asserted.",
+    "JevPTS paper says code/data will be public. No author release or independent replication established in bounded title/GitHub/replication queries; this does not prove none exists."
+  ],
+  "existing_source_checks": [
+    {
+      "url": "https://arxiv.org/abs/2611.31094",
+      "title": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+      "latest_version_verified": "v3",
+      "first_published_utc": "2026-11-23T17:38:43Z",
+      "last_revised_utc": "2026-12-03T17:13:20Z",
+      "checked_on": "2026-12-14",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Same as Dec7; previous methods audit not repeated."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.26172",
+      "title": "Budget Internalization: Fixed-Budget RLVR Trades Test-Time Scaling for In-Budget Accuracy",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-19T14:20:41Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-14",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Same as Dec7; previous methods audit not repeated."
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.35529",
+      "title": "Endogenous Forgetting in RL Post-Training",
+      "latest_version_verified": "v1",
+      "first_published_utc": "2026-11-26T04:31:05Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-14",
+      "reading_depth": "metadata_history",
+      "body_change": false,
+      "note": "Same as Dec7; previous methods audit not repeated."
+    }
+  ],
+  "recommended_body_additions": [
+    {
+      "source_record": {
+        "id": "lu2026jevpts",
+        "title": "JevPTS: Prefill Time Scaling for System-1 Decision Models",
+        "authors": [
+          "Yuheng Lu",
+          "Zeming Liu",
+          "Zeyang Lei",
+          "Yunhong Wang",
+          "Haifeng Wang"
+        ],
+        "year": 2026,
+        "date": "2026-12-09",
+        "first_published": "2026-12-09",
+        "first_published_date": "2026-12-09",
+        "first_published_utc": "2026-12-09T15:06:00Z",
+        "last_revised_date": null,
+        "last_revised_utc": null,
+        "type": "paper",
+        "branch": [
+          "T5",
+          "T3"
+        ],
+        "version": "v1",
+        "version_read": "v1",
+        "latest_version_verified": "v1",
+        "verification_date": "2026-12-14",
+        "reading_depth": "full_text_targeted",
+        "independent_replication": false,
+        "url": "https://arxiv.org/abs/2612.15110",
+        "full_text_url": "https://arxiv.org/html/2612.15110v1",
+        "synthesis_status": "proposed",
+        "problem": "固定深度、一次概率读出的决策模型如何增加有效推理计算？在状态先于问题与选项的因果布局里，状态表示无法使用后续决策上下文。",
+        "insight": "把状态—问题—选项字段重复在一次预填充中，可增加上下文条件化的输入处理位置，而不增加模型深度或生成推理 token；连贯字段和顺序比名义输入长度更重要。",
+        "method": "One final next-token, option-restricted probability readout, with thinking disabled. JevPTS repeats complete state–question–options (SQO) fields while applying the chat template once. Each PTS comparison uses the same checkpoint and readout rule as its native layout. Four 4B checkpoints are evaluated on seven benchmarks, represented by eight columns because DecisionBench medium and hard are separated. JevPTS-Adaptation trains a Qwen3.5-4B LoRA adapter (rank 64, scale 128, dropout 0.05, learning rate 1e-4, frozen output head) on 22,367 cleaned Eikos records, revision cebb4a2, with rationales removed. One epoch balances one-, two- and three-copy inputs. Controls use 699 updates and match either supervised exposures or 77.55 million input tokens. Copy-budget evaluations hold the saved adapter fixed. Three seeds in the filler/shuffle controls concern replacement randomness, not independent training.",
+        "result": "Frozen Qwen3.5-4B JevBench accuracy rises from 77.92% to 83.55%. Across four checkpoints and eight evaluation columns, 29 of 32 scores improve; these are not 29 independent replications. The mixed adapter scores 90.48% with two copies, versus 85.71% for equal-token training and 86.15% for equal-exposure training under the same two-copy evaluation. Mixed training leads in six of eight columns; DecisionBench medium and Typed Decisions favor controls. In the paired length-control rerun, intact repetition scores 83.12%/90.48% for frozen/adapted models, versus 78.35%/83.55% with token shuffling and 80.52%/83.55% with spaces. The frozen rerun differs from the main 83.55% result by one question. Mixed-adapter JevBench accuracy is 90.48% at three copies and 90.04% at four. Batch-one latency for frozen Qwen3.5-4B rises from 39.18 ms for SQO to 57.14 ms for full repetition on one RTX PRO 6000.",
+        "limitation": "Evidence concerns 4B fixed-option decisions using released option orders, not a general law for open-ended generation. Equal input-token counts do not imply equal FLOPs or hardware time. The historical Eikos checkpoint is an external reference, not a controlled training comparison. Evaluation bootstrap intervals and three replacement seeds do not measure training-seed uncertainty. Many layouts and copy counts are examined on public benchmarks; an independent holdout for choosing the gate threshold or best layout was not established. Attention/probe observations alone do not prove reasoning; selected case studies are explicitly screened, and causal interventions have narrow scope. More copies can saturate or reverse gains. Latency excludes preprocessing, tokenization and layout selection, uses one GPU without KV-cache reuse, and changes with batching. No code or independent reproduction was executed. Inconsistent gating and aggregate-metric claims are excluded.",
+        "sections_read": "arXiv authors/history; HTML§§2.3–6/Limitations;Tables1–3; AppendixA implementation/training/readout/latency;B.1–B.4copy/length controls;C.1/C.1.1readout/gatingtables;D.1bootstrap/pairedtests withselectD.2method; case selection and intervention prose. No figure-pixel audit or code/data execution.",
+        "changes_existing_conclusion": "Adds a bounded input-processing axis alongside output tokens/recurrent depth: more supplied-context computation can improve one-readout decisions, but coherent layout, adaptation and measured deployment costs determine gains. This is a branch extension rather than a universal scaling law or invention of prompt repetition.",
+        "reproducibility": {
+          "code_status": "Paper states code/data will be publicly available; no repository verified in bounded search.",
+          "independent_replication_found": false,
+          "independent_replication_scope": "No independent reproduction found by exact title replication/GitHub queries; not exhaustive."
+        }
+      },
+      "decision": "Recommend one bounded T5 insertion; no second narrative addition from this subtask.",
+      "placement": "T5§7 after recurrent-depth discussion/LoopRes before failure experiments; subheading Spending compute on input reprocessing / 把计算用于重新处理输入.",
+      "proposal_en": "Extra computation can also be spent on input processing. Building on prompt repetition, JevPTS studies models that choose among supplied options from a single final probability readout. In the usual state–question–options order, state tokens are encoded before the decision context is available. A second complete copy lets later state tokens attend to the earlier question and options, while keeping model depth fixed and generating no reasoning text. This adds a prefill budget axis alongside recurrent depth and output length. Same-length controls find that coherent repeated fields outperform filler or shuffled tokens, although padding alone recovers part of the frozen model’s gain. [§§2.3–4 and Appendix B.4](https://arxiv.org/html/2612.15110v1)\n\nThe evidence covers four 4B checkpoints and seven benchmarks, with DecisionBench split into two evaluation columns. Two complete copies improve 29 of 32 checkpoint–evaluation scores in the released option order. A separate Qwen3.5-4B adapter trained with mixed one-, two- and three-copy inputs reaches 90.48% on the 231 public JevBench questions at two copies, versus 85.71% for the input-token-matched single-copy training control evaluated with the same two-copy layout. These controls match 699 updates and approximately 77.55 million input tokens, not measured training FLOPs; the published Eikos checkpoint is only an external reference because its historical training pool differs. Bootstrap intervals measure evaluation-sample variation, not training-seed uncertainty. [Tables 1–2, Appendix A and D](https://arxiv.org/html/2612.15110v1)\n\nOne readout does not make the added input free. For frozen Qwen3.5-4B, mean batch-one JevBench latency rises from 39.18 to 57.14 ms with two complete copies on one RTX PRO 6000; timing includes transfer and prefill without cache reuse, but excludes prior tokenization and layout selection. The mixed adapter gains no JevBench accuracy from a third copy and slightly regresses with a fourth. Results therefore support conditional reprocessing of supplied evidence, not unlimited gains from repetition or a general law for open-ended generation. Robustness to new option orders, independent training runs and complete serving costs remains unresolved. [Appendix A, B.1–B.2](https://arxiv.org/html/2612.15110v1)",
+      "proposal_zh": "额外计算也可以用于输入处理。沿着提示重复的路线，JevPTS 研究通过一次最终概率读出、从给定选项中做选择的模型。在通常的“状态—问题—选项”顺序中，状态 token 被编码时还看不到决策上下文。追加一份完整副本后，较晚的状态 token 可以注意到前一份问题与选项，同时保持模型深度不变，不生成推理文本。这在循环深度和输出长度之外增加了预填充预算轴。同长度对照发现，连贯的重复字段优于填充或打乱的 token；不过，仅增加填充也能恢复冻结模型的部分收益。[§§2.3–4、附录 B.4](https://arxiv.org/html/2612.15110v1)\n\n证据覆盖四个 4B 检查点、七个基准，其中 DecisionBench 拆成两个评测列。在发布时的选项顺序下，两份完整副本提高了 32 组检查点—评测分数中的 29 组。另一个以一、二、三份副本混合训练的 Qwen3.5-4B 适配器，在 231 道公开 JevBench 题上使用两份副本时达到 90.48%；输入 token 对齐的单副本训练对照，在同样的双副本评测布局下为 85.71%。这组对照匹配 699 次更新及约 7,755 万输入 token，并非实测训练 FLOPs；公开 Eikos 检查点的历史训练池不同，只能作为外部参照。Bootstrap 区间反映评测样本变化，不代表训练种子不确定性。[表 1–2、附录 A、D](https://arxiv.org/html/2612.15110v1)\n\n一次读出并不意味着额外输入没有成本。在一张 RTX PRO 6000 上，冻结 Qwen3.5-4B 的 JevBench 单样本批次平均延迟，从一份副本的 39.18 ms 增至两份的 57.14 ms；计时包含传输和不复用缓存的预填充，但不含预先完成的分词与布局选择。混合适配器增加第三份副本后，JevBench 准确率不再提高，第四份还略有回退。因此，结果支持有条件地重新处理已给证据，不能推出重复带来无限收益或面向开放式生成的普适规律。对新选项顺序、独立训练运行及完整服务成本的稳健性仍待验证。[附录 A、B.1–B.2](https://arxiv.org/html/2612.15110v1)",
+      "evidence_locator": [
+        "§4.1–4.4:causalfieldaccess, repetition, mixedcopy schedule, heuristic1024-token gate.",
+        "Table1:fourcheckpoints×eightcolumns; Trutina nativeQOSQO versusothersSQO.",
+        "§5.3/Table2/AppA:699updates,22,367records,77.55Minputtokens; externalEikos historicaldata caveat.",
+        "AppB.4/Table6:same-lengthcontrol, pairedrerun differsonequestion frommain; randomizedreplacement3seeds.",
+        "AppA/Table3:oneGPUBF16,CPUinputtensor→transfer→prefill→CPUchoice; preprocessingexcluded,noKVreuse;3timingpassesbatch1/random8,2sorted8.",
+        "AppB.2:sameadapter83.55/90.48/90.48/90.04 fromone→fourcopies; no largerbudgetrepair ofremaining22errors.",
+        "AppD.1:100kquestionbootstrap, sevenHolmcorrected pairedcomparisons; not trainingrunCIs."
+      ],
+      "audit_exclusions": [
+        "§5.4 says JevPTS andgate both77.92→83.55; Table8gateJeVBench80.95 versusfullrepeat83.55. Proposed prose does not use that inconsistent gateaccuracy.",
+        "AppendixA says raw scores not averaged acrossbenchmarks, butAppendixC.1.1/Tables8–10compute equal-weight native-score means. Avoid promoting aggregate as universal performance metric.",
+        "Do not use hand-selected case studies as representative causal effect; secondThis-That case is explicitly screened fordoublecopy-onlysuccess.",
+        "No claimed first invention ofpromptrepetition: paper§2.3citesLeviathan etal.2025andPARTREP; those works were notindependentlyauditedhere."
+      ],
+      "translation_review": "Three paired paragraphs compared for argument, allnumericalconditions, metrics/cost caveats, source locators; final editorial insertion still requires root review."
+    }
+  ],
+  "queued_candidates": [
+    {
+      "title": "NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge",
+      "authors": [
+        "Beining Wu",
+        "Jun Huang",
+        "Liang Dong"
+      ],
+      "url": "https://arxiv.org/abs/2612.14117",
+      "version": "v1",
+      "first_published_utc": "2026-12-09T00:23:44Z",
+      "last_revised_utc": null,
+      "checked_on": "2026-12-14",
+      "reading_depth": "abstract_metadata",
+      "branch": [
+        "T5",
+        "T3"
+      ],
+      "problem": "Local stopping andpre-queryrouting neglect evolving reasoning state andvariable networkcost.",
+      "insight": "Per-token choice amonglocalcontinue/answer/cloudescalation using entropy-rate progress andbandwidththresholds.",
+      "evidence_conditions": "AbstractdescribesJetsonmeasurements/sharedlinkcontention; methods,calibration,latencycostandselection notread.",
+      "limitation": "Do not import abstractaccuracy/latencyadvantages withoutbaselines/fullcostanddataaudit.",
+      "decision": "Queue targetedsystems/metricaudit; no bodychange."
+    },
+    {
+      "title": "How Data Scales in Agentic Reinforcement Learning: Laws and Synthesis Strategies",
+      "authors": [
+        "Bowei He",
+        "Yankai Chen",
+        "Xiaokun Zhang",
+        "Changjiang Han",
+        "Ye Yuan",
+        "Chong Li",
+        "Xue Liu"
+      ],
+      "url": "https://arxiv.org/abs/2610.23946",
+      "version": "v2",
+      "first_published_utc": "2026-10-08T15:55:21Z",
+      "last_revised_utc": "2026-10-20T01:59:17Z",
+      "checked_on": "2026-12-14",
+      "reading_depth": "abstract_metadata",
+      "branch": [
+        "T4",
+        "T2"
+      ],
+      "discovery": "FreshDec11institutionalarticle, primarypaper/revisionoutsidesearchwindow.",
+      "author_blog": {
+        "title": "Why AI agents learn more from new environments than repeated practice",
+        "url": "https://mbzuai.ac.ae/news-events/news/why-ai-agents-learn-more-new-environments-repeated-practice",
+        "date": "2026-12-11",
+        "author": "MBZUAI",
+        "reading_depth": "official_sections"
+      },
+      "problem": "AgentRLdata allocation acrossenvironments,tasksandrollouts underdifferentsynthesiscosts.",
+      "insight": "Treat axes separately ratherthanone tokencount.",
+      "evidence_conditions": "Institutionalarticleandabstractclaimaxissweepsandsingleheldout14Btest; primarymethods/exponents/costcontrolsnotread.",
+      "limitation": "Do notpromoteinstitutionalsummaryintosynthesis; samecomputeclaimauditmustseparatecells,rollouttokens,gradientFLOPs,synthesisandtuning.",
+      "decision": "High-priorityfuturetargetedaudit, distinctfromSFTSynthAPI; no bodychange."
+    }
+  ],
+  "other_discovery_leads": [
+    {
+      "url": "https://arxiv.org/abs/2612.11710",
+      "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+      "reading_depth": "search_abstract",
+      "first_published_utc_from_search": "2026-12-07T18:59:22Z",
+      "decision": "T7leadpassedtoroot; metadata/fulltextnotauditedhere."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14244",
+      "title": "Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward",
+      "reading_depth": "search_abstract",
+      "first_published_utc_from_search": "2026-12-09T03:24:09Z",
+      "decision": "T7leadpassedtoroot; metadata/fulltextnotauditedhere."
+    },
+    {
+      "url": "https://datacurve.ai/research/scaling-rl-long-horizons",
+      "title": "Scaling our RL infrastructure to long-horizon software tasks",
+      "author_from_search": "Arnav Shah",
+      "date_from_search": "2026-12-03",
+      "reading_depth": "search_snippet",
+      "decision": "Infrastructure/context lead; no methods orendtoendcost claimadopted."
+    }
+  ],
+  "levjepa_cross_review": {
+    "date": "2026-12-14",
+    "source": "https://arxiv.org/html/2612.06223v2",
+    "review_type": "Independent targeted cross-review of root's LeVJEPA T7 proposal; no canonical edits",
+    "reading_depth": "full_text_targeted",
+    "sections_read": "§2.1 objective andtraining/evaluation;§§3.2–5;AppendixB selection snippets,D cost,E.4fitting, G.1/G.2downstream; nofullproof/code/figure audit.",
+    "verdict": "Core bounded proposal supported; preserve metric weighting and distinguish cross-size confounding from within-size controlled robotics fine-tuning.",
+    "confirmed": [
+      "Global and local spatial views use the same 16 frames. The objective predicts embeddings across spatial views with SIGReg; it does not predict future frames or actions. Causal encoder masking does not make the target a future frame.",
+      "The main fit uses 18 runs and 356 correlated checkpoints, with equal total weight per run. These are not 356 independent trials.",
+      "Four ViT-L data-subset trajectories are held out: fractions 1/16, 1/8, 1/4 and 1/2. Full-corpus ViT-L and data-subset ViT-B/H runs remain in fitting, so this is not extrapolation to an entirely unseen model size.",
+      "One nominal pass ends at the first BVD pass. Smaller sources complete 8.3, 11.0 and 44.5 passes, leaving approximately 27% of clip draws as repeated segment visits. The fresh-data relation T* ∝ N*^0.489 is a derived limit, not measured all-fresh training.",
+      "ImageNet and SSv2 loss–performance points use cooled checkpoints. LIBERO has five final encoder points. Probe and policy widths increase with encoder size, so cross-size comparisons do not isolate encoder quality."
+    ],
+    "corrections_and_qualifications": [
+      "The 1.315% total-loss MAPE weights all 139 held-out checkpoints equally; the equal-run MAPE is 1.333%. Do not call 1.315% the equal-run error.",
+      "Appendix G.2 controls within-size comparisons of pretrained versus robotics-finetuned encoders using identical policy seed 7, batches, noises and flow times. This supports a narrow encoder-finetuning effect, while leaving cross-size confounding and training uncertainty unresolved.",
+      "Main fits use constant-learning-rate checkpoints through the convergence cutoff; limiting plots use minimum test-loss checkpoints. Downstream evaluation uses two BVD passes plus 10% cooldown, rather than necessarily using the fit's convergence endpoint. Main allocation excludes cooldown; a separate endpoint sensitivity analysis includes its draws.",
+      "ViT-B hyperparameters were selected using ImageNet and SSv2 accuracy in Appendix B. The downstream association therefore applies under an empirically selected recipe, not an independent universal capability forecast.",
+      "Per-clip matrix-operation FLOPs cover seven views, forward/backward passes, the projector and SIGReg. They do not represent the whole physical cost of recipe selection, data preparation, downstream training or deployment. Appendix D separately estimates 30,500 allocated MI355X GPU-hours for the study, including 8,000 for recipe/hyperparameter work and 7,600 for downstream evaluation.",
+      "Policies are evaluated on 2,000 LIBERO episodes and 10,030 LIBERO-Plus cases. Evaluation episode counts do not provide independent encoder or policy training seeds."
+    ],
+    "recommended_wording": "Fit on 18 runs and 356 correlated checkpoints with equal run weighting; four held-out ViT-L subset trajectories have 1.315% checkpoint-weighted total-loss MAPE (1.333% equal-run). The fresh-data allocation is projected from a nominal pass containing repeated segments. Downstream association is conditional on cooled checkpoints and trained heads, with five LIBERO scale points."
+  }
+}

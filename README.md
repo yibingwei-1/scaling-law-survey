@@ -2,7 +2,7 @@
 
 **English** | [**简体中文**](README-zh.md)
 
-**Living survey · Updated December 7, 2026 · [GitHub repository](https://github.com/yibingwei-1/scaling-law-survey)**
+**Living survey · Updated December 14, 2026 · [GitHub repository](https://github.com/yibingwei-1/scaling-law-survey)**
 
 Scaling-law research repeatedly uncovers what an existing resource model leaves out, then revisits how resources should be allocated. This survey follows that development from predictable training returns and parameter–data allocation to effective data, sparse architectures, deployment costs, post-training, inference-time computation, and capability measurement.
 
@@ -16,7 +16,7 @@ Each research thread follows **the original problem → the central insight → 
 
 The figure summarizes relationships between research problems; it is not an experimental plot.
 
-**Latest update:** Loss forecasts and final capabilities require different measurement conditions; new Anthropic and METR evidence sharpens that boundary. LoopRes extends pretrained models with recurrent computation, while a cross-entropy theory study explains a restricted optimizer effect. Weight-editing budget controls remain in the index and radar. The catalog contains 213 primary sources, with 195 cited in technical chapters and 29 dated community observations. Search cutoff: December 7. See the [December 7 maintenance record](data/maintenance-runs/2026-12-07.json).
+**Latest update:** Three bounded branches connect useful sparse capacity to initialization, one-readout decisions to prefill computation, and video representation learning to repeated-data allocation. Each retains its experimental and cost limits. The catalog contains 216 primary sources, with 198 cited in technical chapters and 30 dated community observations. Search cutoff: December 14. See the [December 14 maintenance record](data/maintenance-runs/2026-12-14.json).
 
 ## Seven Research Threads
 
@@ -38,13 +38,13 @@ The survey also includes an [introduction](docs/en/introduction.md), a [communit
 
 The organization draws on [JonnesLin/post-training-survey](https://github.com/JonnesLin/post-training-survey). We read its Chinese preface, introduction, seven chapters, conclusion, and design and implementation documents, and checked its 468 bibliography entries against 440 unique citation keys used in the Chinese chapters. We adopt its problem-driven structure, depth hierarchy, and cross-thread connections while checking technical claims against their primary sources. See the [method analysis](docs/en/00-reference-method.md) and the [separate review of research organization and repository architecture](docs/reference-repository-analysis.md), the latter in Chinese.
 
-The initial edition contained 45 primary sources and three compressed technical chapters. The expanded edition has seven technical chapters, approximately 51,000 Chinese characters, and 213 distinct primary-source records, of which 195 are cited in the technical chapters. Catalog size, actual citation coverage, and reading depth are reported separately. Abstract-only candidates are not counted as close readings. Exact figures are available in the [coverage map](docs/evidence-map.md) and [machine-readable audit](data/citation-audit.json).
+The initial edition contained 45 primary sources and three compressed technical chapters. The expanded edition has seven technical chapters, approximately 53,000 Chinese characters, and 216 distinct primary-source records, of which 198 are cited in the technical chapters. Catalog size, actual citation coverage, and reading depth are reported separately. Abstract-only candidates are not counted as close readings. Exact figures are available in the [coverage map](docs/evidence-map.md) and [machine-readable audit](data/citation-audit.json).
 
 ## Community Discovery and Evidence
 
-The repository records 29 traceable items from X, YouTube, and Reddit, including author announcements, research talks, engineering reproductions, and rebuttals. Engagement records retain observation dates and retrieval limitations; unavailable values remain `null`, and search-index snapshots are not presented as live rankings. Discussions identify questions and disagreements; papers, author experiments, and technical reports support technical judgments. See the [community radar](docs/en/04-community-radar.md).
+The repository records 30 traceable items from X, YouTube, and Reddit, including author announcements, research talks, engineering reproductions, and rebuttals. Engagement records retain observation dates and retrieval limitations; unavailable values remain `null`, and search-index snapshots are not presented as live rankings. Discussions identify questions and disagreements; papers, author experiments, and technical reports support technical judgments. See the [community radar](docs/en/04-community-radar.md).
 
-The main focus is language models, with theory, vision, diffusion, and robotics used to examine assumptions and boundaries. The latest incremental search extends through December 7, 2026, without a claim of exhaustive coverage. The survey does not independently reproduce the cited experiments. Individual records retain reading scope, version information, and limitations; selected 2026 results are distinguished from established findings.
+The main focus is language models, with theory, vision, diffusion, and robotics used to examine assumptions and boundaries. The latest incremental search extends through December 14, 2026, without a claim of exhaustive coverage. The survey does not independently reproduce the cited experiments. Individual records retain reading scope, version information, and limitations; selected 2026 results are distinguished from established findings.
 
 ## Maintenance
 

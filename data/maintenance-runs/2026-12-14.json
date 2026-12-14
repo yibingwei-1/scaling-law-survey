@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-14",
+  "edition": "v0.3.12",
+  "search_window": {
+    "from": "2026-11-23",
+    "through": "2026-12-14"
+  },
+  "status": "completed_with_access_limits",
+  "new_primary_sources": [
+    "liu2026levjepascaling",
+    "wu2026poissoninit",
+    "lu2026jevpts"
+  ],
+  "new_body_sources": [
+    "liu2026levjepascaling",
+    "wu2026poissoninit",
+    "lu2026jevpts"
+  ],
+  "catalog_only_sources": [],
+  "revised_sources": [],
+  "new_community_records": [
+    "YT-08"
+  ],
+  "new_high_attention_records": 1,
+  "chapters_changed": [
+    "introduction.md",
+    "03-architecture-deployment.md",
+    "05-inference.md",
+    "07-multimodal.md",
+    "04-community-radar.md"
+  ],
+  "research_logs": [
+    "sources/weekly-2026-12-14-community.json",
+    "sources/weekly-2026-12-14-editor.json",
+    "sources/weekly-2026-12-14-foundations.json",
+    "sources/weekly-2026-12-14-frontier.json",
+    "sources/weekly-2026-12-14-review.json"
+  ],
+  "review": [
+    "Five changed chapter pairs reviewed paragraph by paragraph for causal argument, numeric definitions, source locators and limitations. T3 separates fixed-loss token savings, rounded block masking and same-seed drift; T5 distinguishes coherent reprocessing, token matching, training uncertainty and physical latency, excluding inconsistent gate claims; T7 distinguishes configuration holdout from model extrapolation, nominal versus fresh data, regularized loss and growing downstream heads/policies. Community interview is discovery-only, with no transcript-based scientific claim. Unchanged chapter hashes and all29historical community entries retained. No scientific experiments rerun. Independent final T7 bilingual review passed; Chinese unique-segment wording changed to 不同的视频片段 to avoid implying statistical independence. Chinese layout copyedits preserve the same training configuration, timing exclusions and warning against collapsing different mechanisms into one binary verdict; reviewed against unchanged English.",
+    "All110English and79Chinese pages inspected through17contact sheets. Enlarged EN25–26,53–54,66–67,86–87 andZH19–20,38–39,47–48,61–62 checked. Three meaning-preserving Chinese copyedits correct line-leading punctuation. Full189page raster comparison changed onlyZH19,38,39, all rechecked at enlarged size. No remaining observed clipping, overlap, missing-glyph blocks, broken tables or flagged punctuation defects in this review scope. Contact sheets establish layout coverage, not full-size proofreading of every character. No scientific experiments rerun."
+  ],
+  "validation": {
+    "status": "pass",
+    "checked_on": "2026-12-14",
+    "quality_record": "data/quality-check.json",
+    "pdf_pages": {
+      "en": 110,
+      "zh-CN": 79
+    },
+    "checks": [
+      "Bilingual chapter schema, local links, formula/source-link multiplicity and reviewed fingerprints",
+      "Both PDF --check passed with26display formulas,zero fallback and432unique external targets each",
+      "All189pages overview plus enlarged additions and final changed-page rerender review",
+      "All29historical community entries,53old editorial entries and7unchanged translation pairs preserved",
+      "All12maintained chapters occur once in each assembled manuscript"
+    ]
+  },
+  "access_limits": [
+    "Representative incremental search November23–December14; not exhaustive.",
+    "New YouTube observation uses an indexed count with unknown measurement time; direct reader lacks counters/transcript. No verified eligible new X or Reddit observation; access/search limits are not absence.",
+    "No independent experimental reruns. Untargeted candidates remain queued with actual reading depth; PreTrainBench access resolved but sparse budget/cost controls remain."
+  ],
+  "publication_target": "https://github.com/yibingwei-1/scaling-law-survey",
+  "previous_publication_check": {
+    "sha": "71a1dca4e180ccd8550507ef9308b9bbc8173e43",
+    "ci_conclusion": "success",
+    "ci_url": "https://github.com/yibingwei-1/scaling-law-survey/actions/runs/47904174617",
+    "observed_on": "2026-12-14"
+  },
+  "date_note": "Search and review cutoffDecember14; source first/revision dates distinct from retrieval. No dated revision change to existing catalog entries.",
+  "counts": {
+    "catalog": 216,
+    "technical_sources_cited": 198,
+    "community": 30,
+    "technical_han_characters": 53055
+  },
+  "completed_on": "2026-12-14",
+  "review_date": "2026-12-14",
+  "unique_new_community_events": 1,
+  "new_community_event_kind": "interview_discovery_only"
+}

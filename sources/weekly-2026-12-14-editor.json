@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-14",
+  "window": {
+    "start": "2026-11-23",
+    "end": "2026-12-14"
+  },
+  "scope": "Root T6/T7 discovery and targeted LeVJEPA audit",
+  "queries": [
+    "site:arxiv.org \"scaling laws\" after:2026-12-07 before:2026-12-15",
+    "site:arxiv.org \"scaling\" \"multimodal\" after:2026-12-07 before:2026-12-15",
+    "site:arxiv.org \"scaling\" \"evaluation\" after:2026-12-07 before:2026-12-15",
+    "\"LeVJEPA\" scaling law replication",
+    "\"scaling laws\" \"December\" \"2026\" after:2026-12-07 before:2026-12-15",
+    "site:arxiv.org/abs/2612 \"scaling\" \"vision\""
+  ],
+  "source_record": {
+    "id": "liu2026levjepascaling",
+    "title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+    "authors": [
+      "Andy Zeyi Liu",
+      "Haoran Sun",
+      "Yagiz Devre",
+      "Lukas Kuhn",
+      "Michael Li",
+      "Lucas Maes",
+      "Lucas Baker",
+      "Randall Balestriero",
+      "John Sous"
+    ],
+    "year": 2026,
+    "date": "2026-12-03",
+    "first_published": "2026-12-03",
+    "first_published_date": "2026-12-03",
+    "first_published_utc": "2026-12-03T18:29:31Z",
+    "last_revised_date": "2026-12-04",
+    "last_revised_utc": "2026-12-04T18:07:42Z",
+    "type": "paper",
+    "branch": [
+      "T7",
+      "T2",
+      "T1"
+    ],
+    "version": "v2",
+    "version_read": "v2",
+    "latest_version_verified": "v2",
+    "verification_date": "2026-12-14",
+    "reading_depth": "full_text_targeted",
+    "independent_replication": false,
+    "url": "https://arxiv.org/abs/2612.06223",
+    "full_text_url": "https://arxiv.org/html/2612.06223v2",
+    "synthesis_status": "incorporated",
+    "problem": "有限视频语料必须重复使用时，潜在空间自监督怎样联合分配编码器规模、独立数据与训练暴露量，并将损失预测连接到任务能力？",
+    "insight": "区分片段库存与抽样暴露，按数据源重复次数折扣有效数据；有效容量与数据量相关。新鲜数据极限需要与实际重复混合数据分开推导。",
+    "method": "One shared encoder/projector256d matches global224-square and six local96-square views of the same16frames with95%patch drop; SIGReg weight.06. This is spatial-view matching, not future-frame/action prediction. Approximately170k video hours; BVD/PE/K710/SSv2 draws70/15/10/5%. Unique64-frame segments differ from sampled16-frame windows; augmentation is not new independent information. Encoder sizes5.49M,21.6M,85.6M,303.1M,630.7M,1011.1M;18runs/356checkpoints. Equal-run-weight log-Huber fit with7parameters and matrix-operation exponent q=.942. EMA.99, fixed40batches×1024 examples,2048heldoutsegments/source; three evaluations with<=.25%relative improvement define convergence. Test-loss evaluation also informs stopping; not an untouched final outcome.",
+    "result": "Four held-out ViT-L subsets1/16,1/8,1/4,1/2 give139checkpoints: total-loss MAPE1.315% checkpoint-weighted or1.333% equal-run; full-corpus ViT-L and largerH/Galreadyinfit. Largest point error4.188%;18leave-one-run-out refits mean1.75%. Mainfit alpha.264,beta.326,tauD6.374,tauN64.03,E.110. Fresh-limit two-stage fit yields T*proportionalN*^.489; first nominal BVDpass already27%repeatedsegmentdraws. Two-stage heldoutMAPE1.72% vsmain1.31%; both fit currentrange, not equivalence outside it. Downstream cooledloss Pearson correlations ImageNet-.898,SSv2-.985,LIBERO-.871, the latter only5finalpoints.",
+    "limitation": "Regularizer contributes to loss floor; not irreducible data entropy or cross-entropy. Four configuration trajectories inside trained-size bracket, not largest-unseen-model forecast; checkpoints correlated, no independent-training-seed confidence claim. Finite Gaussian regularizer expectation~1.05246 contributes~.0631atlambda.06. Matrix FLOPs include7views/projector/regularizer but exclude full I/O/wallclock anddownstream budgets. No entirely fresh-data checkpoint: smaller sources repeat8.3/11/44.5times atoneBVDpass. Inferred95%effectiveexposure is not73%freshfraction. Fresh-limit exponent is model-derived; alternative fits remain plausible. Downstream checkpoints use2BVDpasses+10%cooldown, attentive probes7.34M–94.66M andpolicies43M–553.7M growwithencoder. LIBEROpretrain scores69.60/84.75/81.55/88.40/86.20 notmonotonic; separatelytrainedpolicy is notzero-shot. Same-size fine-tunedvsbase comparisons pairpolicyseed7,batches/noise, notindependentmultiseed cross-size evidence. No universal superiority over Chinchilla or controlled encoder-only costquality frontier.",
+    "sections_read": "arXiv abstract/authors/version history; HTML §§2.1–2.4,3.1–3.4,4setup,5.1–5.2,6selectedcomparisonconditions,7–8;AppendixE.2expectation,E.3capacity,E.4fit/validation,E.5ablation,Gintro/G.1/G.2setupandTable16selectedresults. No complete theorem audit, figure-pixel inspection, code execution or experimental rerun.",
+    "changes_existing_conclusion": "Extends visual self-supervision into a repeated-data resource-allocation branch while separating latent loss, fresh-data projections and downstream head/policy costs. Does not overturn language-model budget laws.",
+    "version_note": "arXiv comments describe v2 as affiliation-only with no technical changes; author-reported, not independently source-diffed.",
+    "reproducibility": {
+      "independent_replication_found": false,
+      "scope": "Bounded exact-title and replication query found no verified independent reproduction. Original LeVJEPA project2608.27395 is distinct from this scaling study and is not treated as its reproducibility release."
+    }
+  },
+  "proposal_en": "A further branch asks whether latent-space self-supervision admits a useful allocation rule when video data must be repeated. The LeVJEPA scaling study matches global and local spatial views of the same 16-frame clip with a shared encoder and a distribution regularizer that prevents collapse. It does not predict future frames or condition predictions on actions. Its loss floor includes a regularization contribution and should not be interpreted as irreducible data entropy. This changes both the supervision cost and the quantity being predicted. [Liu et al., 2026, §§2–3 and Appendix E.2](https://arxiv.org/html/2612.06223v2)\n\nThe study separates unique video segments from repeated clip draws, discounts additional passes through each source, and models effective encoder capacity as data-dependent. It fits 356 checkpoints from 18 runs across six encoder sizes, 5.49M–1.01B parameters, with equal weight per run. Four held-out ViT-L subset trajectories give 1.315% checkpoint-weighted mean absolute percentage error on total loss. However, the full-data ViT-L run and larger encoders already enter the fit: this is a held-out configuration test within the size range, not a forecast of an unseen larger model. Correlated checkpoints also do not constitute hundreds of independent replications. [§§3.1–3.4 and Appendix E.4](https://arxiv.org/html/2612.06223v2)\n\nThe distinction between fresh data and effective data is decisive. At one nominal pass through the largest source, smaller sources have already been repeated, making 27% of draws repeated segments. A separate fit projects that optimal fresh-data exposure grows with model size to the power 0.489. This is a model-derived fresh-data limit, not an experiment trained entirely on fresh video, and another fitting procedure predicts the observed scale range comparably well. It therefore does not establish a universal advantage over language-model allocation rules. Counted matrix operations include the views, projector and regularizer, but do not constitute a complete wall-clock or downstream budget. [§§5–8 and Appendix E](https://arxiv.org/html/2612.06223v2)\n\nThe final bridge from representation loss to capability remains conditional. Downstream correlations use checkpoints with additional cooldown and separately trained probes or robot policies; LIBERO's correlation uses only five final encoder sizes. Probe and policy widths increase with encoder size, so cross-size gains do not isolate the encoder's contribution, and some task scores are non-monotonic. Same-size robotics fine-tuning has tighter paired controls, but does not resolve the cross-size cost attribution. The resulting research question is whether a latent-loss forecast continues to predict target-task quality when downstream capacity, training and deployment costs are controlled. [§4 and Appendix G](https://arxiv.org/html/2612.06223v2)",
+  "proposal_zh": "另一条分支开始追问：当视频数据必须重复使用时，潜在空间的自监督能否给出有用的资源分配规则？LeVJEPA 缩放研究用共享编码器匹配同一段16帧视频的全局与局部空间视图，并用分布正则项防止表示坍缩。它不预测未来帧，也不以动作作为预测条件。损失下限包含正则项的贡献，不能解释成数据的不可约熵。这同时改变了监督成本和被预测的量。[Liu 等，2026，§§2–3、附录 E.2](https://arxiv.org/html/2612.06223v2)\n\n研究区分独立视频片段与重复的 clip 抽样，对各数据源的额外遍历折扣计价，并把有效编码器容量建模为数据相关量。拟合使用六个编码器规模、18次运行中的356个检查点，参数从5.49M到1.01B，每次运行权重相同。四条留出的 ViT-L 子集轨迹，总损失的检查点加权平均绝对百分比误差为1.315%。但完整数据的 ViT-L 运行及更大编码器已进入拟合，所以这是规模范围内的配置留出检验，不是对未见过的更大模型做预测。相关检查点也不构成数百次独立复现。[§§3.1–3.4、附录 E.4](https://arxiv.org/html/2612.06223v2)\n\n这里的关键是区分新鲜数据与有效数据。在最大数据源完成名义上的一次遍历时，较小数据源已被重复使用，27%的抽样来自重复片段。另一套拟合推导出，最优新鲜数据暴露量随模型规模的0.489次幂增长。这是模型推导的新鲜数据极限，不是完全使用新鲜视频的训练实验；另一种拟合流程对已观察规模范围也给出相近预测。因此，它尚不能建立相对语言模型资源分配规则的普遍优势。计入的矩阵运算包含各视图、投影器和正则项，但不等于完整的实际耗时或下游预算。[§§5–8、附录 E](https://arxiv.org/html/2612.06223v2)\n\n从表征损失通向能力的最后一步仍有条件。下游相关性使用额外降温训练后的检查点，以及另行训练的探针或机器人策略；LIBERO 的相关性只来自五个最终编码器规模。探针与策略的宽度随编码器增大，因此跨规模收益不能单独归因于编码器，部分任务分数也并非单调改善。同规模的机器人微调有更严格的配对控制，但没有解决跨规模的成本归因。由此留下的问题是：控制下游容量、训练和部署成本后，潜在损失预测是否仍能预测目标任务质量？[§4、附录 G](https://arxiv.org/html/2612.06223v2)",
+  "queued_candidates": [
+    {
+      "title": "Autonomous Inference-Time Scaling for Multimodal Models",
+      "authors": [
+        "Lidia Troeshestova"
+      ],
+      "url": "https://arxiv.org/abs/2612.18686",
+      "version": "v1",
+      "first_published_utc": "2026-12-11T15:25:13Z",
+      "checked_on": "2026-12-14",
+      "reading_depth": "abstract_metadata",
+      "branch": [
+        "T7",
+        "T5"
+      ],
+      "problem": "External generator/judge loops increase multimodal inference costs.",
+      "mechanism": "Single model generates/edits, evaluates and refines prompts.",
+      "evidence_conditions": "Master thesis; author says work completed June2026. Only abstract and history read.",
+      "limitation": "No full cost, independent judge, selection or benchmark audit; claimed improvements not imported.",
+      "decision": "Queue only; no body conclusion change."
+    }
+  ],
+  "discovery_leads_only": [
+    {
+      "url": "https://arxiv.org/abs/2612.11710",
+      "decision": "Discovered via agent or search; no root methods/metadata audit completed, not cataloged."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.14244",
+      "decision": "Discovered via agent or search; no root methods/metadata audit completed, not cataloged."
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.15277",
+      "decision": "Discovered via agent or search; no root methods/metadata audit completed, not cataloged."
+    },
+    {
+      "url": "https://worldlabs.ai/papers/atlas.pdf",
+      "decision": "Discovered via agent or search; no root methods/metadata audit completed, not cataloged."
+    }
+  ],
+  "access_limits": [
+    "Representative bounded search, not exhaustive.",
+    "Third-party mirrors/aggregators used only as leads; primary paper supports adopted claims.",
+    "No figure-pixel or code audit, no independent scientific rerun."
+  ],
+  "review": "Root compared four paired paragraphs for causal logic, all quantities, conditions and source locators. Frontier agent independently cross-reviewed methods/fit/downstream conditions; distinguishes same-size controls from cross-size confounds."
+}

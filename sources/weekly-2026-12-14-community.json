@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-14",
+  "window": {
+    "start": "2026-11-23",
+    "end": "2026-12-14",
+    "priority_start": "2026-12-08",
+    "basis": "Last successful search December 7 minus a 14-day overlap."
+  },
+  "baseline_head": "71a1dca4e180ccd8550507ef9308b9bbc8173e43",
+  "baseline_edition": "v0.3.11",
+  "baseline_catalog_count": 29,
+  "baseline_primary_count": 213,
+  "baseline_community_sha256": "fe6101eaf80f9ad48498336e5db7f5765241d481fc866640ce3a183fc2965eca",
+  "baseline_files_read": [
+    "README.md",
+    "README-zh.md",
+    "METHODOLOGY.md",
+    "UPDATING.md",
+    "data/state.json",
+    "docs/04-community-radar.md",
+    "sources/weekly-2026-12-07-community.json",
+    "sources/community.json"
+  ],
+  "scope": "Bounded X, YouTube and Reddit discovery plus original author/institution-page revision checks. At most one primary update and two eligible social observations; no quota to fill.",
+  "policy": {
+    "historical_observations": "All 29 existing records remain untouched; no historical engagement counters refreshed.",
+    "thresholds": "Reddit score >=100; YouTube views >=100000; X explicitly labelled views >=100000, from original-platform direct or indexed observations.",
+    "measurement": "Retrieval date is not the counter's measurement time. Unknown values remain null. Mirror counters are not promoted.",
+    "interpretation": "Attention identifies reading leads; it is not scientific corroboration, a live ranking or consensus."
+  },
+  "search_query_count": 22,
+  "queries": [
+    {
+      "query": "site:reddit.com \"scaling\" after:2026-12-07 before:2026-12-15",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned unrelated Reddit developer applications; no eligible research post verified."
+    },
+    {
+      "query": "site:youtube.com \"scaling laws\" \"December\" \"2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query; no platform-wide absence claim."
+    },
+    {
+      "query": "site:x.com \"scaling\" \"Dec\" \"2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned unrelated Community Notes documentation; no original post verified."
+    },
+    {
+      "query": "\"METR\" \"perplexity\" \"December 2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned secondary reports of the already catalogued December 5 METR note; official original re-read separately."
+    },
+    {
+      "query": "site:reddit.com/r/MachineLearning \"scaling\" \"December\" \"2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned unrelated developer and business pages, despite subreddit query; no eligible research post verified."
+    },
+    {
+      "query": "site:reddit.com/r/LocalLLaMA \"scaling\" \"December\" \"2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned unrelated developer and business pages, despite subreddit query; no eligible research post verified."
+    },
+    {
+      "query": "site:reddit.com/r/singularity \"scaling\" after:2026-12-07 before:2026-12-15",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned unrelated developer applications, despite subreddit query; no eligible research post verified."
+    },
+    {
+      "query": "site:youtube.com/watch \"Sam Altman\" \"Eve of the Singularity\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Located original a16z YouTube URL with December 6 publication and indexed 759448 views; low-view reupload rejected."
+    },
+    {
+      "query": "site:reddit.com \"test-time\" \"December 2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:reddit.com \"scaling laws\" after:2026-12-07",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:x.com \"scaling laws\" after:2026-12-07",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "\"OpenAI CEO on Where AI Takes Us Next\" a16z",
+      "observed_at": "2026-12-14",
+      "outcome": "Located original a16z publisher page; third-party video mirror counters rejected."
+    },
+    {
+      "query": "\"scaling laws\" \"December 2026\" research",
+      "observed_at": "2026-12-14",
+      "outcome": "Located an adjacent SAE-data paper on Yandex's original publication page; OpenReview subsequently required browser verification. Biological/glucose items outside this bounded LLM-focused audit."
+    },
+    {
+      "query": "site:reddit.com \"AI\" \"scaling\" \"December 12 2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:reddit.com \"LLM\" \"scaling\" \"December 10 2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:youtube.com/watch \"scaling\" \"2026-12-10\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:x.com \"perplexity\" \"2026\" \"December\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:metr.org \"December\" \"2026\" \"loss\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned existing METR November 24 article with latest displayed update December 4; original re-read."
+    },
+    {
+      "query": "site:reddit.com \"Sam Altman\" \"swarms\" \"2026\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Returned October 30 and November 3 interviews/discussions, outside this run's November 23 start; not admitted."
+    },
+    {
+      "query": "site:x.com \"agent swarms\" \"Altman\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:reddit.com \"Scaling Laws for SAE Training Data\"",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    },
+    {
+      "query": "site:youtube.com/watch \"scaling laws\" after:2026-11-23 before:2026-12-15",
+      "observed_at": "2026-12-14",
+      "outcome": "Empty result for this query."
+    }
+  ],
+  "proposal": {
+    "community_entries": [
+      {
+        "id": "YT-08",
+        "platform": "YouTube",
+        "community": "a16z",
+        "title": "OpenAI CEO on Where AI Takes Us Next",
+        "title_evidence": "Original-platform search index and original publisher page use this title. The direct YouTube reader's page title is the alias 'Sam Altman on Why The Future is Getting Harder to Predict'; title-change timing is unknown.",
+        "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+        "author": "a16z",
+        "participants": [
+          "Sam Altman",
+          "Ben Horowitz",
+          "Erik Torenberg"
+        ],
+        "published_at": "2026-12-06",
+        "publication_date_evidence": "Both the original-platform search index and a16z publisher page display December 6, 2026. A secondary December 10 date is not used as upload date.",
+        "topics": [
+          "agent swarms",
+          "inference-time computation",
+          "AI research forecasts"
+        ],
+        "metrics": {
+          "likes": null,
+          "comments": null,
+          "views": 759448,
+          "reposts": null,
+          "score": null
+        },
+        "metric_evidence": "Published: 2026-12-06, 759448 views",
+        "primary_sources": [
+          {
+            "url": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/",
+            "kind": "original_interview_publisher_page",
+            "verification": "Publisher title, participants, date and episode description read. No transcript was returned; audiovisual content was not watched or listened to."
+          }
+        ],
+        "access_status": "Original-platform indexed description and counter available. Direct YouTube reader returned only its title and footer/account iframe, without counters or transcript. Publisher page confirms episode identity and date.",
+        "attention_status": "high_attention_proxy",
+        "discussion_focus": "Publisher description and indexed chapter at 32:02 identify agent-swarm discussion. This is an interview/forecast lead requiring controlled evidence before any scaling-law conclusion.",
+        "evidence_limit": "Indexed views are not a live December 14 count; measurement time is unknown. No transcript or comment-tree review, no empirical scaling exponent or productivity multiplier adopted.",
+        "observed_at": "2026-12-14",
+        "metrics_source_kind": "search_index_snapshot",
+        "metric_measurement_time": null,
+        "comments_complete": false,
+        "scientific_event_id": "a16z-altman-interview-2026-12-06",
+        "observations": [
+          {
+            "observed_at": "2026-12-14",
+            "source_kind": "search_index_snapshot",
+            "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+            "published_at": "2026-12-06",
+            "views": 759448,
+            "likes": null,
+            "comments": null,
+            "metric_measurement_time": null,
+            "index_crawl_label": "2 days ago",
+            "note": "Crawl label is not assumed to be counter measurement time."
+          },
+          {
+            "observed_at": "2026-12-14",
+            "source_kind": "direct_reader",
+            "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+            "title": "Sam Altman on Why The Future is Getting Harder to Predict",
+            "metrics": {
+              "likes": null,
+              "comments": null,
+              "views": null,
+              "reposts": null,
+              "score": null
+            },
+            "note": "Title and footer only; no direct counter or transcript."
+          }
+        ]
+      }
+    ],
+    "primary_source_catalog_records": [],
+    "existing_record_updates": [],
+    "technical_body_change": "None recommended from this community audit. The interview is not experimental evidence; existing loss/capability caveats remain.",
+    "optional_radar_paragraph_en": "The December 6 a16z interview with Sam Altman, Ben Horowitz and Erik Torenberg is a new discovery observation: the original YouTube index shows 759,448 views, with an unknown measurement time. The publisher description identifies an agent-swarm discussion, but no transcript or experimental scaling result was reviewed. It therefore supplies a reading lead rather than evidence for a capability or productivity multiplier. The direct video reader exposes no counters and uses a different title alias. The previous 29 observations remain unchanged. [Video](https://www.youtube.com/watch?v=oXqDllZfe5g) · [Publisher](https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/)",
+    "optional_radar_paragraph_zh": "12月6日 a16z 对 Sam Altman、Ben Horowitz 和 Erik Torenberg 的访谈成为新增发现观察：YouTube 原站索引显示759,448次观看，计数实际测量时间未知。发布方介绍提及智能体群体讨论，但本轮未取得转录或审阅任何实验性 scaling 结果，因此只作为阅读线索，不能支持能力或生产率倍数。视频直接读取未显示计数，且标题别名不同。此前29条观察保持原样。[视频](https://www.youtube.com/watch?v=oXqDllZfe5g) · [发布方](https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/)"
+  },
+  "primary_source_checks": [
+    {
+      "id": "kaplan2026pacing",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title": "Measuring model capabilities for pacing the frontier",
+      "authors": [
+        "Jared Kaplan"
+      ],
+      "first_published": "2026-12-04",
+      "last_revised_date": null,
+      "observed_at": "2026-12-14",
+      "sections_rechecked": "Full article text and figure captions, including final disadvantages/proposal sections; no chart digitization or audit rerun.",
+      "result": "Publication remains December 4; no separate dated revision log observed. Forecast-versus-bound distinction, nearly identical Sonnet loss with differing AECI, mismatched corpora/checkpoints/settings and circumstantial alignment evidence remain.",
+      "action": "No new dated revision or material conclusion change verified. Do not update historical version date or refresh canonical record merely for this recheck."
+    },
+    {
+      "id": "cotra2026pretraining",
+      "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+      "title": "Interpreting a recent acceleration in pretraining loss",
+      "authors": [
+        "Ajeya Cotra",
+        "Jean-Stanislas Denain",
+        "Tom Cunningham"
+      ],
+      "first_published": "2026-11-24",
+      "last_revised_date": "2026-12-04",
+      "observed_at": "2026-12-14",
+      "sections_rechecked": "Article, displayed December 4 and November 30 update log, all six footnotes; no chart refit.",
+      "result": "Latest displayed update remains December 4. November 30's fit-dependent 4–10x correction and accumulated-research explanation remain; separate Anthropic corpus, resource/date confounds and no institutional consensus are unchanged.",
+      "action": "No record or prose change recommended; preserve November 30 historical correction."
+    },
+    {
+      "id": "kinniment2026trendbreak",
+      "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+      "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
+      "authors": [
+        "Megan Kinniment",
+        "Manish Shetty",
+        "Brian Goodrich"
+      ],
+      "first_published": "2026-12-05",
+      "last_revised_date": null,
+      "observed_at": "2026-12-14",
+      "sections_rechecked": "Main text, appendix and all 20 footnotes; no source-data reconstruction or regression rerun.",
+      "result": "No later dated revision observed. Fifteen-model global ECI fit, twelve-model temporal training split, 2.7 versus 7.7 held-out ECI RMSE, eight-suite WeirdML normalization and preliminary-note disclaimer persist.",
+      "action": "No new correction or conclusion change verified. Split-specific normalization remains a check to perform, not a newly resolved limitation."
+    }
+  ],
+  "context_candidates": [
+    {
+      "title": "Scaling Laws for SAE Training Data",
+      "authors": [
+        "Nikita Koriagin",
+        "Nikita Balagansky",
+        "Daniil Gavrilov"
+      ],
+      "url": "https://research.yandex.com/publications/scaling-laws-for-sae-training-data",
+      "primary_paper_url": "https://openreview.net/forum?id=wGJ8YYzO5w",
+      "published_display": "December 2026",
+      "first_published": null,
+      "last_revised_date": null,
+      "observed_at": "2026-12-14",
+      "reading_depth": "official_publication_abstract_only",
+      "problem": "Activation-buffer storage versus diversity/repetition in sparse-autoencoder training.",
+      "mechanism": "Choose a buffer near a reported quality plateau, then replay activations for remaining training.",
+      "evidence_conditions": "Official abstract names multiple SAE families/layers, Llama-3.1 and Qwen3, and reconstruction/interpretability/probing metrics; exact sweeps and uncertainty unreviewed.",
+      "new_limitation": "A trained-model activation study does not directly establish an LLM pretraining token law; transfer and claimed negligible loss require full protocol audit.",
+      "branch": [
+        "T2",
+        "T6"
+      ],
+      "changes_existing_conclusion": false,
+      "access_status": "Original institutional page readable; linked OpenReview redirected to browser verification, preventing paper/version/date audit.",
+      "decision": "Queue only, not a new primary catalog record or technical-body synthesis. No verified eligible community counter."
+    }
+  ],
+  "not_selected": [
+    {
+      "url": "https://www.youtube.com/watch?v=B2k16ziFlRk",
+      "reason": "Secondary reupload, indexed December 7 and 22 views/0 likes; below threshold and duplicate episode."
+    },
+    {
+      "url": "https://etube.com/openai-ceo-on-where-ai-takes-us-next_3m46tq8ff.html",
+      "reason": "Third-party mirror's 804288 views and added December 13 date are not substituted for original-platform counter or upload date."
+    },
+    {
+      "url": "https://www.reddit.com/r/accelerate/comments/1xn870i/underlooked_statement_from_the_altman_interview/",
+      "reason": "November 3 indexed date, outside window; older interview event."
+    },
+    {
+      "url": "https://www.reddit.com/r/accelerate/comments/1xj9ho0/sam_altman_on_automation_of_ai_rd_rsi_openais/",
+      "reason": "October 30 indexed date, outside window; older interview event."
+    }
+  ],
+  "limitations": [
+    "Search results were sparse and sometimes off-topic despite domain/subreddit/date terms. Empty queries do not establish absence of new material.",
+    "No verified new original X post or in-window eligible Reddit record was obtained. This does not imply zero engagement or no discussion.",
+    "YouTube direct reader lacked counter/transcript; indexed metadata and publisher text establish discovery eligibility only.",
+    "No complete comment trees, video/audio transcript, private evaluation data, figures or code were independently reproduced.",
+    "Mutable-source rechecks are content/date audits, not byte-identical preservation or exhaustive proof that no silent change occurred."
+  ],
+  "maintenance_decision": "Propose one newly discovered, indexed high-attention YouTube interview observation and one adjacent paper queue item. No material primary-source revision or technical-body rewrite from this audit. Parent decides whether a radar-only addition warrants publishing with the broader run."
+}

@@ -1460,6 +1460,79 @@
           "note": "Relative timestamp is not converted into a calendar date. No live engagement counter."
         }
       ]
+    },
+    {
+      "id": "YT-08",
+      "platform": "YouTube",
+      "community": "a16z",
+      "title": "OpenAI CEO on Where AI Takes Us Next",
+      "title_evidence": "Original-platform search index and original publisher page use this title. The direct YouTube reader's page title is the alias 'Sam Altman on Why The Future is Getting Harder to Predict'; title-change timing is unknown.",
+      "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+      "author": "a16z",
+      "participants": [
+        "Sam Altman",
+        "Ben Horowitz",
+        "Erik Torenberg"
+      ],
+      "published_at": "2026-12-06",
+      "publication_date_evidence": "Both the original-platform search index and a16z publisher page display December 6, 2026. A secondary December 10 date is not used as upload date.",
+      "topics": [
+        "agent swarms",
+        "inference-time computation",
+        "AI research forecasts"
+      ],
+      "metrics": {
+        "likes": null,
+        "comments": null,
+        "views": 759448,
+        "reposts": null,
+        "score": null
+      },
+      "metric_evidence": "Published: 2026-12-06, 759448 views",
+      "primary_sources": [
+        {
+          "url": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/",
+          "kind": "original_interview_publisher_page",
+          "verification": "Publisher title, participants, date and episode description read. No transcript was returned; audiovisual content was not watched or listened to."
+        }
+      ],
+      "access_status": "Original-platform indexed description and counter available. Direct YouTube reader returned only its title and footer/account iframe, without counters or transcript. Publisher page confirms episode identity and date.",
+      "attention_status": "high_attention_proxy",
+      "discussion_focus": "Publisher description and indexed chapter at 32:02 identify agent-swarm discussion. This is an interview/forecast lead requiring controlled evidence before any scaling-law conclusion.",
+      "evidence_limit": "Indexed views are not a live December 14 count; measurement time is unknown. No transcript or comment-tree review, no empirical scaling exponent or productivity multiplier adopted.",
+      "observed_at": "2026-12-14",
+      "metrics_source_kind": "search_index_snapshot",
+      "metric_measurement_time": null,
+      "comments_complete": false,
+      "scientific_event_id": "a16z-altman-interview-2026-12-06",
+      "observations": [
+        {
+          "observed_at": "2026-12-14",
+          "source_kind": "search_index_snapshot",
+          "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+          "published_at": "2026-12-06",
+          "views": 759448,
+          "likes": null,
+          "comments": null,
+          "metric_measurement_time": null,
+          "index_crawl_label": "2 days ago",
+          "note": "Crawl label is not assumed to be counter measurement time."
+        },
+        {
+          "observed_at": "2026-12-14",
+          "source_kind": "direct_reader",
+          "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+          "title": "Sam Altman on Why The Future is Getting Harder to Predict",
+          "metrics": {
+            "likes": null,
+            "comments": null,
+            "views": null,
+            "reposts": null,
+            "score": null
+          },
+          "note": "Title and footer only; no direct counter or transcript."
+        }
+      ]
     }
   ],
   "observation_policy": "Each entry and observation retains its own retrieval date; top-level observed_at is the latest incremental update, not a refresh of historical counters."

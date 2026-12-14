@@ -1,6 +1,6 @@
 # T3 Architecture and Deployment: Distinguishing Parameters, FLOPs, GPU Memory, and Actual Costs
 
-> Verification date: 2026-10-19. Scope: sparse experts, training parallelism, exact-attention implementations, KV representations and serving, long context, and lifecycle budgets. This chapter discusses algorithmic cost, hardware performance, and model quality separately; acceleration factors reported in individual papers are not treated as constants that generalize across hardware. See the [foundational sources](../../sources/foundations.json) and [additional sources](../../sources/expansion-foundations.json) for original sources and reading depth. No systems benchmarks were run.
+> Verification date: 2026-12-14. Scope: sparse experts, training parallelism, exact-attention implementations, KV representations and serving, long context, and lifecycle budgets. This chapter discusses algorithmic cost, hardware performance, and model quality separately; acceleration factors reported in individual papers are not treated as constants that generalize across hardware. See the [foundational sources](../../sources/foundations.json) and [additional sources](../../sources/expansion-foundations.json) for original sources and reading depth. No systems benchmarks were run.
 
 ## 1. When Parameters Need Not Be Activated, Scaling Laws Need New Coordinates
 
@@ -60,6 +60,12 @@ One mechanism deserves close reading. If the up-projections in a low-rank compre
 V3 retains MLA and DeepSeekMoE but moves the main expert load-balancing mechanism outside the auxiliary loss. It adjusts routing biases according to expert overload or underload, using those biases to affect selection while retaining the original affinity scores as the weights for expert outputs. It is important to specify that a small sequence-level auxiliary balancing loss remains. “Auxiliary-loss-free” should not be interpreted as the complete absence of balancing terms from the training objective. [DeepSeek-V3, §2.1](https://arxiv.org/html/2412.19437v2)
 
 Its larger-scale implementation also combines FP8, DualPipe, and inter-node communication optimizations. The evidence establishes that the complete recipe can run, supported by local ablations; it does not fully isolate the contribution of every component. The reported 2.788M H800 GPU hours cover the official training stages and correspond to roughly USD 5.576M at the assumed rental price, explicitly excluding preliminary research and ablations. This figure cannot be described as the project's total research and development cost, nor can it be derived solely from the active-parameter ratio. [Ibid., Table 1 and §3](https://arxiv.org/html/2412.19437v2)
+
+### Balanced Routing Still Needs Useful Context
+
+Balanced routing leaves another condition on useful capacity: shallow experts must receive learnable context. Wu et al. trace stalled updates in a sparse MLA model to weak early contextual mixing. Their diagnosis notes that lowering AdamW's epsilon can restore norms without restoring contribution. Their Poisson initialization gives trainable pre-RoPE biases local-to-global windows and calibrates head outputs, retaining the attention operator and training objective. [Wu et al., 2026, §§2–4](https://arxiv.org/html/2612.12933v2)
+
+With 4.89B total and 0.244B active non-embedding parameters, top-8/512 routing and 5.2B FineWeb-Edu tokens, the same-seed comparison reports 39% fewer tokens to the standard run's 20k-step loss. All 31 MoE blocks pass attention and expert masking thresholds (loss increases rounded to three decimals of at least 0.005 nats); this does not establish that every expert learns. Appendix E reports training-step times within 1–2% of Base. These early-horizon runs use a 90k-step cosine schedule; they do not establish a new scaling exponent. Only one MLA/AdamW backbone is tested; duplicate runs measure same-seed numerical drift. Downstream gains, other optimizers, independent-seed robustness and complete research costs remain unresolved. [Same paper, §6 and Appendix E](https://arxiv.org/html/2612.12933v2)
 
 ## 3. Fitting a Model into Memory Does Not Mean the Cluster Runs It Quickly
 
